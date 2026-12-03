@@ -1,0 +1,34 @@
+name: dummy
+stages:
+  - id: dummy_probe
+    description: Stand-in probe stage used by tests and the demo.
+    inputs: []
+    outputs: [probe_report]
+    tools: []
+    validation: []
+    requires_approval: false
+    max_revisions: 1
+    timeout_seconds: 10
+    cache_key_fields: []
+
+  - id: dummy_transcript
+    description: Stand-in transcript stage with one Arabic and one English segment.
+    inputs: [probe_report]
+    outputs: [transcript]
+    tools: []
+    validation: []
+    requires_approval: true
+    max_revisions: 1
+    timeout_seconds: 10
+    cache_key_fields: []
+
+  - id: dummy_plan
+    description: Stand-in planning stage that keeps two clips.
+    inputs: [transcript]
+    outputs: [edit_plan]
+    tools: []
+    validation: []
+    requires_approval: false
+    max_revisions: 1
+    timeout_seconds: 10
+    cache_key_fields: []
