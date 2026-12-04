@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "decode_ok": {
+      "title": "Decode Ok",
+      "type": "boolean"
+    },
+    "duration_error_ms": {
+      "title": "Duration Error Ms",
+      "type": "integer"
+    },
+    "duration_ms": {
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "output_sha256": {
+      "title": "Output Sha256",
+      "type": "string"
+    },
+    "plan_version": {
+      "title": "Plan Version",
+      "type": "integer"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "plan_version",
+    "output_sha256",
+    "duration_ms",
+    "decode_ok",
+    "duration_error_ms",
+    "warnings"
+  ],
+  "title": "RenderReport",
+  "type": "object"
+}
