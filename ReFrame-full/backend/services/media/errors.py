@@ -172,6 +172,13 @@ class ToolNotFound(ToolError):
     public_message = "A required media tool is not available on the server."
 
 
+class ToolFailed(ToolError):
+    """Raised when ffprobe/ffmpeg dies abnormally (killed by a signal, e.g. a crash on hostile input)."""
+    code = "TOOL_FAILED"
+    http_status = 500
+    public_message = "The media tool failed unexpectedly."
+
+
 class ToolTimeout(ToolError):
     """Raised when an external media inspection command exceeds its execution timeout."""
     code = "TOOL_TIMEOUT"
@@ -202,3 +209,9 @@ class VideoIdCollision(StorageError):
     code = "VIDEO_ID_COLLISION"
     retryable = True
     public_message = "Could not allocate a unique video id; please retry."
+
+
+class ArtifactInvalid(StorageError):
+    """Raised when a persisted artifact (e.g. ``metadata.json``) exists but fails schema validation."""
+    code = "ARTIFACT_INVALID"
+    public_message = "A stored artifact is invalid."

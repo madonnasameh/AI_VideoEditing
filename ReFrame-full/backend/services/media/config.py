@@ -52,6 +52,10 @@ class IngestConfig(BaseModel):
     probe_size_bytes: PosInt = 20_000_000
     analyze_duration_us: PosInt = 10_000_000
 
+    # Packet-timestamp sample used as VFR evidence (first N packets of each video stream).
+    packet_sample_enabled: bool = True
+    packet_sample_size: Annotated[int, Field(ge=32, le=5_000)] = 256
+
     # Cheap early decode checks (head and tail). A full-file decode happens later, during derived-media generation.
     decode_check_enabled: bool = True
     decode_check_seconds: PosInt = 10
