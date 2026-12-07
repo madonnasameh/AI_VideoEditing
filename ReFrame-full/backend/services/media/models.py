@@ -102,7 +102,6 @@ class PacketTimingSample(_Strict):
 
 class VideoStreamInfo(_Strict):
     """Technical metadata extracted from a single video track via ffprobe.
-
     ``width``/``height`` are the coded size; ``rotation`` is the counter-clockwise rotation (0/90/180/270)
     to apply for upright display, as ffprobe reports it, so displayed size swaps at 90/270.
     ``display_aspect_ratio`` is as reported for the coded frame (before rotation).
@@ -172,9 +171,8 @@ class IgnoredStream(_Strict):
 
 class ProbeReport(_Strict):
     """Complete technical inspection report for an uploaded media file (the ``probe_report`` artifact).
-
     Version 3 adds profile, frame count, aspect ratio, channel layout, per-field gaps, VFR evidence,
-    explicit audio selection, ignored streams and the ffprobe version. ``duration_ms`` and the other
+    explicit audio selection, ignored streams, and the ffprobe version. ``duration_ms`` and the other
     ``*_ms`` fields are rounded half-up from the source timing, which is kept beside them.
     """
     schema_version: Literal[3] = 3
