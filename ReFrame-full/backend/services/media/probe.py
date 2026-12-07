@@ -1,259 +1,218 @@
-"""FFprobe invocation and parsing. Parsing is pure so it can be tested without FFmpeg."""
+"""Running ffprobe and turning its output into :class:`ProbeFacts`.
+Parsing lives in ``probe_parse`` (pure). This module owns the subprocess side: argument lists,
+forced demuxer, ``file`` protocol only, timeouts, and the classification of failures:
+* ffprobe missing / not executable     -> ``ToolNotFound``  (503)
+* ffprobe exceeds the timeout          -> ``ToolTimeout``   (504, retryable)
+* ffprobe killed by a signal           -> ``ToolFailed``    (500)
+* the input file cannot be opened      -> ``StorageError``  (500)
+* non-zero exit, unusable JSON         -> ``CorruptMedia``  (422)
+The names ``seconds_to_ms``, ``pts_to_ms``, ``parse_rational``, ``parse_probe`` and ``ProbeFacts``
+are re-exported so existing imports keep working.
+"""
 from __future__ import annotations
 import json
-import math
-from dataclasses import dataclass
-from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
-from fractions import Fraction
+import os
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 from backend.services.media.config import IngestConfig
-from backend.services.media.errors import CorruptMedia
-from backend.services.media.models import (AudioStreamInfo, ContainerClass, MediaWarning, VideoStreamInfo)
+from backend.services.media.errors import (
+    CorruptMedia,
+    StorageError,
+    ToolFailed,
+    ToolTimeout,
+)
+from backend.services.media.models import (
+    ContainerClass,
+    MediaWarning,
+    PacketTimingSample,
+)
+from backend.services.media.probe_parse import (
+    ProbeFacts,
+    analyze_packet_pts,
+    apply_packet_timing,
+    parse_probe,
+    parse_rational,
+    pts_to_ms,
+    seconds_to_ms,
+)
 from backend.services.media.proc import resolve_tool, run_tool
 from backend.services.media.signatures import FORCED_DEMUXER
 
+__all__ = [
+    "ProbeFacts",
+    "ProbeOutcome",
+    "build_packet_sample_argv",
+    "build_probe_argv",
+    "is_crash",
+    "parse_probe",
+    "parse_rational",
+    "probe_file",
+    "pts_to_ms",
+    "run_probe",
+    "sample_packet_timing",
+    "seconds_to_ms",
+]
 
-# ---- conversions -----
-def seconds_to_ms(value: Any) -> int | None:
-    """Decimal seconds string to integer milliseconds, half-up. ``None`` for N/A"""
-    if value in (None, "", "N/A"):
-        return None
-    try:
-        ms = (Decimal(str(value)) * 1000).quantize(Decimal(1), rounding=ROUND_HALF_UP)
-    except InvalidOperation:
-        return None
-    return int(ms)
-
-
-def pts_to_ms(pts: int, time_base: str) -> int | None:
-    """Convert a PTS in ``time_base`` ("1/90000") to integer ms, half-up, using exact fractions"""
-    base = parse_rational(time_base)
-    if base is None:
-        return None
-    return math.floor(Fraction(pts) * base * 1000 + Fraction(1, 2))
-
-
-def parse_rational(text: Any) -> Fraction | None:
-    """Parse an ffprobe rational string (e.g., ``"30000/1001"``) into a ``Fraction``.
-    Returns ``None`` for non-strings, malformed fractions, or zero denominators
-    (such as ``"0/0"``, which ffprobe outputs when a rate is unknown).
-    """
-    if not isinstance(text, str) or "/" not in text:
-        return None
-    num, _, den = text.partition("/")
-    try:
-        n, d = int(num), int(den)
-    except ValueError:
-        return None
-    return Fraction(n, d) if d != 0 else None
+MAX_SAMPLED_VIDEO_STREAMS = 4
+_WINDOWS_CRASH_FLOOR = (
+    0xC0000000  # NTSTATUS error range (access violation, stack overflow, ...)
+)
 
 
-def _to_int(value: Any) -> int | None:
-    """Safely coerce a value (often a numeric string in ffprobe JSON) to ``int``"""
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return None
+def is_crash(returncode: int, *, windows: bool | None = None) -> bool:
+    """True when the process died abnormally: a negative code on POSIX (killed by a signal), an
+    NTSTATUS value such as 0xC0000005 on Windows. ffprobe itself only exits with small positive codes."""
+    on_windows = (os.name == "nt") if windows is None else windows
+    return returncode < 0 or (
+        on_windows and returncode >= _WINDOWS_CRASH_FLOOR
+    )  # more than one video stream is rejected by policy anyway
 
 
-def _rotation(stream: dict[str, Any]) -> int:
-    """Extract clockwise display rotation in degrees, normalized to ``[0, 359]``.
-    Checks modern ``side_data_list`` (Display Matrix) entries first, then falls
-    back to legacy stream ``tags.rotate``. Defaults to ``0`` if unrotated.
-    """
-    # Modern containers store orientation in side_data_list rather than stream tags
-    for side in stream.get("side_data_list", []) or []:
-        if "rotation" in side:
-            rot = _to_int(side["rotation"])
-            if rot is not None:
-                return rot % 360  # Normalize negative angles (e.g., -90 -> 270)
-
-    # Legacy fallback (common in older MP4/MOV files)
-    rot = _to_int((stream.get("tags") or {}).get("rotate"))
-    return (rot or 0) % 360
-
-
-# ---- running ffprobe -------------------------------------------------------------------
-def build_probe_argv(ffprobe: str, path: Path, container: ContainerClass, cfg: IngestConfig) -> list[str]:
-    """Argument list for ffprobe. The demuxer is forced and only the ``file`` protocol allowed."""
+def _base_argv(
+    ffprobe: str, path: Path, container: ContainerClass, cfg: IngestConfig
+) -> list[str]:
+    """Options shared by every ffprobe call: forced demuxer, ``file`` protocol only, bounded probing."""
     return [
         ffprobe,
-        "-v", "error",  # Suppress info logs; emit errors only
-        "-hide_banner",  # Omit build configuration banner
-        "-protocol_whitelist", "file",  # Block network/pipe protocols
-        "-f", FORCED_DEMUXER[container],  # Force expected container demuxer
-        "-probesize", str(cfg.probe_size_bytes),  # Max bytes read to detect stream info
-        "-analyzeduration", str(cfg.analyze_duration_us),  # Max microseconds analyzed
-        "-print_format", "json",  # Structured JSON output
-        "-show_format",  # Include container-level metadata
-        "-show_streams",  # Include per-track stream metadata
-        "-i", f"file:{path.resolve()}",  # Explicit file: scheme avoids flag injection
+        "-v", "error",
+        "-hide_banner",
+        "-protocol_whitelist", "file",
+        "-f", FORCED_DEMUXER[container],
+        "-probesize", str(cfg.probe_size_bytes),
+        "-analyzeduration", str(cfg.analyze_duration_us),
     ]  # fmt: skip
 
 
-def run_probe(path: Path, container: ContainerClass, cfg: IngestConfig) -> tuple[dict[str, Any], str]:
-    """Execute ``ffprobe`` on ``path`` and return ``(parsed_json, stderr)``.
-    ``ffprobe`` can exit 0 while reporting non-fatal header damage on ``stderr``,
-    so stderr diagnostics are returned alongside the JSON for caller inspection.
-    Args:
-        path: Filesystem path to the media file.
-        container: Pre-detected container classification used to force the demuxer.
-        cfg: Ingest configuration specifying binary path, timeouts, and probe limits.
-    Returns:
-        A tuple of ``(raw_json_dict, stderr_output)``.
-    Raises:
-        CorruptMedia: If ffprobe exits non-zero, emits invalid JSON, or omits the
-            top-level ``format`` object.
+def build_probe_argv(
+    ffprobe: str, path: Path, container: ContainerClass, cfg: IngestConfig
+) -> list[str]:
+    """Argument list for the main ffprobe call (format, all streams, program version, JSON)."""
+    return [
+        *_base_argv(ffprobe, path, container, cfg),
+        "-print_format", "json",
+        "-show_program_version",
+        "-show_format",
+        "-show_streams",
+        "-i", f"file:{path.resolve()}",
+    ]  # fmt: skip
+
+
+def build_packet_sample_argv(
+    ffprobe: str,
+    path: Path,
+    container: ContainerClass,
+    stream_index: int,
+    cfg: IngestConfig,
+) -> list[str]:
+    """Argument list reading only the first N packet timestamps of one stream. No decoding."""
+    return [
+        *_base_argv(ffprobe, path, container, cfg),
+        "-select_streams", str(stream_index),
+        "-read_intervals", f"%+#{cfg.packet_sample_size}",
+        "-show_entries", "packet=pts",
+        "-print_format", "json",
+        "-i", f"file:{path.resolve()}",
+    ]  # fmt: skip
+
+
+def run_probe(
+    path: Path, container: ContainerClass, cfg: IngestConfig
+) -> tuple[dict[str, Any], str]:
+    """Run ffprobe; return ``(json, stderr)``. See the module docstring for how failures are classified.
+
+    ffprobe can exit 0 while reporting damage on stderr (e.g. an invalid header field), so the
+    diagnostics are returned for the caller to weigh.
     """
     ffprobe = resolve_tool(cfg.ffprobe_path)
-    result = run_tool(build_probe_argv(ffprobe, path, container, cfg), timeout_s=cfg.probe_timeout_s)
+    result = run_tool(
+        build_probe_argv(ffprobe, path, container, cfg), timeout_s=cfg.probe_timeout_s
+    )
+    stderr = result.stderr.strip()
+    if result.returncode < 0:
+        raise ToolFailed(
+            detail=f"ffprobe killed by signal {-result.returncode}: {stderr[:300]}"
+        )
     if result.returncode != 0:
-        raise CorruptMedia(detail=f"ffprobe exit {result.returncode}: {result.stderr.strip()[:500]}")
+        if "No such file or directory" in stderr or "Permission denied" in stderr:
+            raise StorageError(
+                detail=f"ffprobe could not open the file: {stderr[:300]}"
+            )
+        raise CorruptMedia(detail=f"ffprobe exit {result.returncode}: {stderr[:500]}")
     try:
         data = json.loads(result.stdout)
-    except json.JSONDecodeError as exc:
+    except ValueError as exc:  # JSONDecodeError and UnicodeDecodeError
         raise CorruptMedia(detail="ffprobe produced invalid JSON") from exc
     if not isinstance(data, dict) or not isinstance(data.get("format"), dict):
         raise CorruptMedia(detail="ffprobe output has no format section")
     return data, result.stderr
 
 
-# ---- parsing ---------------------------------------------------------------------------
-def _is_vfr(avg: str, real: str) -> bool:
-    """Heuristic check for Variable Frame Rate (VFR) video.
-    Compares ``avg_frame_rate`` (total frames / duration) against ``real_frame_rate``
-    (lowest base framerate that can represent all timestamps). A divergence above
-    1% strongly indicates VFR footage (e.g., screen recordings or mobile video).
+def sample_packet_timing(
+    path: Path, container: ContainerClass, stream_index: int, cfg: IngestConfig
+) -> tuple[PacketTimingSample | None, str | None]:
+    """Measure packet-timestamp regularity. Never raises for sample-level problems.
+
+    Returns ``(sample, None)`` or ``(None, reason)``; the caller turns a reason into a warning. The
+    main probe has already proven ffprobe exists and the file opens, so a failure here only means
+    the VFR indication falls back to container metadata.
     """
-    a, r = parse_rational(avg), parse_rational(real)
-    if not a or not r:
-        return False
-    return abs(a - r) / r > Fraction(1, 100)
+    ffprobe = resolve_tool(cfg.ffprobe_path)
+    try:
+        result = run_tool(
+            build_packet_sample_argv(ffprobe, path, container, stream_index, cfg),
+            timeout_s=cfg.probe_timeout_s,
+        )
+    except ToolTimeout:
+        return None, f"packet sample of stream {stream_index} timed out"
+    if result.returncode != 0:
+        return (
+            None,
+            f"packet sample of stream {stream_index} failed (exit {result.returncode})",
+        )
+    try:
+        packets = json.loads(result.stdout).get("packets", [])
+    except (ValueError, AttributeError):
+        return None, f"packet sample of stream {stream_index} produced unusable output"
+    if not isinstance(packets, list):
+        return None, f"packet sample of stream {stream_index} produced unusable output"
+    pts_values: list[int] = []
+    for packet in packets:
+        value = packet.get("pts") if isinstance(packet, dict) else None
+        if isinstance(value, int) and not isinstance(value, bool):
+            pts_values.append(value)
+    return analyze_packet_pts(pts_values, len(packets), cfg.packet_sample_size), None
 
 
 @dataclass(frozen=True)
-class ProbeFacts:
-    """Immutable, parsed representation of raw ``ffprobe`` JSON output.
-    Represents extracted structural facts before business-rule validation
-    converts them into a final ``ProbeReport``.
+class ProbeOutcome:
+    """Facts plus the raw ffprobe diagnostics (stderr), which the caller weighs."""
+
+    facts: ProbeFacts
+    diagnostics: str
+
+
+def probe_file(
+    path: Path, container: ContainerClass, cfg: IngestConfig
+) -> ProbeOutcome:
+    """Probe one file: main ffprobe run, defensive parsing, then a bounded packet sample per video stream.
+
+    ``container`` must come from content sniffing (it selects the forced demuxer). Raises the
+    errors listed in the module docstring.
     """
-    format_name: str
-    nb_streams: int | None
-    duration_ms: int | None
-    start_time_ms: int | None
-    bit_rate: int | None
-    videos: list[VideoStreamInfo]
-    audios: list[AudioStreamInfo]
-    warnings: list[MediaWarning]
+    raw, stderr = run_probe(path, container, cfg)
+    facts = parse_probe(raw)
+    if not cfg.packet_sample_enabled:
+        return ProbeOutcome(facts, stderr)
 
-
-def parse_probe(raw: dict[str, Any]) -> ProbeFacts:
-    """Convert raw ``ffprobe`` JSON into :class:`ProbeFacts`.
-    This function is completely pure (no subprocess or filesystem access, needs no ffmpeg)
-     so stream parsing rules can be unit-tested directly against JSON fixtures.
-    Args:
-        raw: Parsed JSON dictionary containing at least a ``"format"`` key and
-            an optional ``"streams"`` list.
-    Returns:
-        A :class:`ProbeFacts` instance populated with valid video/audio streams,
-        container metadata, and any non-fatal parsing warnings.
-    """
-    fmt = raw["format"]
-    videos: list[VideoStreamInfo] = []
-    audios: list[AudioStreamInfo] = []
-    warnings: list[MediaWarning] = []
-
-    for stream in raw.get("streams", []) or []:
-        kind = stream.get("codec_type")
-        index = _to_int(stream.get("index"))
-        if index is None:
-            continue
-
-        # Common timing and bitrate attributes shared across stream types
-        time_base = stream.get("time_base") or ""
-        start_pts = _to_int(stream.get("start_pts"))
-        start_ms = pts_to_ms(start_pts, time_base) if start_pts is not None else None
-        duration_ms = seconds_to_ms(stream.get("duration"))
-        bit_rate = _to_int(stream.get("bit_rate"))
-        disposition = stream.get("disposition") or {}
-
-        if kind == "video":
-            # Embedded album/cover art is tagged as a video stream with attached_pic=1
-            if disposition.get("attached_pic"):
-                continue  # cover art is not a video stream
-            width, height = _to_int(stream.get("width")), _to_int(stream.get("height"))
-            if not width or not height or width <= 0 or height <= 0:
-                continue
-
-            avg = stream.get("avg_frame_rate") or "0/0"
-            real = stream.get("real_frame_rate") or "0/0"
-            vfr = _is_vfr(avg, real)
-
-            videos.append(
-                VideoStreamInfo(
-                    index=index,
-                    codec=str(stream.get("codec_name") or "unknown"),
-                    width=width,
-                    height=height,
-                    avg_frame_rate=avg,
-                    real_frame_rate=real,
-                    time_base=time_base,
-                    start_pts=start_pts,
-                    start_time_ms=start_ms,
-                    duration_ms=duration_ms,
-                    bit_rate=bit_rate,
-                    pix_fmt=stream.get("pix_fmt"),
-                    sample_aspect_ratio=stream.get("sample_aspect_ratio"),
-                    rotation=_rotation(stream),
-                    is_vfr=vfr,
-                )
-            )
-            if vfr:
-                warnings.append(
-                    MediaWarning(code="VFR_SUSPECTED", message=f"video stream {index}: frame rates differ")
-                )
-
-        elif kind == "audio":
-            rate, channels = _to_int(stream.get("sample_rate")), _to_int(stream.get("channels"))
-            if not rate or not channels or rate <= 0 or channels <= 0:
-                continue
-
-            audios.append(
-                AudioStreamInfo(
-                    index=index,
-                    codec=str(stream.get("codec_name") or "unknown"),
-                    sample_rate=rate,
-                    channels=channels,
-                    time_base=time_base or None,
-                    start_pts=start_pts,
-                    start_time_ms=start_ms,
-                    duration_ms=duration_ms,
-                    bit_rate=bit_rate,
-                    is_default=bool(disposition.get("default")),
-                )
-            )
-        # Non-A/V streams (subtitles, data, attachments) are intentionally ignored
-
-    # Some containers (e.g., fragmented MP4, WebM) omit top-level duration; fall back to the longest individual stream duration when available
-    duration_ms = seconds_to_ms(fmt.get("duration"))
-    if duration_ms is None:
-        candidates = [v.duration_ms for v in videos if v.duration_ms] + [
-            a.duration_ms for a in audios if a.duration_ms
-        ]
-        if candidates:
-            duration_ms = max(candidates)
+    videos = list(facts.videos)
+    warnings = list(facts.warnings)
+    for position, video in enumerate(videos[:MAX_SAMPLED_VIDEO_STREAMS]):
+        sample, problem = sample_packet_timing(path, container, video.index, cfg)
+        if problem is not None:
             warnings.append(
-                MediaWarning(code="DURATION_FROM_STREAM", message="container duration missing")
+                MediaWarning(code="VFR_SAMPLE_UNAVAILABLE", message=problem)
             )
-
-    return ProbeFacts(
-        format_name=str(fmt.get("format_name") or ""),
-        nb_streams=_to_int(fmt.get("nb_streams")),
-        duration_ms=duration_ms,
-        start_time_ms=seconds_to_ms(fmt.get("start_time")),
-        bit_rate=_to_int(fmt.get("bit_rate")),
-        videos=videos,
-        audios=audios,
-        warnings=warnings,
-    )
+            continue
+        videos[position] = apply_packet_timing(video, sample)
+    return ProbeOutcome(replace(facts, videos=videos, warnings=warnings), stderr)

@@ -1,6 +1,6 @@
 """The only place in the media package that runs external programs.
 Rules enforced here: argument lists only, never a shell, no stdin, a minimal environment,
-a mandatory timeout and bounded captured output.
+a mandatory timeout, and bounded captured output.
 """
 from __future__ import annotations
 import os
@@ -13,6 +13,18 @@ from backend.services.media.errors import ToolNotFound, ToolTimeout
 # Hard limits on captured output to prevent unbounded memory growth from noisy or malformed media files
 _MAX_STDERR_CHARS = 8_192
 _MAX_STDOUT_BYTES = 16 * 1024 * 1024
+
+
+def _minimal_env() -> dict[str, str]:
+    """Environment for child tools: PATH and a C locale, nothing else from the parent (no secrets).
+    Windows additionally needs SYSTEMROOT (and PATHEXT) for process start-up and DLL loading.
+    """
+    env = {"PATH": os.environ.get("PATH", ""), "LC_ALL": "C"}
+    if os.name == "nt":
+        for key in ("SYSTEMROOT", "PATHEXT", "TEMP", "TMP"):
+            if key in os.environ:
+                env[key] = os.environ[key]
+    return env
 
 
 @dataclass(frozen=True)
@@ -69,15 +81,21 @@ def run_tool(argv: Sequence[str], *, timeout_s: float) -> ToolResult:
             timeout=timeout_s,
             check=False,
             # Strip parent secrets from env and force deterministic C/ASCII locale output
-            env={"PATH": os.environ.get("PATH", ""), "LC_ALL": "C"},
+            env=_minimal_env(),
             # Detach from controlling TTY and isolate process group on POSIX systems
             start_new_session=(os.name == "posix"),
         )
     except subprocess.TimeoutExpired as exc:
-        raise ToolTimeout(detail=f"{os.path.basename(argv[0])} exceeded {timeout_s}s") from exc
+        raise ToolTimeout(
+            detail=f"{os.path.basename(argv[0])} exceeded {timeout_s}s"
+        ) from exc
     except (FileNotFoundError, PermissionError) as exc:
-        raise ToolNotFound(detail=f"cannot execute {os.path.basename(argv[0])}: {exc}") from exc
+        raise ToolNotFound(
+            detail=f"cannot execute {os.path.basename(argv[0])}: {exc}"
+        ) from exc
 
     # Replace invalid UTF-8 sequences so binary garbage in stderr never crashes decoding
     stderr = completed.stderr.decode("utf-8", errors="replace")[:_MAX_STDERR_CHARS]
-    return ToolResult(completed.returncode, completed.stdout[:_MAX_STDOUT_BYTES], stderr)
+    return ToolResult(
+        completed.returncode, completed.stdout[:_MAX_STDOUT_BYTES], stderr
+    )
