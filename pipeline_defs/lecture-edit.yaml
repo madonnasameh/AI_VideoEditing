@@ -1,19 +1,30 @@
 name: lecture-edit
 stages:
   - id: ingest
-    description: Probe the source video and record its stream metadata.
+    description: Validate the upload, store the immutable original and record its stream metadata.
     inputs: []
     outputs: [probe_report]
-    tools: [ffprobe]
-    validation: [sha256_matches_source, duration_positive, stream_bounds_valid]
+    tools: [ffprobe, ffmpeg]
+    validation: [sha256_matches_source, duration_positive, stream_bounds_valid, head_tail_decode_ok]
     requires_approval: false
     max_revisions: 1
-    timeout_seconds: 120
-    cache_key_fields: [source_sha256]
+    timeout_seconds: 300
+    cache_key_fields: [source_sha256, ffprobe_version, ingest_limits]
+
+  - id: derive_media
+    description: Generate audio.wav (mono 16 kHz), proxy.mp4 and the source map from the original.
+    inputs: [probe_report]
+    outputs: [media_metadata, source_map]
+    tools: [ffmpeg, ffprobe]
+    validation: [source_hash_unchanged, audio_format_ok, proxy_matches_plan, full_decode_ok, frame_timing_preserved]
+    requires_approval: false
+    max_revisions: 1
+    timeout_seconds: 21600
+    cache_key_fields: [source_sha256, probe_report_digest, derive_config, ffmpeg_version, ffprobe_version]
 
   - id: speech
     description: Transcribe speech with word-level timings.
-    inputs: [probe_report]
+    inputs: [probe_report, media_metadata, source_map]
     outputs: [transcript]
     tools: [ffmpeg, whisper]
     validation: [language_allowed, segment_ids_unique, word_times_inside_segments]
@@ -24,7 +35,7 @@ stages:
 
   - id: visual
     description: Detect scenes, slides and OCR text.
-    inputs: [probe_report]
+    inputs: [probe_report, media_metadata, source_map]
     outputs: [visual_evidence]
     tools: [ffmpeg, paddleocr]
     validation: [scene_bounds_valid, ocr_language_allowed, evidence_confidence_bounded]
