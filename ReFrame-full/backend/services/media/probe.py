@@ -1,20 +1,26 @@
 """Running ffprobe and turning its output into :class:`ProbeFacts`.
+
 Parsing lives in ``probe_parse`` (pure). This module owns the subprocess side: argument lists,
 forced demuxer, ``file`` protocol only, timeouts, and the classification of failures:
+
 * ffprobe missing / not executable     -> ``ToolNotFound``  (503)
 * ffprobe exceeds the timeout          -> ``ToolTimeout``   (504, retryable)
 * ffprobe killed by a signal           -> ``ToolFailed``    (500)
 * the input file cannot be opened      -> ``StorageError``  (500)
 * non-zero exit, unusable JSON         -> ``CorruptMedia``  (422)
+
 The names ``seconds_to_ms``, ``pts_to_ms``, ``parse_rational``, ``parse_probe`` and ``ProbeFacts``
 are re-exported so existing imports keep working.
 """
+
 from __future__ import annotations
+
 import json
 import os
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
+
 from backend.services.media.config import IngestConfig
 from backend.services.media.errors import (
     CorruptMedia,
@@ -44,6 +50,9 @@ __all__ = [
     "ProbeOutcome",
     "build_packet_sample_argv",
     "build_probe_argv",
+    "build_probe_argv_for",
+    "read_packet_pts",
+    "run_probe_demuxer",
     "is_crash",
     "parse_probe",
     "parse_rational",
@@ -54,42 +63,39 @@ __all__ = [
     "seconds_to_ms",
 ]
 
-MAX_SAMPLED_VIDEO_STREAMS = 4
-_WINDOWS_CRASH_FLOOR = (
-    0xC0000000  # NTSTATUS error range (access violation, stack overflow, ...)
-)
+MAX_SAMPLED_VIDEO_STREAMS = 4  # more than one video stream is rejected by policy anyway
+_WINDOWS_CRASH_FLOOR = 0xC0000000  # NTSTATUS error range (access violation, stack overflow, ...)
 
 
 def is_crash(returncode: int, *, windows: bool | None = None) -> bool:
     """True when the process died abnormally: a negative code on POSIX (killed by a signal), an
     NTSTATUS value such as 0xC0000005 on Windows. ffprobe itself only exits with small positive codes."""
     on_windows = (os.name == "nt") if windows is None else windows
-    return returncode < 0 or (
-        on_windows and returncode >= _WINDOWS_CRASH_FLOOR
-    )  # more than one video stream is rejected by policy anyway
+    return returncode < 0 or (on_windows and returncode >= _WINDOWS_CRASH_FLOOR)
 
 
-def _base_argv(
-    ffprobe: str, path: Path, container: ContainerClass, cfg: IngestConfig
-) -> list[str]:
+def _base_argv(ffprobe: str, demuxer: str, cfg: IngestConfig) -> list[str]:
     """Options shared by every ffprobe call: forced demuxer, ``file`` protocol only, bounded probing."""
     return [
         ffprobe,
         "-v", "error",
         "-hide_banner",
         "-protocol_whitelist", "file",
-        "-f", FORCED_DEMUXER[container],
+        "-f", demuxer,
         "-probesize", str(cfg.probe_size_bytes),
         "-analyzeduration", str(cfg.analyze_duration_us),
     ]  # fmt: skip
 
 
-def build_probe_argv(
-    ffprobe: str, path: Path, container: ContainerClass, cfg: IngestConfig
-) -> list[str]:
+def build_probe_argv(ffprobe: str, path: Path, container: ContainerClass, cfg: IngestConfig) -> list[str]:
     """Argument list for the main ffprobe call (format, all streams, program version, JSON)."""
+    return build_probe_argv_for(ffprobe, path, FORCED_DEMUXER[container], cfg)
+
+
+def build_probe_argv_for(ffprobe: str, path: Path, demuxer: str, cfg: IngestConfig) -> list[str]:
+    """Same call with an explicit demuxer name (``mov``, ``matroska``, ``wav``, ...)."""
     return [
-        *_base_argv(ffprobe, path, container, cfg),
+        *_base_argv(ffprobe, demuxer, cfg),
         "-print_format", "json",
         "-show_program_version",
         "-show_format",
@@ -99,15 +105,11 @@ def build_probe_argv(
 
 
 def build_packet_sample_argv(
-    ffprobe: str,
-    path: Path,
-    container: ContainerClass,
-    stream_index: int,
-    cfg: IngestConfig,
+    ffprobe: str, path: Path, container: ContainerClass, stream_index: int, cfg: IngestConfig
 ) -> list[str]:
     """Argument list reading only the first N packet timestamps of one stream. No decoding."""
     return [
-        *_base_argv(ffprobe, path, container, cfg),
+        *_base_argv(ffprobe, FORCED_DEMUXER[container], cfg),
         "-select_streams", str(stream_index),
         "-read_intervals", f"%+#{cfg.packet_sample_size}",
         "-show_entries", "packet=pts",
@@ -116,28 +118,25 @@ def build_packet_sample_argv(
     ]  # fmt: skip
 
 
-def run_probe(
-    path: Path, container: ContainerClass, cfg: IngestConfig
-) -> tuple[dict[str, Any], str]:
+def run_probe(path: Path, container: ContainerClass, cfg: IngestConfig) -> tuple[dict[str, Any], str]:
     """Run ffprobe; return ``(json, stderr)``. See the module docstring for how failures are classified.
 
     ffprobe can exit 0 while reporting damage on stderr (e.g. an invalid header field), so the
     diagnostics are returned for the caller to weigh.
     """
+    return run_probe_demuxer(path, FORCED_DEMUXER[container], cfg)
+
+
+def run_probe_demuxer(path: Path, demuxer: str, cfg: IngestConfig) -> tuple[dict[str, Any], str]:
+    """:func:`run_probe` for any forced demuxer (used to verify generated ``wav`` and ``mov`` files)."""
     ffprobe = resolve_tool(cfg.ffprobe_path)
-    result = run_tool(
-        build_probe_argv(ffprobe, path, container, cfg), timeout_s=cfg.probe_timeout_s
-    )
+    result = run_tool(build_probe_argv_for(ffprobe, path, demuxer, cfg), timeout_s=cfg.probe_timeout_s)
     stderr = result.stderr.strip()
-    if result.returncode < 0:
-        raise ToolFailed(
-            detail=f"ffprobe killed by signal {-result.returncode}: {stderr[:300]}"
-        )
+    if is_crash(result.returncode):
+        raise ToolFailed(detail=f"ffprobe crashed (exit {result.returncode}): {stderr[:300]}")
     if result.returncode != 0:
         if "No such file or directory" in stderr or "Permission denied" in stderr:
-            raise StorageError(
-                detail=f"ffprobe could not open the file: {stderr[:300]}"
-            )
+            raise StorageError(detail=f"ffprobe could not open the file: {stderr[:300]}")
         raise CorruptMedia(detail=f"ffprobe exit {result.returncode}: {stderr[:500]}")
     try:
         data = json.loads(result.stdout)
@@ -146,6 +145,47 @@ def run_probe(
     if not isinstance(data, dict) or not isinstance(data.get("format"), dict):
         raise CorruptMedia(detail="ffprobe output has no format section")
     return data, result.stderr
+
+
+def read_packet_pts(
+    path: Path, container: ContainerClass, stream_index: int, cfg: IngestConfig
+) -> tuple[list[int] | None, int, str | None]:
+    """First packet PTS (decode order) of one stream. Returns ``(pts, packets_read, None)`` or
+    ``(None, 0, reason)``. Never raises for sample-level problems."""
+    ffprobe = resolve_tool(cfg.ffprobe_path)
+    try:
+        result = run_tool(
+            build_packet_sample_argv(ffprobe, path, container, stream_index, cfg),
+            timeout_s=cfg.probe_timeout_s,
+        )
+    except ToolTimeout:
+        return None, 0, f"packet sample of stream {stream_index} timed out"
+    if result.returncode != 0:
+        return (
+            None,
+            0,
+            f"packet sample of stream {stream_index} failed (exit {result.returncode})",
+        )
+    try:
+        packets = json.loads(result.stdout).get("packets", [])
+    except (ValueError, AttributeError):
+        return (
+            None,
+            0,
+            f"packet sample of stream {stream_index} produced unusable output",
+        )
+    if not isinstance(packets, list):
+        return (
+            None,
+            0,
+            f"packet sample of stream {stream_index} produced unusable output",
+        )
+    pts_values: list[int] = []
+    for packet in packets:
+        value = packet.get("pts") if isinstance(packet, dict) else None
+        if isinstance(value, int) and not isinstance(value, bool):
+            pts_values.append(value)
+    return pts_values, len(packets), None
 
 
 def sample_packet_timing(
@@ -157,31 +197,12 @@ def sample_packet_timing(
     main probe has already proven ffprobe exists and the file opens, so a failure here only means
     the VFR indication falls back to container metadata.
     """
-    ffprobe = resolve_tool(cfg.ffprobe_path)
-    try:
-        result = run_tool(
-            build_packet_sample_argv(ffprobe, path, container, stream_index, cfg),
-            timeout_s=cfg.probe_timeout_s,
-        )
-    except ToolTimeout:
-        return None, f"packet sample of stream {stream_index} timed out"
-    if result.returncode != 0:
-        return (
-            None,
-            f"packet sample of stream {stream_index} failed (exit {result.returncode})",
-        )
-    try:
-        packets = json.loads(result.stdout).get("packets", [])
-    except (ValueError, AttributeError):
-        return None, f"packet sample of stream {stream_index} produced unusable output"
-    if not isinstance(packets, list):
-        return None, f"packet sample of stream {stream_index} produced unusable output"
-    pts_values: list[int] = []
-    for packet in packets:
-        value = packet.get("pts") if isinstance(packet, dict) else None
-        if isinstance(value, int) and not isinstance(value, bool):
-            pts_values.append(value)
-    return analyze_packet_pts(pts_values, len(packets), cfg.packet_sample_size), None
+    pts_values, packets_read, problem = read_packet_pts(
+        path, container, stream_index, cfg
+    )
+    if pts_values is None:
+        return None, problem
+    return analyze_packet_pts(pts_values, packets_read, cfg.packet_sample_size), None
 
 
 @dataclass(frozen=True)
