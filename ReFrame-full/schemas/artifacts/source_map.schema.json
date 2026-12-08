@@ -1,0 +1,493 @@
+{
+  "$defs": {
+    "DerivedStreamTiming": {
+      "additionalProperties": false,
+      "description": "Timing of one stream in a derived file and how it relates to the original stream it came from.",
+      "properties": {
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "file_name": {
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$",
+          "title": "File Name",
+          "type": "string"
+        },
+        "offset_basis": {
+          "$ref": "#/$defs/OffsetBasis"
+        },
+        "offset_ms": {
+          "title": "Offset Ms",
+          "type": "integer"
+        },
+        "source_start_time_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Start Time Ms"
+        },
+        "source_stream_index": {
+          "minimum": 0,
+          "title": "Source Stream Index",
+          "type": "integer"
+        },
+        "start_presentation": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Presentation"
+        },
+        "start_time_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Time Ms"
+        },
+        "stream_index": {
+          "minimum": 0,
+          "title": "Stream Index",
+          "type": "integer"
+        },
+        "time_base": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Base"
+        }
+      },
+      "required": [
+        "file_name",
+        "stream_index",
+        "source_stream_index",
+        "offset_ms",
+        "offset_basis"
+      ],
+      "title": "DerivedStreamTiming",
+      "type": "object"
+    },
+    "FrameTimingCheck": {
+      "additionalProperties": false,
+      "description": "Evidence that the proxy kept the source frame timestamps (first frames, after the offset).",
+      "properties": {
+        "frame_count_equal": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Count Equal"
+        },
+        "frames_compared": {
+          "minimum": 0,
+          "title": "Frames Compared",
+          "type": "integer"
+        },
+        "max_abs_error_ms": {
+          "minimum": 0,
+          "title": "Max Abs Error Ms",
+          "type": "integer"
+        },
+        "method": {
+          "const": "FIRST_PACKET_PTS",
+          "default": "FIRST_PACKET_PTS",
+          "title": "Method",
+          "type": "string"
+        },
+        "preserved": {
+          "title": "Preserved",
+          "type": "boolean"
+        },
+        "tolerance_ms": {
+          "minimum": 0,
+          "title": "Tolerance Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "frames_compared",
+        "max_abs_error_ms",
+        "tolerance_ms",
+        "preserved"
+      ],
+      "title": "FrameTimingCheck",
+      "type": "object"
+    },
+    "MediaWarning": {
+      "additionalProperties": false,
+      "description": "Warning emitted during file validation or probing.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "MediaWarning",
+      "type": "object"
+    },
+    "OffsetBasis": {
+      "enum": [
+        "MEASURED",
+        "SOURCE_START_UNAVAILABLE"
+      ],
+      "title": "OffsetBasis",
+      "type": "string"
+    },
+    "ProxyGeometry": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "rotation_applied": {
+          "maximum": 270,
+          "minimum": 0,
+          "multipleOf": 90,
+          "title": "Rotation Applied",
+          "type": "integer"
+        },
+        "scale_x": {
+          "exclusiveMinimum": 0,
+          "title": "Scale X",
+          "type": "number"
+        },
+        "scale_y": {
+          "exclusiveMinimum": 0,
+          "title": "Scale Y",
+          "type": "number"
+        },
+        "source_display_height": {
+          "exclusiveMinimum": 0,
+          "title": "Source Display Height",
+          "type": "integer"
+        },
+        "source_display_width": {
+          "exclusiveMinimum": 0,
+          "title": "Source Display Width",
+          "type": "integer"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_display_width",
+        "source_display_height",
+        "width",
+        "height",
+        "rotation_applied",
+        "scale_x",
+        "scale_y"
+      ],
+      "title": "ProxyGeometry",
+      "type": "object"
+    },
+    "SourceStreamTiming": {
+      "additionalProperties": false,
+      "description": "Timing of one original stream, as probed.",
+      "properties": {
+        "avg_frame_rate": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Avg Frame Rate"
+        },
+        "codec_type": {
+          "enum": [
+            "video",
+            "audio"
+          ],
+          "title": "Codec Type",
+          "type": "string"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "duration_presentation": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Presentation"
+        },
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "is_vfr": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Vfr"
+        },
+        "nb_frames": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nb Frames"
+        },
+        "real_frame_rate": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Real Frame Rate"
+        },
+        "rotation": {
+          "anyOf": [
+            {
+              "maximum": 270,
+              "minimum": 0,
+              "multipleOf": 90,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotation"
+        },
+        "start_presentation": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Presentation"
+        },
+        "start_time_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Time Ms"
+        },
+        "time_base": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Base"
+        }
+      },
+      "required": [
+        "index",
+        "codec_type"
+      ],
+      "title": "SourceStreamTiming",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "``derived/source_map.json``: how positions in the derived files map back to the original.",
+  "properties": {
+    "audio_wav": {
+      "$ref": "#/$defs/DerivedStreamTiming"
+    },
+    "container_start_time_ms": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Container Start Time Ms"
+    },
+    "frame_timing": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FrameTimingCheck"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "mapping_rule": {
+      "const": "source_ms = derived_ms + offset_ms",
+      "default": "source_ms = derived_ms + offset_ms",
+      "title": "Mapping Rule",
+      "type": "string"
+    },
+    "proxy_audio": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DerivedStreamTiming"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "proxy_geometry": {
+      "$ref": "#/$defs/ProxyGeometry"
+    },
+    "proxy_video": {
+      "$ref": "#/$defs/DerivedStreamTiming"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "source_audio": {
+      "$ref": "#/$defs/SourceStreamTiming"
+    },
+    "source_duration_ms": {
+      "exclusiveMinimum": 0,
+      "title": "Source Duration Ms",
+      "type": "integer"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "source_video": {
+      "$ref": "#/$defs/SourceStreamTiming"
+    },
+    "time_unit": {
+      "const": "ms",
+      "default": "ms",
+      "title": "Time Unit",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/MediaWarning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source_id",
+    "source_sha256",
+    "source_duration_ms",
+    "source_video",
+    "source_audio",
+    "audio_wav",
+    "proxy_video",
+    "proxy_geometry"
+  ],
+  "title": "SourceMap",
+  "type": "object"
+}
