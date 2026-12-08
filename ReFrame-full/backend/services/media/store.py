@@ -1,26 +1,38 @@
 """Filesystem storage: quarantine, write-once original commit, atomic JSON writes.
 Layout (relative to ``projects_root``)::
-    .incoming/<random>.part                       quarantine for in-flight uploads
-    <project_id>/media/<video_id>/original/source.<ext>   read-only, write-once
-    <project_id>/media/<video_id>/metadata.json           probe_report
-    <project_id>/media/<video_id>/video.json              VideoRecord
+    .incoming/<random>.part                              quarantine for in-flight uploads
+    <project_id>/media/<video_id>/original/source.<ext>  read-only, write-once
+    <project_id>/media/<video_id>/metadata.json          probe_report
+    <project_id>/media/<video_id>/video.json             VideoRecord
+    <project_id>/media/<video_id>/derived/               audio.wav, proxy.mp4, source_map.json, metadata.json
 """
 from __future__ import annotations
 import contextlib
 import errno
 import json
 import os
+from pathlib import Path
 import shutil
+import stat
 import tempfile
 import time
-import uuid
-from pathlib import Path
 from typing import BinaryIO
+import uuid
 from pydantic import BaseModel
-from backend.services.media.errors import (ArtifactInvalid, InsufficientStorage, StorageError, VideoIdCollision, VideoNotFound)
 from backend.services.media.derive_models import MediaMetadata, SourceMap
+from backend.services.media.errors import (
+    ArtifactInvalid,
+    InsufficientStorage,
+    StorageError,
+    VideoIdCollision,
+    VideoNotFound,
+)
 from backend.services.media.models import ProbeReport, VideoRecord
-from backend.services.media.safety import (safe_join, validate_project_id, validate_video_id)
+from backend.services.media.safety import (
+    safe_join,
+    validate_project_id,
+    validate_video_id,
+)
 
 ORIGINAL_DIR = "original"
 RECORD_FILE = "video.json"
@@ -28,6 +40,27 @@ METADATA_FILE = "metadata.json"
 DERIVED_DIR = "derived"
 DERIVED_METADATA_FILE = "metadata.json"
 SOURCE_MAP_FILE = "source_map.json"
+
+
+def _unlink_force(path: Path) -> None:
+    """Unlink a file even if it has read-only (0o444) permissions on Windows."""
+    with contextlib.suppress(OSError):
+        os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)
+    path.unlink()
+
+
+def _rmtree_force(path: Path) -> None:
+    """Recursively remove a directory tree, clearing Windows read-only bits first."""
+    if not path.exists() and not path.is_symlink():
+        return
+
+    def _handle_exc(func: object, failed_path: str, _exc: BaseException) -> None:
+        with contextlib.suppress(OSError):
+            os.chmod(failed_path, stat.S_IRUSR | stat.S_IWUSR)
+        if callable(func):
+            func(failed_path)
+
+    shutil.rmtree(path, onexc=_handle_exc)
 
 
 def atomic_write_json(path: Path, payload: BaseModel | dict) -> None:
@@ -44,7 +77,7 @@ def atomic_write_json(path: Path, payload: BaseModel | dict) -> None:
     except BaseException:
         # Remove the orphaned temp file on any failure or cancellation
         with contextlib.suppress(FileNotFoundError):
-            os.unlink(tmp_name)
+            _unlink_force(Path(tmp_name))
         raise
 
 
@@ -53,6 +86,7 @@ class MediaStore:
     Enforces path-traversal safety, isolated staging for in-flight uploads,
     immutable read-only original files, and crash-safe atomic JSON updates.
     """
+
     def __init__(self, projects_root: Path) -> None:
         self.projects_root = Path(projects_root).resolve()
         self.incoming_dir = self.projects_root / ".incoming"
@@ -105,7 +139,7 @@ class MediaStore:
         if resolved.parent != self.incoming_dir.resolve():
             raise StorageError(detail="refusing to delete outside quarantine")
         with contextlib.suppress(FileNotFoundError):
-            resolved.unlink()
+            _unlink_force(resolved)
 
     def purge_stale_quarantine(self, max_age_s: float, *, now: float | None = None) -> int:
         """Remove quarantine files older than ``max_age_s`` (e.g. left by a crash)."""
@@ -114,7 +148,7 @@ class MediaStore:
         for entry in self.incoming_dir.glob("*.part"):
             try:
                 if entry.is_file() and entry.stat().st_mtime < cutoff:
-                    entry.unlink()
+                    _unlink_force(entry)
                     removed += 1
             except FileNotFoundError:
                 continue
@@ -140,12 +174,14 @@ class MediaStore:
             original_dir.mkdir()
             destination = original_dir / file_name
             self._link_no_overwrite(Path(quarantine_path), destination)
-            os.chmod(destination, 0o444)  # Mark the committed source file read-only to prevent overwriting
             with contextlib.suppress(FileNotFoundError):
-                Path(quarantine_path).unlink()
+                _unlink_force(Path(quarantine_path))
+            # Apply 0o444 AFTER unlinking quarantine_path so shared NTFS attributes stay read-only
+            os.chmod(destination, 0o444)
         except BaseException:  # Includes CancelledError and client disconnects
             # Rollback: remove the directory and its contents
-            shutil.rmtree(video_dir, ignore_errors=True)
+            with contextlib.suppress(OSError):
+                _rmtree_force(video_dir)
             raise
         return file_name, destination
 
@@ -174,7 +210,8 @@ class MediaStore:
 
     def remove_video(self, project_id: str, video_id: str) -> None:
         """Roll back a partially stored video (used only when the commit itself fails)."""
-        shutil.rmtree(self.video_dir(project_id, video_id), ignore_errors=True)
+        with contextlib.suppress(OSError):
+            _rmtree_force(self.video_dir(project_id, video_id))
 
     # ---- JSON ----------------------------------------------------------------------
     def write_json_atomic(self, path: Path, payload: BaseModel | dict) -> None:
