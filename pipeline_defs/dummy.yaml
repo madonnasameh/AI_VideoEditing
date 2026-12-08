@@ -1,0 +1,34 @@
+name: dummy
+stages:
+  - id: dummy_collect
+    description: Collect a stand-in source artifact.
+    inputs: []
+    outputs: [dummy_source]
+    tools: []
+    validation: []
+    requires_approval: false
+    max_revisions: 1
+    timeout_seconds: 10
+    cache_key_fields: [text, language]
+
+  - id: dummy_draft
+    description: Draft from the stand-in source. Requires approval before finishing.
+    inputs: [dummy_source]
+    outputs: [dummy_draft]
+    tools: []
+    validation: []
+    requires_approval: true
+    max_revisions: 1
+    timeout_seconds: 10
+    cache_key_fields: [draft_text]
+
+  - id: dummy_finish
+    description: Finish from the approved draft.
+    inputs: [dummy_draft]
+    outputs: [dummy_result]
+    tools: []
+    validation: []
+    requires_approval: false
+    max_revisions: 1
+    timeout_seconds: 10
+    cache_key_fields: []
