@@ -153,7 +153,7 @@ def build_proxy_argv(
     argv = [
         *head,
         *inp,
-        "-autorotate", "1",  # input option: apply the display matrix while decoding
+        "-autorotate",  # input option: apply the display matrix while decoding
         "-i", f"file:{source.resolve()}",
         "-map", f"0:{plan.video_index}",
     ]  # fmt: skip
