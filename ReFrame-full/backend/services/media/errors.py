@@ -215,3 +215,40 @@ class ArtifactInvalid(StorageError):
     """Raised when a persisted artifact (e.g. ``metadata.json``) exists but fails schema validation."""
     code = "ARTIFACT_INVALID"
     public_message = "A stored artifact is invalid."
+
+
+# --- Derived media (audio.wav, proxy.mp4, ...) ------------------------------------------
+class DeriveError(IngestError):
+    """Base class for failures while generating derived media."""
+
+    category = "derive"
+    http_status = 500
+
+
+class DeriveFailed(DeriveError):
+    """Raised when FFmpeg exits non-zero (or reports errors) while generating a derived file."""
+
+    code = "DERIVE_FAILED"
+    public_message = "Derived media could not be generated."
+
+
+class OutputInvalid(DeriveError):
+    """Raised when a generated file fails verification (missing, empty, wrong format, wrong timing)."""
+
+    code = "DERIVED_OUTPUT_INVALID"
+    public_message = "Generated media failed verification."
+
+
+class SourceModified(DeriveError):
+    """Raised when the stored original no longer matches its recorded hash or changed during processing."""
+
+    code = "SOURCE_MODIFIED"
+    public_message = "The original media does not match its recorded fingerprint."
+
+
+class DerivedMediaExists(DeriveError):
+    """Raised when derived media already exists and replacement was not requested."""
+
+    code = "DERIVED_EXISTS"
+    http_status = 409
+    public_message = "Derived media already exists for this video."

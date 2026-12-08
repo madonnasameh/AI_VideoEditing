@@ -5,7 +5,7 @@ Containers: MP4/MOV and Matroska/WebM. AVI is recognized but disabled by default
 from __future__ import annotations
 import os
 from collections.abc import Mapping
-from typing import Annotated
+from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field
 from backend.services.media.models import ContainerClass
 
@@ -65,6 +65,46 @@ class IngestConfig(BaseModel):
     multipart_overhead_bytes: PosInt = 1 * _MiB
     storage_reserve_bytes: Annotated[int, Field(ge=0)] = 256 * _MiB
     quarantine_max_age_s: PosInt = 3_600
+
+
+X264Preset = Literal[
+    "ultrafast", "superfast", "veryfast", "faster", "fast", "medium", "slow", "slower", "veryslow"
+]
+
+
+class DeriveConfig(BaseModel):
+    """Settings for derived media generation (audio.wav and proxy.mp4). Recorded in ``metadata.json``."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    # audio.wav: speech-recognition input. Fixed by the project brief; fields exist so they are recorded.
+    audio_sample_rate: Literal[16000] = 16000
+    audio_channels: Literal[1] = 1
+
+    # proxy.mp4: H.264 + AAC, upright, square pixels, faststart. Height is capped, never upscaled.
+    proxy_max_height: Annotated[int, Field(ge=144, le=2160)] = 720
+    proxy_crf: Annotated[int, Field(ge=0, le=51)] = 23
+    proxy_preset: X264Preset = "veryfast"
+    proxy_keyframe_interval_s: Annotated[float, Field(gt=0, le=30)] = 2.0
+    proxy_include_audio: bool = True
+    proxy_audio_bitrate_bps: Annotated[int, Field(ge=32_000, le=320_000)] = 96_000
+
+    # Timeouts scale with media length: max(floor, per_media_s * duration), capped.
+    timeout_floor_s: Annotated[float, Field(gt=0)] = 120.0
+    audio_timeout_per_media_s: Annotated[float, Field(gt=0)] = 0.25
+    proxy_timeout_per_media_s: Annotated[float, Field(gt=0)] = 1.0
+    timeout_cap_s: Annotated[float, Field(gt=0)] = 6 * 3600.0
+    verify_timeout_floor_s: Annotated[float, Field(gt=0)] = 60.0
+
+    # Verification.
+    strict_decode: bool = True  # any FFmpeg error on the source fails the run (closes intake limitation L1)
+    verify_full_decode: bool = True  # decode every generated file end to end
+    verify_source_hash: bool = True  # re-hash the original before deriving
+    duration_tolerance_ms: Annotated[int, Field(ge=0)] = 100
+    duration_tolerance_fraction: Annotated[float, Field(ge=0, le=0.5)] = 0.01
+    frame_time_tolerance_ms: Annotated[int, Field(ge=0)] = 2
+    min_audio_bytes: PosInt = 1_000
+    min_proxy_bytes: PosInt = 1_000
 
 
 # Mapping of environment variable names to integer fields on ``IngestLimits``.
