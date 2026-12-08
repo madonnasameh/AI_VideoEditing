@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from backend.cli import show
+
 from backend.core import config as config_module
 from backend.core.manifest import load_manifest
 from backend.database import db
@@ -25,8 +26,8 @@ def main() -> None:
         for result in runner.run_pipeline(project["id"]):
             show(result)
         service = ApprovalService(conn, runner.manifest, runner.store)
-        service.approve(project["id"], "dummy_transcript", "demo")
-        print("approved dummy_transcript")
+        service.approve(project["id"], "dummy_draft", "demo")
+        print("approved dummy_draft")
         for result in runner.run_pipeline(project["id"]):
             show(result)
     finally:

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.mp4 binary
+*.mkv binary
+*.mov binary
+*.avi binary
+*.webm binary
+*.wav binary
+*.mp3 binary
+*.m4a binary
+*.flac binary

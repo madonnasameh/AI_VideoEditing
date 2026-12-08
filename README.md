@@ -53,17 +53,22 @@ Or step by step:
 
     python -m backend.cli new "Demo lecture" --pipeline dummy
     python -m backend.cli run <project_id>
-    python -m backend.cli approve <project_id> dummy_transcript --by <your name>
+    python -m backend.cli approve <project_id> dummy_draft --by <your name>
     python -m backend.cli run <project_id>
     python -m backend.cli status <project_id>
 
 The first run stops at the approval gate. The second finishes the pipeline.
 
+## Who works on what
+
+Person A: repo structure, pipeline manifest, artifact store, stage runner, approvals, dummy stages, API and CLI.
+Person B: artifact schemas and models, datasets and annotation, evaluation harness and metrics. Decision records are in `docs/decisions/`.
+
 ## Layout
 
 | Path | Purpose |
 |---|---|
-| `backend/core/` | Time, text, schemas, storage, manifest and cache |
+| `backend/core/` | Config, errors, ids, artifact registry and store, manifest, cache |
 | `backend/workers/` | Stage registry, runner and dummy stages |
 | `backend/services/` | Projects and approvals |
 | `backend/database/` | SQLite schema and helpers |
@@ -73,3 +78,20 @@ The first run stops at the approval gate. The second finishes the pipeline.
 | `projects/` | Runtime data, ignored by git |
 | `evaluation/` | Datasets, annotations and results |
 | `docs/` | Architecture, decisions and research notes |
+
+## Pipeline at a glance
+
+The real pipeline (`pipeline_defs/lecture-edit.yaml`): `ingest` → `speech` and
+`visual` → `understanding` → `planning` (needs approval) → `render` → `qa`.
+Each stage writes one validated artifact; later stages read the saved files.
+The dummy pipeline used by tests and the demo is `dummy_collect` →
+`dummy_draft` (approval) → `dummy_finish`, with stand-in types `dummy_source`,
+`dummy_draft` and `dummy_result`.
+
+## Documentation
+
+Start with `docs/architecture/overview.md` for the full structure and how to
+use everything: manifests, artifact types and store format, cache keys,
+database tables, runner and approval rules, API endpoints and CLI commands.
+Why things are the way they are is in `docs/decisions/`; the overall plan is
+in `docs/research/implementation-roadmap.md`.
