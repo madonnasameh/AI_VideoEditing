@@ -59,6 +59,11 @@ Or step by step:
 
 The first run stops at the approval gate. The second finishes the pipeline.
 
+## Who works on what
+
+Person A: repo structure, pipeline manifest, artifact store, stage runner, approvals, dummy stages, API and CLI.
+Person B: artifact schemas and models, datasets and annotation, evaluation harness and metrics. Decision records are in `docs/decisions/`.
+
 ## Layout
 
 | Path | Purpose |

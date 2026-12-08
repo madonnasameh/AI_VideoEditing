@@ -1,5 +1,7 @@
 import pytest
+from fastapi.testclient import TestClient
 
+from backend.api.main import create_app
 from backend.core.errors import ApprovalRequired
 from backend.workers.runner import StageRunner
 
@@ -32,3 +34,12 @@ def test_changed_output_invalidates_approval(conn, data_dir, dummy_manifest, pro
 
     with pytest.raises(ApprovalRequired):
         changed.run_stage(project["id"], "dummy_finish")
+
+
+def test_http_409_without_approval(data_dir):
+    client = TestClient(create_app(data_dir))
+    project = client.post("/projects", json={"name": "L", "pipeline": "dummy"}).json()
+    client.post(f"/projects/{project['id']}/stages/dummy_collect/run")
+    client.post(f"/projects/{project['id']}/stages/dummy_draft/run")
+    response = client.post(f"/projects/{project['id']}/stages/dummy_finish/run")
+    assert response.status_code == 409
