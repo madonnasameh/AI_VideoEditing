@@ -153,7 +153,7 @@ def build_proxy_argv(
     argv = [
         *head,
         *inp,
-        "-autorotate",  # input option WITH a value: bare form swallows "-i" on FFmpeg 6.x
+        # "-autorotate",  # input option WITH a value: bare form swallows "-i" on FFmpeg 6.x
         "-i", f"file:{source.resolve()}",
         "-map", f"0:{plan.video_index}",
     ]  # fmt: skip
