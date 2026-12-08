@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "ArtifactRecord": {
+      "additionalProperties": false,
+      "description": "One file belonging to an entry, as it looked when the entry was published.",
+      "properties": {
+        "external": {
+          "default": false,
+          "title": "External",
+          "type": "boolean"
+        },
+        "mtime_ns": {
+          "minimum": 0,
+          "title": "Mtime Ns",
+          "type": "integer"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/ArtifactRole"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role",
+        "path",
+        "size_bytes",
+        "sha256",
+        "mtime_ns"
+      ],
+      "title": "ArtifactRecord",
+      "type": "object"
+    },
+    "ArtifactRole": {
+      "enum": [
+        "original",
+        "probe_report",
+        "audio",
+        "proxy",
+        "metadata",
+        "source_map"
+      ],
+      "title": "ArtifactRole",
+      "type": "string"
+    },
+    "GenerationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_s": {
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "finished_at": {
+          "format": "date-time",
+          "title": "Finished At",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "started_at",
+        "finished_at",
+        "duration_s"
+      ],
+      "title": "GenerationInfo",
+      "type": "object"
+    },
+    "SourceIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "SourceIdentity",
+      "type": "object"
+    },
+    "Stage": {
+      "description": "Processing stages that own a cache entry.",
+      "enum": [
+        "probe",
+        "derive"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Validity record for one cache entry (the ``cache_manifest`` artifact).",
+  "properties": {
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactRecord"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "cache_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Cache Version",
+      "type": "integer"
+    },
+    "generation": {
+      "$ref": "#/$defs/GenerationInfo"
+    },
+    "key_components": {
+      "additionalProperties": true,
+      "title": "Key Components",
+      "type": "object"
+    },
+    "key_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Key Digest",
+      "type": "string"
+    },
+    "owned_directory": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owned Directory"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceIdentity"
+    },
+    "stage": {
+      "$ref": "#/$defs/Stage"
+    }
+  },
+  "required": [
+    "stage",
+    "key_digest",
+    "key_components",
+    "source",
+    "artifacts",
+    "generation"
+  ],
+  "title": "CacheManifest",
+  "type": "object"
+}

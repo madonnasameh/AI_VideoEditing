@@ -6,6 +6,8 @@ from backend.core.errors import SchemaNotAvailable, UnknownArtifactType
 
 ARTIFACT_TYPE_NAMES: tuple[str, ...] = (
     "probe_report",
+    "media_metadata",
+    "source_map",
     "transcript",
     "visual_evidence",
     "knowledge_graph",

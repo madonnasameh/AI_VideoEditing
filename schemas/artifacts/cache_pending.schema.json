@@ -1,0 +1,49 @@
+{
+  "$defs": {
+    "Stage": {
+      "description": "Processing stages that own a cache entry.",
+      "enum": [
+        "probe",
+        "derive"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Left behind only if the generating process died before it could remove it.",
+  "properties": {
+    "cache_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Cache Version",
+      "type": "integer"
+    },
+    "key_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Key Digest",
+      "type": "string"
+    },
+    "pid": {
+      "minimum": 0,
+      "title": "Pid",
+      "type": "integer"
+    },
+    "stage": {
+      "$ref": "#/$defs/Stage"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "stage",
+    "key_digest",
+    "started_at",
+    "pid"
+  ],
+  "title": "PendingMarker",
+  "type": "object"
+}
