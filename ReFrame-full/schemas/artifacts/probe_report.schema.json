@@ -1,9 +1,83 @@
 {
   "$defs": {
-    "AudioStream": {
+    "AudioSelection": {
       "additionalProperties": false,
+      "description": "Which audio stream downstream stages should use, and why. Never an implicit 'first stream'.",
       "properties": {
+        "candidate_indices": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Candidate Indices",
+          "type": "array"
+        },
+        "considered_indices": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Considered Indices",
+          "type": "array"
+        },
+        "reason": {
+          "$ref": "#/$defs/AudioSelectionReason"
+        },
+        "selected_index": {
+          "minimum": 0,
+          "title": "Selected Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "selected_index",
+        "reason",
+        "candidate_indices",
+        "considered_indices"
+      ],
+      "title": "AudioSelection",
+      "type": "object"
+    },
+    "AudioSelectionReason": {
+      "enum": [
+        "ONLY_AUDIO_STREAM",
+        "DEFAULT_DISPOSITION",
+        "LOWEST_INDEX_FALLBACK"
+      ],
+      "title": "AudioSelectionReason",
+      "type": "string"
+    },
+    "AudioStreamInfo": {
+      "additionalProperties": false,
+      "description": "Technical metadata extracted from a single audio track via ffprobe.",
+      "properties": {
+        "bit_rate": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bit Rate"
+        },
+        "channel_layout": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel Layout"
+        },
         "channels": {
+          "exclusiveMinimum": 0,
           "title": "Channels",
           "type": "integer"
         },
@@ -11,90 +85,737 @@
           "title": "Codec",
           "type": "string"
         },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "duration_presentation": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Presentation"
+        },
+        "duration_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DurationSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gaps": {
+          "$ref": "#/$defs/MetadataGaps"
+        },
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "is_auxiliary": {
+          "default": false,
+          "title": "Is Auxiliary",
+          "type": "boolean"
+        },
+        "is_default": {
+          "default": false,
+          "title": "Is Default",
+          "type": "boolean"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
         "sample_rate": {
+          "exclusiveMinimum": 0,
           "title": "Sample Rate",
           "type": "integer"
+        },
+        "start_presentation": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Presentation"
+        },
+        "start_time_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Time Ms"
+        },
+        "time_base": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Base"
         }
       },
       "required": [
+        "index",
         "codec",
         "sample_rate",
         "channels"
       ],
-      "title": "AudioStream",
+      "title": "AudioStreamInfo",
       "type": "object"
     },
-    "VideoStream": {
+    "ContainerClass": {
+      "description": "High-level media container families",
+      "enum": [
+        "isobmff",
+        "matroska",
+        "avi"
+      ],
+      "title": "ContainerClass",
+      "type": "string"
+    },
+    "DurationSource": {
+      "description": "Where a stream duration came from. Container tags are writer-supplied and weaker evidence.",
+      "enum": [
+        "STREAM",
+        "CONTAINER_TAG"
+      ],
+      "title": "DurationSource",
+      "type": "string"
+    },
+    "IgnoreReason": {
+      "enum": [
+        "ATTACHED_PICTURE",
+        "UNUSABLE_VIDEO_PARAMETERS",
+        "UNUSABLE_AUDIO_PARAMETERS",
+        "NOT_AUDIO_OR_VIDEO"
+      ],
+      "title": "IgnoreReason",
+      "type": "string"
+    },
+    "IgnoredStream": {
       "additionalProperties": false,
+      "description": "A stream that was seen but not used. Kept so stream indices stay traceable.",
+      "properties": {
+        "codec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Codec"
+        },
+        "codec_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Codec Type"
+        },
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "reason": {
+          "$ref": "#/$defs/IgnoreReason"
+        }
+      },
+      "required": [
+        "index",
+        "reason"
+      ],
+      "title": "IgnoredStream",
+      "type": "object"
+    },
+    "InvalidField": {
+      "additionalProperties": false,
+      "description": "A field ffprobe reported but whose value is unusable (unparseable, negative, out of range).",
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "raw": {
+          "title": "Raw",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "raw",
+        "reason"
+      ],
+      "title": "InvalidField",
+      "type": "object"
+    },
+    "MediaWarning": {
+      "additionalProperties": false,
+      "description": "Warning emitted during file validation or probing.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "MediaWarning",
+      "type": "object"
+    },
+    "MetadataGaps": {
+      "additionalProperties": false,
+      "description": "Why some fields are empty. ``unavailable``: ffprobe did not report a value (normal for many\ncontainers). ``invalid``: a value was reported but cannot be trusted. Both leave the field ``None``.",
+      "properties": {
+        "invalid": {
+          "items": {
+            "$ref": "#/$defs/InvalidField"
+          },
+          "title": "Invalid",
+          "type": "array"
+        },
+        "unavailable": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unavailable",
+          "type": "array"
+        }
+      },
+      "title": "MetadataGaps",
+      "type": "object"
+    },
+    "PacketTimingSample": {
+      "additionalProperties": false,
+      "description": "Presentation-timestamp intervals measured on the first packets of a video stream.\n\nIntervals are in the stream's own ``time_base`` units (not milliseconds). Covers only the sampled\nwindow at the start of the file; it is evidence, not a full timeline (see the source map task).",
+      "properties": {
+        "intervals": {
+          "minimum": 0,
+          "title": "Intervals",
+          "type": "integer"
+        },
+        "irregular_intervals": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Irregular Intervals",
+          "type": "integer"
+        },
+        "max_interval_pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Interval Pts"
+        },
+        "median_interval_pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median Interval Pts"
+        },
+        "min_interval_pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Interval Pts"
+        },
+        "packets_read": {
+          "minimum": 0,
+          "title": "Packets Read",
+          "type": "integer"
+        },
+        "tolerance_pts": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tolerance Pts",
+          "type": "integer"
+        },
+        "trimmed_tail_packets": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Trimmed Tail Packets",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "packets_read",
+        "intervals"
+      ],
+      "title": "PacketTimingSample",
+      "type": "object"
+    },
+    "VfrBasis": {
+      "description": "What evidence backs ``VideoStreamInfo.is_vfr``. A ``False`` is never proof of constant frame rate.",
+      "enum": [
+        "RATE_MISMATCH",
+        "PACKET_SAMPLE_IRREGULAR",
+        "PACKET_SAMPLE_REGULAR",
+        "RATE_METADATA_ONLY",
+        "INSUFFICIENT_DATA"
+      ],
+      "title": "VfrBasis",
+      "type": "string"
+    },
+    "VideoStreamInfo": {
+      "additionalProperties": false,
+      "description": "Technical metadata extracted from a single video track via ffprobe.\n``width``/``height`` are the coded size; ``rotation`` is the counter-clockwise rotation (0/90/180/270)\nto apply for upright display, as ffprobe reports it, so displayed size swaps at 90/270.\n``display_aspect_ratio`` is as reported for the coded frame (before rotation).\n``start_presentation`` and ``duration_presentation`` are in ``time_base`` units (ADR 0002).",
       "properties": {
         "avg_frame_rate": {
-          "title": "Avg Frame Rate",
-          "type": "string"
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Avg Frame Rate"
+        },
+        "bit_rate": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bit Rate"
         },
         "codec": {
           "title": "Codec",
           "type": "string"
         },
+        "display_aspect_ratio": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Aspect Ratio"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "duration_presentation": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Presentation"
+        },
+        "duration_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DurationSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gaps": {
+          "$ref": "#/$defs/MetadataGaps"
+        },
         "height": {
+          "exclusiveMinimum": 0,
           "title": "Height",
           "type": "integer"
         },
-        "is_vfr": {
-          "title": "Is Vfr",
-          "type": "boolean"
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
         },
-        "r_frame_rate": {
-          "title": "R Frame Rate",
-          "type": "string"
+        "is_vfr": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Vfr"
+        },
+        "nb_frames": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nb Frames"
+        },
+        "packet_timing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PacketTimingSample"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pixel_format": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pixel Format"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        },
+        "real_frame_rate": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Real Frame Rate"
         },
         "rotation": {
+          "default": 0,
+          "maximum": 270,
+          "minimum": 0,
+          "multipleOf": 90,
           "title": "Rotation",
           "type": "integer"
         },
+        "sample_aspect_ratio": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Aspect Ratio"
+        },
+        "start_presentation": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Presentation"
+        },
+        "start_time_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Time Ms"
+        },
         "time_base": {
-          "title": "Time Base",
-          "type": "string"
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Base"
+        },
+        "vfr_basis": {
+          "$ref": "#/$defs/VfrBasis",
+          "default": "INSUFFICIENT_DATA"
         },
         "width": {
+          "exclusiveMinimum": 0,
           "title": "Width",
           "type": "integer"
         }
       },
       "required": [
+        "index",
         "codec",
         "width",
-        "height",
-        "avg_frame_rate",
-        "r_frame_rate",
-        "time_base",
-        "rotation",
-        "is_vfr"
+        "height"
       ],
-      "title": "VideoStream",
+      "title": "VideoStreamInfo",
       "type": "object"
     }
   },
   "additionalProperties": false,
+  "description": "Complete technical inspection report for an uploaded media file (the ``probe_report`` artifact).\nVersion 3 adds profile, frame count, aspect ratio, channel layout, per-field gaps, VFR evidence,\nexplicit audio selection, ignored streams, and the ffprobe version. ``duration_ms`` and the other\n``*_ms`` fields are rounded half-up from the source timing, which is kept beside them.",
   "properties": {
+    "audio_selection": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AudioSelection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
     "audio_streams": {
       "items": {
-        "$ref": "#/$defs/AudioStream"
+        "$ref": "#/$defs/AudioStreamInfo"
       },
       "title": "Audio Streams",
       "type": "array"
+    },
+    "bit_rate": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bit Rate"
     },
     "container": {
       "title": "Container",
       "type": "string"
     },
+    "container_class": {
+      "$ref": "#/$defs/ContainerClass"
+    },
+    "container_start_time_ms": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Container Start Time Ms"
+    },
     "duration_ms": {
-      "minimum": 0,
+      "exclusiveMinimum": 0,
       "title": "Duration Ms",
       "type": "integer"
+    },
+    "ffprobe_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ffprobe Version"
     },
     "file_name": {
       "title": "File Name",
       "type": "string"
+    },
+    "format_gaps": {
+      "$ref": "#/$defs/MetadataGaps"
+    },
+    "format_size_bytes": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Format Size Bytes"
+    },
+    "ignored_streams": {
+      "items": {
+        "$ref": "#/$defs/IgnoredStream"
+      },
+      "title": "Ignored Streams",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 3,
+      "default": 3,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "selected_audio_index": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selected Audio Index"
+    },
+    "selected_video_index": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selected Video Index"
     },
     "sha256": {
       "title": "Sha256",
@@ -111,14 +832,14 @@
     },
     "video_streams": {
       "items": {
-        "$ref": "#/$defs/VideoStream"
+        "$ref": "#/$defs/VideoStreamInfo"
       },
       "title": "Video Streams",
       "type": "array"
     },
     "warnings": {
       "items": {
-        "type": "string"
+        "$ref": "#/$defs/MediaWarning"
       },
       "title": "Warnings",
       "type": "array"
@@ -131,9 +852,9 @@
     "size_bytes",
     "duration_ms",
     "container",
+    "container_class",
     "video_streams",
-    "audio_streams",
-    "warnings"
+    "audio_streams"
   ],
   "title": "ProbeReport",
   "type": "object"
