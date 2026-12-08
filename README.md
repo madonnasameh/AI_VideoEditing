@@ -53,7 +53,7 @@ Or step by step:
 
     python -m backend.cli new "Demo lecture" --pipeline dummy
     python -m backend.cli run <project_id>
-    python -m backend.cli approve <project_id> dummy_transcript --by <your name>
+    python -m backend.cli approve <project_id> dummy_draft --by <your name>
     python -m backend.cli run <project_id>
     python -m backend.cli status <project_id>
 
