@@ -1,0 +1,61 @@
+{
+    "status": "evaluated",
+    "plan_id": "lecture_001_annotation_based_v2",
+    "total_locked_segments": 7,
+    "total_locked_duration_ms": 2309070,
+    "preserved_duration_ms": 2309070,
+    "lost_duration_ms": 0,
+    "locked_content_retention_percent": 100.0,
+    "details": [
+        {
+            "segment": 1,
+            "locked_duration_ms": 337570,
+            "preserved_duration_ms": 337570,
+            "lost_duration_ms": 0,
+            "retention_percent": 100.0
+        },
+        {
+            "segment": 2,
+            "locked_duration_ms": 569860,
+            "preserved_duration_ms": 569860,
+            "lost_duration_ms": 0,
+            "retention_percent": 100.0
+        },
+        {
+            "segment": 3,
+            "locked_duration_ms": 879540,
+            "preserved_duration_ms": 879540,
+            "lost_duration_ms": 0,
+            "retention_percent": 100.0
+        },
+        {
+            "segment": 4,
+            "locked_duration_ms": 111740,
+            "preserved_duration_ms": 111740,
+            "lost_duration_ms": 0,
+            "retention_percent": 100.0
+        },
+        {
+            "segment": 5,
+            "locked_duration_ms": 84530,
+            "preserved_duration_ms": 84530,
+            "lost_duration_ms": 0,
+            "retention_percent": 100.0
+        },
+        {
+            "segment": 6,
+            "locked_duration_ms": 191170,
+            "preserved_duration_ms": 191170,
+            "lost_duration_ms": 0,
+            "retention_percent": 100.0
+        },
+        {
+            "segment": 7,
+            "locked_duration_ms": 134660,
+            "preserved_duration_ms": 134660,
+            "lost_duration_ms": 0,
+            "retention_percent": 100.0
+        }
+    ],
+    "note": "Temporal coverage estimate based on retained clip intervals; it does not verify semantic content."
+}

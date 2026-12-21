@@ -1,0 +1,18 @@
+{
+    "video_id": "lecture_001",
+    "evaluation_status": "initial",
+    "metrics": {
+        "duration_error": {
+            "status": "evaluated",
+            "actual_duration_ms": 3134369,
+            "target_duration_ms": 3134369,
+            "absolute_error_ms": 0,
+            "relative_error_percent": 0.0
+        },
+        "decode_success": {
+            "status": "passed",
+            "return_code": 0,
+            "errors": []
+        }
+    }
+}

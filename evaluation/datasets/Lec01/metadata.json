@@ -1,0 +1,22 @@
+{
+    "lecture_id": "lec01",
+    "title": "Lecture 1: The Column Space of A Contains All Vectors Ax",
+    "source_url": "https://www.youtube.com/watch?v=YiqIkSHSmyc",
+    "course_url": "https://ocw.mit.edu/18-065S18",
+    "playlist_url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63oMNUHXqIUcrkS2PivhN3k",
+    "instructor": "Gilbert Strang",
+    "course": "MIT 18.065 Matrix Methods in Data Analysis, Signal Processing, and Machine Learning, Spring 2018",
+    "institution": "MIT OpenCourseWare",
+    "description": "Introduces the linear algebra principles needed for the course: matrix-vector multiplication Ax, the column space of a matrix, and rank.",
+    "language": "en",
+    "type": "whiteboard",
+    "license": "CC BY-NC-SA",
+    "original_filename": "",
+    "duration_ms": 0,
+    "segment": {
+        "start_ms": 0,
+        "end_ms": 0
+    },
+    "sha256": "",
+    "downloaded_at": "2026-11-27"
+}

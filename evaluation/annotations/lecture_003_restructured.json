@@ -1,0 +1,1080 @@
+{
+    "video_id": "mbyG85GZ0PI",
+    "title": "Lecture 01 - The Learning Problem",
+    "instructor": "Yaser Abu-Mostafa",
+    "duration_ms": 4887243,
+    "language": "English",
+    "video_type": "educational_lecture",
+    "verification_status": "preliminary_unverified",
+    "teaching_units": [
+        {
+            "unit_id": 1,
+            "start_ms": 0,
+            "end_ms": 152000,
+            "topic": "Course Introduction",
+            "description": "Briefly introduces the course and its purpose. Keep only the essential context.",
+            "importance": 0.45,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 2,
+            "start_ms": 152000,
+            "end_ms": 248000,
+            "topic": "Lecture Roadmap",
+            "description": "Introduces the topics covered in the lecture and prepares students for the learning problem.",
+            "importance": 0.55,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 3,
+            "start_ms": 248000,
+            "end_ms": 352000,
+            "topic": "Netflix Example",
+            "description": "Uses Netflix recommendations to motivate machine learning and explain why learning patterns from data is useful.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 4,
+            "start_ms": 352000,
+            "end_ms": 477000,
+            "topic": "Three Components of ML",
+            "description": "Explains the three central ingredients: a pattern to learn, difficulty specifying it manually, and available data.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 5,
+            "start_ms": 477000,
+            "end_ms": 566000,
+            "topic": "Movie Rating Model",
+            "description": "Explains how movie and viewer characteristics can be represented as factors and used to predict ratings.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 6,
+            "start_ms": 566000,
+            "end_ms": 600000,
+            "topic": "Why Manual Modeling Is Not ML",
+            "description": "Distinguishes manually specifying a complete model from learning a useful pattern from examples.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 7,
+            "start_ms": 600000,
+            "end_ms": 755000,
+            "topic": "Learning Through Data",
+            "description": "Explains how a system can infer a useful model by examining examples and their outcomes.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 8,
+            "start_ms": 755000,
+            "end_ms": 790000,
+            "topic": "From Example to Abstract Problem",
+            "description": "Connects practical examples to the more general mathematical learning problem.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 9,
+            "start_ms": 790000,
+            "end_ms": 877000,
+            "topic": "Credit Approval Example",
+            "description": "Introduces credit approval as a classification problem using applicant information and approval decisions.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 10,
+            "start_ms": 877000,
+            "end_ms": 1200000,
+            "topic": "Formal Learning Problem",
+            "description": "Defines input, output, target function, training examples, and the hypothesis selected by a learning algorithm.",
+            "importance": 1.0,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 11,
+            "start_ms": 1200000,
+            "end_ms": 1300000,
+            "topic": "Why Hypothesis Set Matters",
+            "description": "Explains why the set of candidate hypotheses constrains what the learning system can learn.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 12,
+            "start_ms": 1300000,
+            "end_ms": 1419000,
+            "topic": "Hypothesis Notation and Learning Model",
+            "description": "Introduces the notation for hypotheses and the relationship between data, hypotheses, and the learning algorithm.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 13,
+            "start_ms": 1419000,
+            "end_ms": 1550000,
+            "topic": "Perceptron and Weights",
+            "description": "Explains the perceptron as a weighted combination of input features used for classification.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 14,
+            "start_ms": 1550000,
+            "end_ms": 1662000,
+            "topic": "Parameters and Linear Separability",
+            "description": "Explains perceptron parameters and how a linear boundary separates examples into classes.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 15,
+            "start_ms": 1662000,
+            "end_ms": 1759000,
+            "topic": "Artificial Coordinate and Vector Form",
+            "description": "Introduces the artificial coordinate x0 = 1 and expresses the perceptron using vector notation.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 16,
+            "start_ms": 1759000,
+            "end_ms": 1817000,
+            "topic": "Learning Algorithm Introduction",
+            "description": "Introduces the need for an algorithm that uses training examples to select or improve a hypothesis.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 17,
+            "start_ms": 1817000,
+            "end_ms": 2094000,
+            "topic": "Perceptron Learning Algorithm",
+            "description": "Explains the misclassified-point update rule, geometric interpretation, and convergence when data is linearly separable.",
+            "importance": 1.0,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 18,
+            "start_ms": 2094000,
+            "end_ms": 2151000,
+            "topic": "PLA Limitation and Generalization",
+            "description": "Explains that fitting training examples does not by itself guarantee correct predictions on unseen examples.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 19,
+            "start_ms": 2151000,
+            "end_ms": 2296000,
+            "topic": "General Premise and Learning Types",
+            "description": "Introduces the general premise of learning and connects it to different learning settings.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 20,
+            "start_ms": 2296000,
+            "end_ms": 2453000,
+            "topic": "Supervised Learning",
+            "description": "Explains learning from labeled input-output examples, including the coin-recognition illustration.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 21,
+            "start_ms": 2453000,
+            "end_ms": 2640000,
+            "topic": "Unsupervised Learning",
+            "description": "Explains discovering structure or groups in data when examples are not supplied with labels.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 22,
+            "start_ms": 2640000,
+            "end_ms": 2725000,
+            "topic": "Portuguese Example and Higher Representation",
+            "description": "Illustrates how exposure to language without explicit labels can help a learner develop higher-level representations.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 23,
+            "start_ms": 2725000,
+            "end_ms": 2850000,
+            "topic": "Reinforcement Learning Introduction",
+            "description": "Explains learning through actions and feedback or rewards rather than direct labels.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 24,
+            "start_ms": 2850000,
+            "end_ms": 2995000,
+            "topic": "Backgammon Example",
+            "description": "Illustrates reinforcement learning through game states, actions, outcomes, and feedback from repeated play.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 25,
+            "start_ms": 2995000,
+            "end_ms": 3010000,
+            "topic": "Learning Problem Summary",
+            "description": "Summarizes the main ingredients and premise of the learning problem.",
+            "importance": 0.95,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 26,
+            "start_ms": 3010000,
+            "end_ms": 3074000,
+            "topic": "Learning Puzzle Introduction",
+            "description": "Introduces a puzzle that demonstrates the difficulty of inferring a general rule from limited observations.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 27,
+            "start_ms": 3074000,
+            "end_ms": 3177000,
+            "topic": "3x3 Pattern Puzzle",
+            "description": "Uses a 3x3 pattern puzzle to illustrate how different rules may explain the same observations.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 28,
+            "start_ms": 3177000,
+            "end_ms": 3277000,
+            "topic": "Multiple Functions Fit Same Data",
+            "description": "Explains that many candidate functions can agree with the observed training examples.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 29,
+            "start_ms": 3277000,
+            "end_ms": 3324000,
+            "topic": "Generalization vs Memorization",
+            "description": "Distinguishes learning a pattern that generalizes from simply memorizing the training data.",
+            "importance": 1.0,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 30,
+            "start_ms": 3324000,
+            "end_ms": 3381000,
+            "topic": "Break and Q&A Introduction",
+            "description": "Contains break and question-and-answer transition material that is not essential to the lecture's core teaching sequence.",
+            "importance": 0.05,
+            "action": "REMOVE"
+        },
+        {
+            "unit_id": 31,
+            "start_ms": 3381000,
+            "end_ms": 3563000,
+            "topic": "Linear Separability and Pocket Algorithm",
+            "description": "Explains linear separability and introduces the Pocket Algorithm as an approach when perfect perceptron convergence is not guaranteed.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 32,
+            "start_ms": 3563000,
+            "end_ms": 3683000,
+            "topic": "Pattern Existence and Data Snooping",
+            "description": "Explains the danger of finding apparent patterns by repeatedly examining data and the importance of independent evaluation.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 33,
+            "start_ms": 3683000,
+            "end_ms": 3800000,
+            "topic": "Machine Learning and Statistics",
+            "description": "Compares machine learning and statistics, preserving their shared mathematical foundations and differing emphases.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 34,
+            "start_ms": 3800000,
+            "end_ms": 3868000,
+            "topic": "Applications and Optimization",
+            "description": "Explains the role of optimization as a tool and the need to choose methods suited to the learning task.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 35,
+            "start_ms": 3868000,
+            "end_ms": 3923000,
+            "topic": "Hypothesis Set Complexity",
+            "description": "Explains that hypothesis sets may be finite or infinite, discrete or continuous, and vary greatly in complexity.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 36,
+            "start_ms": 3923000,
+            "end_ms": 4029000,
+            "topic": "Sampling Bias",
+            "description": "Uses the bank applicant example to explain how biased historical data can produce misleading learned models.",
+            "importance": 0.98,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 37,
+            "start_ms": 4029000,
+            "end_ms": 4136000,
+            "topic": "Amount of Data",
+            "description": "Discusses how the amount of available data affects learning and why data requirements depend on the problem.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 38,
+            "start_ms": 4136000,
+            "end_ms": 4230000,
+            "topic": "Model Complexity and Overfitting",
+            "description": "Explains overfitting through the high-degree polynomial example and the relationship between model complexity and generalization.",
+            "importance": 1.0,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 39,
+            "start_ms": 4230000,
+            "end_ms": 4274000,
+            "topic": "Validation",
+            "description": "Introduces validation as a way to evaluate how well a learned model performs beyond its training examples.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 40,
+            "start_ms": 4274000,
+            "end_ms": 4348000,
+            "topic": "Computation vs Generalization",
+            "description": "Distinguishes computational difficulty from the central challenge of achieving good generalization.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 41,
+            "start_ms": 4348000,
+            "end_ms": 4385000,
+            "topic": "Binary and Real-Valued Functions",
+            "description": "Clarifies that learning problems can involve binary outputs as well as real-valued predictions.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 42,
+            "start_ms": 4385000,
+            "end_ms": 4475000,
+            "topic": "Model Selection and Error Function",
+            "description": "Explains selecting a hypothesis set and learning algorithm, and minimizing an appropriate error function.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 43,
+            "start_ms": 4475000,
+            "end_ms": 4553000,
+            "topic": "Perceptron Threshold Question",
+            "description": "Briefly clarifies the perceptron's threshold behavior and the classification of boundary cases.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 44,
+            "start_ms": 4553000,
+            "end_ms": 4636000,
+            "topic": "Problems That Cannot Be Learned",
+            "description": "Explains that learning is not possible without suitable patterns, a learnable target, and sufficient relevant data.",
+            "importance": 0.95,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 45,
+            "start_ms": 4636000,
+            "end_ms": 4680000,
+            "topic": "Why Learning Theory Matters",
+            "description": "Explains why mathematical learning theory is needed to establish what learning methods can and cannot do.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 46,
+            "start_ms": 4680000,
+            "end_ms": 4734000,
+            "topic": "Perceptron and Biological Neurons",
+            "description": "Briefly connects the perceptron to the biological-neuron inspiration of weighted signals and threshold activation.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 47,
+            "start_ms": 4734000,
+            "end_ms": 4827000,
+            "topic": "Model Selection and Hierarchical Methods",
+            "description": "Introduces Bayesian and hierarchical approaches and Structural Risk Minimization as ways to manage model selection.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 48,
+            "start_ms": 4827000,
+            "end_ms": 4887243,
+            "topic": "Theory vs Practice and Closing",
+            "description": "Closes by connecting theoretical learning principles to practical machine-learning tools.",
+            "importance": 0.7,
+            "action": "SHORTEN"
+        }
+    ],
+    "important_concepts": [
+        {
+            "start_ms": 877000,
+            "end_ms": 1200000,
+            "concept": "Formal Learning Problem",
+            "description": "Input, output, target function, training examples, and hypothesis.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 1200000,
+            "end_ms": 1299000,
+            "concept": "Hypothesis Set",
+            "description": "The candidate functions that the learning algorithm can select from.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 1419000,
+            "end_ms": 1759000,
+            "concept": "Perceptron",
+            "description": "A weighted linear classification model with a threshold.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 1759000,
+            "end_ms": 2094000,
+            "concept": "Perceptron Learning Algorithm",
+            "description": "Updates the weights using a misclassified training example.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 2094000,
+            "end_ms": 2151000,
+            "concept": "Generalization",
+            "description": "Correct performance on unseen examples is not guaranteed by training accuracy.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 2296000,
+            "end_ms": 2453000,
+            "concept": "Supervised Learning",
+            "description": "Learning from labeled input-output examples.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 2453000,
+            "end_ms": 2640000,
+            "concept": "Unsupervised Learning",
+            "description": "Finding structure in data without supplied labels.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 2725000,
+            "end_ms": 2850000,
+            "concept": "Reinforcement Learning",
+            "description": "Learning through actions and feedback or rewards.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 3277000,
+            "end_ms": 3324000,
+            "concept": "Generalization vs Memorization",
+            "description": "Explains why fitting observed examples does not guarantee good performance on unseen data.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 3381000,
+            "end_ms": 3563000,
+            "concept": "Linear Separability and Pocket Algorithm",
+            "description": "Explains linear separability and introduces the Pocket Algorithm.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 3563000,
+            "end_ms": 3683000,
+            "concept": "Data Snooping",
+            "description": "Explains how repeatedly examining data can produce misleading apparent patterns.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 3868000,
+            "end_ms": 3913000,
+            "concept": "Hypothesis Set Complexity",
+            "description": "The complexity and size of the candidate hypothesis set.",
+            "importance": 0.9
+        },
+        {
+            "start_ms": 3913000,
+            "end_ms": 4029000,
+            "concept": "Sampling Bias",
+            "description": "Biased training samples can lead to misleading conclusions.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 4029000,
+            "end_ms": 4136000,
+            "concept": "Amount of Data",
+            "description": "The amount of training data influences learning.",
+            "importance": 0.9
+        },
+        {
+            "start_ms": 4136000,
+            "end_ms": 4230000,
+            "concept": "Overfitting",
+            "description": "An overly complex model may memorize training examples instead of generalizing.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 4230000,
+            "end_ms": 4274000,
+            "concept": "Validation",
+            "description": "Evaluating model performance beyond the training data.",
+            "importance": 0.9
+        },
+        {
+            "start_ms": 4385000,
+            "end_ms": 4475000,
+            "concept": "Model Selection and Error Function",
+            "description": "Choosing a hypothesis set and learning algorithm using an appropriate error measure.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 4734000,
+            "end_ms": 4827000,
+            "concept": "Structural Risk Minimization",
+            "description": "A model-selection principle for balancing fit and complexity.",
+            "importance": 0.9
+        }
+    ],
+    "must_keep_segments": [
+        {
+            "start_ms": 248000,
+            "end_ms": 352000,
+            "description": "Netflix Example",
+            "reason": "Uses Netflix recommendations to motivate machine learning and explain why learning patterns from data is useful."
+        },
+        {
+            "start_ms": 352000,
+            "end_ms": 477000,
+            "description": "Three Components of ML",
+            "reason": "Explains the three central ingredients: a pattern to learn, difficulty specifying it manually, and available data."
+        },
+        {
+            "start_ms": 477000,
+            "end_ms": 566000,
+            "description": "Movie Rating Model",
+            "reason": "Explains how movie and viewer characteristics can be represented as factors and used to predict ratings."
+        },
+        {
+            "start_ms": 566000,
+            "end_ms": 600000,
+            "description": "Why Manual Modeling Is Not ML",
+            "reason": "Distinguishes manually specifying a complete model from learning a useful pattern from examples."
+        },
+        {
+            "start_ms": 600000,
+            "end_ms": 755000,
+            "description": "Learning Through Data",
+            "reason": "Explains how a system can infer a useful model by examining examples and their outcomes."
+        },
+        {
+            "start_ms": 790000,
+            "end_ms": 877000,
+            "description": "Credit Approval Example",
+            "reason": "Introduces credit approval as a classification problem using applicant information and approval decisions."
+        },
+        {
+            "start_ms": 877000,
+            "end_ms": 1200000,
+            "description": "Formal Learning Problem",
+            "reason": "Defines input, output, target function, training examples, and the hypothesis selected by a learning algorithm."
+        },
+        {
+            "start_ms": 1200000,
+            "end_ms": 1300000,
+            "description": "Why Hypothesis Set Matters",
+            "reason": "Explains why the set of candidate hypotheses constrains what the learning system can learn."
+        },
+        {
+            "start_ms": 1300000,
+            "end_ms": 1419000,
+            "description": "Hypothesis Notation and Learning Model",
+            "reason": "Introduces the notation for hypotheses and the relationship between data, hypotheses, and the learning algorithm."
+        },
+        {
+            "start_ms": 1419000,
+            "end_ms": 1550000,
+            "description": "Perceptron and Weights",
+            "reason": "Explains the perceptron as a weighted combination of input features used for classification."
+        },
+        {
+            "start_ms": 1550000,
+            "end_ms": 1662000,
+            "description": "Parameters and Linear Separability",
+            "reason": "Explains perceptron parameters and how a linear boundary separates examples into classes."
+        },
+        {
+            "start_ms": 1662000,
+            "end_ms": 1759000,
+            "description": "Artificial Coordinate and Vector Form",
+            "reason": "Introduces the artificial coordinate x0 = 1 and expresses the perceptron using vector notation."
+        },
+        {
+            "start_ms": 1817000,
+            "end_ms": 2094000,
+            "description": "Perceptron Learning Algorithm",
+            "reason": "Explains the misclassified-point update rule, geometric interpretation, and convergence when data is linearly separable."
+        },
+        {
+            "start_ms": 2094000,
+            "end_ms": 2151000,
+            "description": "PLA Limitation and Generalization",
+            "reason": "Explains that fitting training examples does not by itself guarantee correct predictions on unseen examples."
+        },
+        {
+            "start_ms": 2296000,
+            "end_ms": 2453000,
+            "description": "Supervised Learning",
+            "reason": "Explains learning from labeled input-output examples, including the coin-recognition illustration."
+        },
+        {
+            "start_ms": 2453000,
+            "end_ms": 2640000,
+            "description": "Unsupervised Learning",
+            "reason": "Explains discovering structure or groups in data when examples are not supplied with labels."
+        },
+        {
+            "start_ms": 2725000,
+            "end_ms": 2850000,
+            "description": "Reinforcement Learning Introduction",
+            "reason": "Explains learning through actions and feedback or rewards rather than direct labels."
+        },
+        {
+            "start_ms": 2995000,
+            "end_ms": 3010000,
+            "description": "Learning Problem Summary",
+            "reason": "Summarizes the main ingredients and premise of the learning problem."
+        },
+        {
+            "start_ms": 3010000,
+            "end_ms": 3074000,
+            "description": "Learning Puzzle Introduction",
+            "reason": "Introduces a puzzle that demonstrates the difficulty of inferring a general rule from limited observations."
+        },
+        {
+            "start_ms": 3074000,
+            "end_ms": 3177000,
+            "description": "3x3 Pattern Puzzle",
+            "reason": "Uses a 3x3 pattern puzzle to illustrate how different rules may explain the same observations."
+        },
+        {
+            "start_ms": 3177000,
+            "end_ms": 3277000,
+            "description": "Multiple Functions Fit Same Data",
+            "reason": "Explains that many candidate functions can agree with the observed training examples."
+        },
+        {
+            "start_ms": 3277000,
+            "end_ms": 3324000,
+            "description": "Generalization vs Memorization",
+            "reason": "Distinguishes learning a pattern that generalizes from simply memorizing the training data."
+        },
+        {
+            "start_ms": 3381000,
+            "end_ms": 3563000,
+            "description": "Linear Separability and Pocket Algorithm",
+            "reason": "Explains linear separability and introduces the Pocket Algorithm as an approach when perfect perceptron convergence is not guaranteed."
+        },
+        {
+            "start_ms": 3563000,
+            "end_ms": 3683000,
+            "description": "Pattern Existence and Data Snooping",
+            "reason": "Explains the danger of finding apparent patterns by repeatedly examining data and the importance of independent evaluation."
+        },
+        {
+            "start_ms": 3868000,
+            "end_ms": 3923000,
+            "description": "Hypothesis Set Complexity",
+            "reason": "Explains that hypothesis sets may be finite or infinite, discrete or continuous, and vary greatly in complexity."
+        },
+        {
+            "start_ms": 3923000,
+            "end_ms": 4029000,
+            "description": "Sampling Bias",
+            "reason": "Uses the bank applicant example to explain how biased historical data can produce misleading learned models."
+        },
+        {
+            "start_ms": 4029000,
+            "end_ms": 4136000,
+            "description": "Amount of Data",
+            "reason": "Discusses how the amount of available data affects learning and why data requirements depend on the problem."
+        },
+        {
+            "start_ms": 4136000,
+            "end_ms": 4230000,
+            "description": "Model Complexity and Overfitting",
+            "reason": "Explains overfitting through the high-degree polynomial example and the relationship between model complexity and generalization."
+        },
+        {
+            "start_ms": 4230000,
+            "end_ms": 4274000,
+            "description": "Validation",
+            "reason": "Introduces validation as a way to evaluate how well a learned model performs beyond its training examples."
+        },
+        {
+            "start_ms": 4385000,
+            "end_ms": 4475000,
+            "description": "Model Selection and Error Function",
+            "reason": "Explains selecting a hypothesis set and learning algorithm, and minimizing an appropriate error function."
+        },
+        {
+            "start_ms": 4553000,
+            "end_ms": 4636000,
+            "description": "Problems That Cannot Be Learned",
+            "reason": "Explains that learning is not possible without suitable patterns, a learnable target, and sufficient relevant data."
+        }
+    ],
+    "removable_segments": [
+        {
+            "start_ms": 0,
+            "end_ms": 152000,
+            "description": "Course Introduction",
+            "reason": "Briefly introduces the course and its purpose. Keep only the essential context.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 152000,
+            "end_ms": 248000,
+            "description": "Lecture Roadmap",
+            "reason": "Introduces the topics covered in the lecture and prepares students for the learning problem.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 755000,
+            "end_ms": 790000,
+            "description": "From Example to Abstract Problem",
+            "reason": "Connects practical examples to the more general mathematical learning problem.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 1759000,
+            "end_ms": 1817000,
+            "description": "Learning Algorithm Introduction",
+            "reason": "Introduces the need for an algorithm that uses training examples to select or improve a hypothesis.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 2151000,
+            "end_ms": 2296000,
+            "description": "General Premise and Learning Types",
+            "reason": "Introduces the general premise of learning and connects it to different learning settings.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 2640000,
+            "end_ms": 2725000,
+            "description": "Portuguese Example and Higher Representation",
+            "reason": "Illustrates how exposure to language without explicit labels can help a learner develop higher-level representations.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 2850000,
+            "end_ms": 2995000,
+            "description": "Backgammon Example",
+            "reason": "Illustrates reinforcement learning through game states, actions, outcomes, and feedback from repeated play.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 3324000,
+            "end_ms": 3381000,
+            "description": "Break and Q&A Introduction",
+            "reason": "Contains break and question-and-answer transition material that is not essential to the lecture's core teaching sequence.",
+            "action": "REMOVE"
+        },
+        {
+            "start_ms": 3683000,
+            "end_ms": 3800000,
+            "description": "Machine Learning and Statistics",
+            "reason": "Compares machine learning and statistics, preserving their shared mathematical foundations and differing emphases.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 3800000,
+            "end_ms": 3868000,
+            "description": "Applications and Optimization",
+            "reason": "Explains the role of optimization as a tool and the need to choose methods suited to the learning task.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 4274000,
+            "end_ms": 4348000,
+            "description": "Computation vs Generalization",
+            "reason": "Distinguishes computational difficulty from the central challenge of achieving good generalization.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 4348000,
+            "end_ms": 4385000,
+            "description": "Binary and Real-Valued Functions",
+            "reason": "Clarifies that learning problems can involve binary outputs as well as real-valued predictions.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 4475000,
+            "end_ms": 4553000,
+            "description": "Perceptron Threshold Question",
+            "reason": "Briefly clarifies the perceptron's threshold behavior and the classification of boundary cases.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 4636000,
+            "end_ms": 4680000,
+            "description": "Why Learning Theory Matters",
+            "reason": "Explains why mathematical learning theory is needed to establish what learning methods can and cannot do.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 4680000,
+            "end_ms": 4734000,
+            "description": "Perceptron and Biological Neurons",
+            "reason": "Briefly connects the perceptron to the biological-neuron inspiration of weighted signals and threshold activation.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 4734000,
+            "end_ms": 4827000,
+            "description": "Model Selection and Hierarchical Methods",
+            "reason": "Introduces Bayesian and hierarchical approaches and Structural Risk Minimization as ways to manage model selection.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 4827000,
+            "end_ms": 4887243,
+            "description": "Theory vs Practice and Closing",
+            "reason": "Closes by connecting theoretical learning principles to practical machine-learning tools.",
+            "action": "SHORTEN"
+        }
+    ],
+    "prerequisites": [
+        {
+            "topic": "Basic functions and variables",
+            "required_before": "Formal Learning Problem",
+            "description": "Students should understand functions, inputs, outputs, and variables."
+        },
+        {
+            "topic": "Basic vectors and coordinates",
+            "required_before": "Perceptron and Weights",
+            "description": "Students should be comfortable with coordinates, vectors, and weighted sums."
+        },
+        {
+            "topic": "Binary classification",
+            "required_before": "Perceptron",
+            "description": "Students should understand assigning examples to one of two classes."
+        },
+        {
+            "topic": "Training examples",
+            "required_before": "Perceptron Learning Algorithm",
+            "description": "Students should understand labeled examples and training data."
+        },
+        {
+            "topic": "Training and unseen data",
+            "required_before": "Generalization",
+            "description": "Students should distinguish examples used for learning from new examples."
+        },
+        {
+            "topic": "Labels and features",
+            "required_before": "Supervised Learning",
+            "description": "Students should understand input features and their associated labels."
+        },
+        {
+            "topic": "Samples and populations",
+            "required_before": "Sampling Bias",
+            "description": "Students should understand that a sample may not represent the full population."
+        },
+        {
+            "topic": "Model complexity",
+            "required_before": "Overfitting",
+            "description": "Students should understand that models can differ in flexibility and complexity."
+        }
+    ],
+    "worked_examples": [
+        {
+            "start_ms": 248000,
+            "end_ms": 352000,
+            "title": "Netflix Recommendation Example",
+            "description": "Uses Netflix recommendations to motivate learning patterns from data.",
+            "importance": 0.9
+        },
+        {
+            "start_ms": 477000,
+            "end_ms": 566000,
+            "title": "Movie Rating Model",
+            "description": "Represents movie and viewer characteristics as factors to predict ratings.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 790000,
+            "end_ms": 877000,
+            "title": "Credit Approval Example",
+            "description": "Frames credit approval as a learning and classification problem.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 1419000,
+            "end_ms": 1759000,
+            "title": "Perceptron Classification",
+            "description": "Uses weighted inputs and a linear boundary to classify examples.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 1817000,
+            "end_ms": 2094000,
+            "title": "Perceptron Weight Update",
+            "description": "Demonstrates updating weights using a misclassified point.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 2296000,
+            "end_ms": 2453000,
+            "title": "Coin Recognition",
+            "description": "Illustrates supervised learning using labeled examples.",
+            "importance": 0.9
+        },
+        {
+            "start_ms": 2453000,
+            "end_ms": 2640000,
+            "title": "Unsupervised Clustering",
+            "description": "Illustrates finding groups without explicit labels.",
+            "importance": 0.9
+        },
+        {
+            "start_ms": 2850000,
+            "end_ms": 2995000,
+            "title": "Backgammon",
+            "description": "Illustrates reinforcement learning through game outcomes and feedback.",
+            "importance": 0.85
+        },
+        {
+            "start_ms": 3074000,
+            "end_ms": 3177000,
+            "title": "3x3 Pattern Puzzle",
+            "description": "Shows that multiple rules can fit the same observed examples.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 3913000,
+            "end_ms": 4029000,
+            "title": "Bank Sampling Bias",
+            "description": "Shows how using only previously accepted applicants can bias a learned model.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 4136000,
+            "end_ms": 4230000,
+            "title": "High-Degree Polynomial Overfitting",
+            "description": "Shows how a complex polynomial can fit training points but fail to generalize.",
+            "importance": 1.0
+        }
+    ],
+    "slide_intervals": [
+        {
+            "start_ms": 152000,
+            "end_ms": 926000,
+            "description": "Learning problem and credit approval example.",
+            "visual_content": "Problem illustration and customer-related examples.",
+            "verified": false
+        },
+        {
+            "start_ms": 926000,
+            "end_ms": 1387000,
+            "description": "Formal components of the learning problem.",
+            "visual_content": "Target function, training examples, hypothesis set, learning algorithm, and final hypothesis.",
+            "verified": false
+        },
+        {
+            "start_ms": 1387000,
+            "end_ms": 1655000,
+            "description": "Perceptron model.",
+            "visual_content": "Input attributes, weights, threshold, and classification formula.",
+            "verified": false
+        },
+        {
+            "start_ms": 1655000,
+            "end_ms": 2082000,
+            "description": "Perceptron Learning Algorithm.",
+            "visual_content": "Weight vector, misclassified examples, and weight update rule.",
+            "verified": false
+        },
+        {
+            "start_ms": 2283000,
+            "end_ms": 2465000,
+            "description": "Supervised learning.",
+            "visual_content": "Labeled training examples and coin recognition.",
+            "verified": false
+        },
+        {
+            "start_ms": 2465000,
+            "end_ms": 2708000,
+            "description": "Unsupervised learning.",
+            "visual_content": "Unlabeled data and clustering.",
+            "verified": false
+        },
+        {
+            "start_ms": 2708000,
+            "end_ms": 3010000,
+            "description": "Reinforcement learning.",
+            "visual_content": "Actions, feedback, trial and error, and backgammon example.",
+            "verified": false
+        },
+        {
+            "start_ms": 3010000,
+            "end_ms": 3501000,
+            "description": "The learning puzzle.",
+            "visual_content": "Different possible hypotheses that can fit a limited number of training examples.",
+            "verified": false
+        },
+        {
+            "start_ms": 3501000,
+            "end_ms": 3883000,
+            "description": "Statistics, sampling bias, and data requirements.",
+            "visual_content": "Discussion of samples, populations, and learning limitations.",
+            "verified": false
+        },
+        {
+            "start_ms": 3883000,
+            "end_ms": 4502000,
+            "description": "Generalization and overfitting.",
+            "visual_content": "Model complexity, polynomial fitting, and unseen data.",
+            "verified": false
+        },
+        {
+            "start_ms": 4502000,
+            "end_ms": 4887243,
+            "description": "Model selection and lecture conclusion.",
+            "visual_content": "Hypothesis sets, error functions, and concluding discussion.",
+            "verified": false
+        }
+    ]
+}

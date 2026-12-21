@@ -1,0 +1,148 @@
+{
+    "status": "evaluated",
+    "total_concepts": 14,
+    "importance_weighted_confirmed_coverage_percent": 85.77,
+    "details": [
+        {
+            "concept": "Row-Based Matrix-Vector Multiplication",
+            "importance": 0.85,
+            "duration_ms": 114170,
+            "confirmed_keep_ms": 76710,
+            "shorten_uncertain_ms": 37460,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 67.19,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Column-Based Matrix-Vector Multiplication",
+            "importance": 1.0,
+            "duration_ms": 196330,
+            "confirmed_keep_ms": 196330,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Column Space",
+            "importance": 1.0,
+            "duration_ms": 141240,
+            "confirmed_keep_ms": 141240,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Rank and Linear Independence",
+            "importance": 1.0,
+            "duration_ms": 388410,
+            "confirmed_keep_ms": 388410,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Basis for the Column Space",
+            "importance": 1.0,
+            "duration_ms": 181450,
+            "confirmed_keep_ms": 181450,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "A = CR Factorization",
+            "importance": 1.0,
+            "duration_ms": 312260,
+            "confirmed_keep_ms": 312260,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Equality of Row Rank and Column Rank",
+            "importance": 1.0,
+            "duration_ms": 153890,
+            "confirmed_keep_ms": 153890,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Row Space and Transpose",
+            "importance": 1.0,
+            "duration_ms": 567280,
+            "confirmed_keep_ms": 567280,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Random Sampling Through Ax",
+            "importance": 0.8,
+            "duration_ms": 111740,
+            "confirmed_keep_ms": 0,
+            "shorten_uncertain_ms": 111740,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 0.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Column Space Under Matrix Products",
+            "importance": 0.75,
+            "duration_ms": 53450,
+            "confirmed_keep_ms": 0,
+            "shorten_uncertain_ms": 53450,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 0.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "CUR Factorization",
+            "importance": 0.85,
+            "duration_ms": 84530,
+            "confirmed_keep_ms": 84530,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Outer Products",
+            "importance": 1.0,
+            "duration_ms": 191170,
+            "confirmed_keep_ms": 191170,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Computational Complexity of Matrix Multiplication",
+            "importance": 0.8,
+            "duration_ms": 134660,
+            "confirmed_keep_ms": 134660,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        },
+        {
+            "concept": "Row-by-Column Matrix Multiplication",
+            "importance": 0.8,
+            "duration_ms": 57510,
+            "confirmed_keep_ms": 57510,
+            "shorten_uncertain_ms": 0,
+            "uncovered_ms": 0,
+            "confirmed_coverage_percent": 100.0,
+            "potential_coverage_percent": 100.0
+        }
+    ],
+    "note": "KEEP is treated as confirmed temporal coverage. SHORTEN is uncertain because retained subintervals are not specified. This is not semantic verification."
+}

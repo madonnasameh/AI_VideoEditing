@@ -1,0 +1,447 @@
+{
+  "created_at": "2026-12-09T16:58:25.558400+00:00",
+  "transcript_file": "D:\\AI_VideoEditing\\artifacts\\lecture_003\\transcript.json",
+  "repair_count": 44,
+  "repairs": [
+    {
+      "segment_id": "seg_0046",
+      "segment_index": 45,
+      "word_index": 0,
+      "text": "It's",
+      "original_start_ms": 266760,
+      "original_end_ms": 266760,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0123",
+      "segment_index": 122,
+      "word_index": 6,
+      "text": "the",
+      "original_start_ms": 583062,
+      "original_end_ms": 583062,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0156",
+      "segment_index": 155,
+      "word_index": 0,
+      "text": "But",
+      "original_start_ms": 689660,
+      "original_end_ms": 689660,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0162",
+      "segment_index": 161,
+      "word_index": 0,
+      "text": "I",
+      "original_start_ms": 707720,
+      "original_end_ms": 707720,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0368",
+      "segment_index": 367,
+      "word_index": 5,
+      "text": "the",
+      "original_start_ms": 1269520,
+      "original_end_ms": 1269520,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0372",
+      "segment_index": 371,
+      "word_index": 0,
+      "text": "He",
+      "original_start_ms": 1279700,
+      "original_end_ms": 1279700,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0452",
+      "segment_index": 451,
+      "word_index": 4,
+      "text": "to",
+      "original_start_ms": 1500010,
+      "original_end_ms": 1500010,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0664",
+      "segment_index": 663,
+      "word_index": 8,
+      "text": "cetera,",
+      "original_start_ms": 2098610,
+      "original_end_ms": 2098610,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0669",
+      "segment_index": 668,
+      "word_index": 0,
+      "text": "And",
+      "original_start_ms": 2109352,
+      "original_end_ms": 2109352,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0756",
+      "segment_index": 755,
+      "word_index": 8,
+      "text": "and",
+      "original_start_ms": 2367172,
+      "original_end_ms": 2367172,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0766",
+      "segment_index": 765,
+      "word_index": 0,
+      "text": "So",
+      "original_start_ms": 2391892,
+      "original_end_ms": 2391892,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0768",
+      "segment_index": 767,
+      "word_index": 0,
+      "text": "And",
+      "original_start_ms": 2397132,
+      "original_end_ms": 2397132,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0784",
+      "segment_index": 783,
+      "word_index": 5,
+      "text": "the",
+      "original_start_ms": 2436680,
+      "original_end_ms": 2436680,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0818",
+      "segment_index": 817,
+      "word_index": 0,
+      "text": "Is",
+      "original_start_ms": 2531490,
+      "original_end_ms": 2531490,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0848",
+      "segment_index": 847,
+      "word_index": 1,
+      "text": "a",
+      "original_start_ms": 2615510,
+      "original_end_ms": 2615510,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0912",
+      "segment_index": 911,
+      "word_index": 5,
+      "text": "and",
+      "original_start_ms": 2803362,
+      "original_end_ms": 2803362,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0919",
+      "segment_index": 918,
+      "word_index": 5,
+      "text": "that",
+      "original_start_ms": 2821442,
+      "original_end_ms": 2821442,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0921",
+      "segment_index": 920,
+      "word_index": 0,
+      "text": "And",
+      "original_start_ms": 2824262,
+      "original_end_ms": 2824262,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0932",
+      "segment_index": 931,
+      "word_index": 1,
+      "text": "and",
+      "original_start_ms": 2859262,
+      "original_end_ms": 2859262,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0945",
+      "segment_index": 944,
+      "word_index": 0,
+      "text": "So",
+      "original_start_ms": 2896262,
+      "original_end_ms": 2896262,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_0970",
+      "segment_index": 969,
+      "word_index": 0,
+      "text": "Because,",
+      "original_start_ms": 2959672,
+      "original_end_ms": 2959672,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1028",
+      "segment_index": 1027,
+      "word_index": 0,
+      "text": "And",
+      "original_start_ms": 3146780,
+      "original_end_ms": 3146780,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1037",
+      "segment_index": 1036,
+      "word_index": 0,
+      "text": "I",
+      "original_start_ms": 3168610,
+      "original_end_ms": 3168610,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1147",
+      "segment_index": 1146,
+      "word_index": 0,
+      "text": "Let",
+      "original_start_ms": 3517452,
+      "original_end_ms": 3517452,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1213",
+      "segment_index": 1212,
+      "word_index": 0,
+      "text": "OK,",
+      "original_start_ms": 3691820,
+      "original_end_ms": 3691820,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1213",
+      "segment_index": 1212,
+      "word_index": 1,
+      "text": "yeah.",
+      "original_start_ms": 3692060,
+      "original_end_ms": 3692060,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1214",
+      "segment_index": 1213,
+      "word_index": 0,
+      "text": "Statistics",
+      "original_start_ms": 3693660,
+      "original_end_ms": 3693660,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1300",
+      "segment_index": 1299,
+      "word_index": 0,
+      "text": "Because",
+      "original_start_ms": 3946512,
+      "original_end_ms": 3946512,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1304",
+      "segment_index": 1303,
+      "word_index": 0,
+      "text": "And",
+      "original_start_ms": 3960252,
+      "original_end_ms": 3960252,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1309",
+      "segment_index": 1308,
+      "word_index": 0,
+      "text": "But",
+      "original_start_ms": 3972452,
+      "original_end_ms": 3972452,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1378",
+      "segment_index": 1377,
+      "word_index": 0,
+      "text": "But",
+      "original_start_ms": 4155932,
+      "original_end_ms": 4155932,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1412",
+      "segment_index": 1411,
+      "word_index": 0,
+      "text": "But",
+      "original_start_ms": 4243140,
+      "original_end_ms": 4243140,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1414",
+      "segment_index": 1413,
+      "word_index": 0,
+      "text": "So",
+      "original_start_ms": 4253260,
+      "original_end_ms": 4253260,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1426",
+      "segment_index": 1425,
+      "word_index": 1,
+      "text": "so",
+      "original_start_ms": 4289520,
+      "original_end_ms": 4289520,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1464",
+      "segment_index": 1463,
+      "word_index": 4,
+      "text": "in",
+      "original_start_ms": 4391770,
+      "original_end_ms": 4391770,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1467",
+      "segment_index": 1466,
+      "word_index": 1,
+      "text": "then",
+      "original_start_ms": 4401110,
+      "original_end_ms": 4401110,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1504",
+      "segment_index": 1503,
+      "word_index": 5,
+      "text": "that.",
+      "original_start_ms": 4499840,
+      "original_end_ms": 4499840,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1538",
+      "segment_index": 1537,
+      "word_index": 7,
+      "text": "and",
+      "original_start_ms": 4596772,
+      "original_end_ms": 4596772,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1546",
+      "segment_index": 1545,
+      "word_index": 0,
+      "text": "I",
+      "original_start_ms": 4612272,
+      "original_end_ms": 4612272,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1548",
+      "segment_index": 1547,
+      "word_index": 4,
+      "text": "we",
+      "original_start_ms": 4617292,
+      "original_end_ms": 4617292,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1576",
+      "segment_index": 1575,
+      "word_index": 1,
+      "text": "and",
+      "original_start_ms": 4678932,
+      "original_end_ms": 4678932,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1579",
+      "segment_index": 1578,
+      "word_index": 0,
+      "text": "So",
+      "original_start_ms": 4684812,
+      "original_end_ms": 4684812,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1596",
+      "segment_index": 1595,
+      "word_index": 6,
+      "text": "and",
+      "original_start_ms": 4733732,
+      "original_end_ms": 4733732,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    },
+    {
+      "segment_id": "seg_1618",
+      "segment_index": 1617,
+      "word_index": 1,
+      "text": "the",
+      "original_start_ms": 4800460,
+      "original_end_ms": 4800460,
+      "reason": "Invalid zero-duration or reversed word timing",
+      "action": "Set both timestamps to null"
+    }
+  ]
+}

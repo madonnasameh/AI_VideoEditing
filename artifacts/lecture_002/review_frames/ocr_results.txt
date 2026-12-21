@@ -1,0 +1,484 @@
+===========================================================================
+SLIDE 01
+Description: Probabilistic linear regression model.
+Interval: 185000 - 489000 ms
+===========================================================================
+
+FRAME: slide_01_frame_1.jpg
+Timestamp: 187000 ms (187.00s)
+A Justification for Least Squares?
+> Given a training set {(x“, y) for i =1,...,n} in which
+x © RI+ and yl) ER.
+> Do find 6 € R4+! s.t. 6 = argming )>7_,(ho(x) — y)? in
+which h(x) = 67x.
+
+FRAME: slide_01_frame_2.jpg
+Timestamp: 337000 ms (337.00s)
+A Justification for Least Squares?
+We make an assumption (common in statistics) that the data are
+generated according to some model (that may contain random
+choices). That is,
+Here, €') is a random variable that captures “noise” that is,
+unmodeled effects, measurement errors, etc.
+
+FRAME: slide_01_frame_3.jpg
+Timestamp: 487000 ms (487.00s)
+|
+
+7, /
+
+=
+
+a ee” =.
+
+===========================================================================
+SLIDE 02
+Description: Error assumptions.
+Interval: 489000 - 676000 ms
+===========================================================================
+
+FRAME: slide_02_frame_1.jpg
+Timestamp: 491000 ms (491.00s)
+[No readable text detected]
+
+FRAME: slide_02_frame_2.jpg
+Timestamp: 582500 ms (582.50s)
+What properties should we expect from e(’)
+yl) = aT x 4 el,
+Again, it's a model and e“’) is a random variable:
+> Efe] = 0 — the noise is unbiased.
+> The errors for different points are independent and identically
+distributed (called, iid)
+Efe] = Efe Efe] for i £ j.
+and F
+E |(e)*| =o?
+
+FRAME: slide_02_frame_3.jpg
+Timestamp: 674000 ms (674.00s)
+[No readable text detected]
+
+===========================================================================
+SLIDE 03
+Description: Gaussian distribution.
+Interval: 676000 - 1047000 ms
+===========================================================================
+
+FRAME: slide_03_frame_1.jpg
+Timestamp: 678000 ms (678.00s)
+yl) = Tx 4 el,
+Again, it’s a model and e’) is a random variable:
+> Efe] = 0 - the noise is unbiased.
+> The errors for different points are independent and identically
+distributed (called, iid)
+Efe] = Efe] Efe] for i Fj.
+and P
+E () | ae
+Here oc? is some measure of how noisy the data are. Turns out,
+this effectively defines the Gaussian or Normal distribution.
+
+FRAME: slide_03_frame_2.jpg
+Timestamp: 861500 ms (861.50s)
+We write z ~ NV (ue?) nd read these symbols as
+z is distributed as a normal with mean ys and standard
+deviation a.
+or equivalently
+1 (z— pn)?
+P(z) = — = exp; -~———_ }.
+ovr 202
+wy
+Pij-2-0 5 XS pt2-0) = 95,45 P(X S pt2-0) = 97,72 %
+Pip-3-6 SX Spt3-0) = 99.73 PIX S p+3-0) = 99.87 %
+
+FRAME: slide_03_frame_3.jpg
+Timestamp: 1045000 ms (1045.00s)
+We write z ~ N(ju,0) and read these symbols as
+z is distributed as a normal with mean yp and standard
+deviation o.
+or equivalently
+1 (z— pn)?
+P(z) = —= exp; -~———_ }.
+oV2n 202
+Py-losXspeioy=os27% | PIX S ptl-o) = 84.13 %
+Pi-20SXSpe20)s95458% P(X S$ p+2-0) # 97,72 %
+P(p-3-0 S XS pt3-0) * 99.73 % i \ PIX Spt30) = 99.87 ©
+/
+K. —
+im:
+
+===========================================================================
+SLIDE 04
+Description: Conditional probability.
+Interval: 1047000 - 1415000 ms
+===========================================================================
+
+FRAME: slide_04_frame_1.jpg
+Timestamp: 1049000 ms (1049.00s)
+We write z ~ N(u, 07) and read these symbols as
+z is distributed as a normal with mean yp and standard
+deviation o.
+or equivalently
+1 (z— pn)?
+P(z) = —= exp; -~———_ }.
+oV2n 202
+Pip-1-0 5 XS ptl-o) * 68.27% PUX S ptlo) = 84.13%
+P(yr-2-0 5 XS pe2-0) = 95.45 a PUX S pt2-0) # 97,72 %
+Pip-3-0 SX S$ pt3-0) = 99.73 % PUX S pt3-0) = 99.87 &
+
+FRAME: slide_04_frame_2.jpg
+Timestamp: 1231000 ms (1231.00s)
+Notation for Gaussians in our Problem
+Recall in our model,
+y) = OT x 4 6 in which el ~ N(0, 07).
+or in more compact notation:
+y | xO ~ (074,60 ).
+
+equivalently,
+
+. . 1 (y) = 97 x())2
+
+(i) | .@). g) = ——— SA
+
+P(y | x :0) | 262
+
+{ PE We ee ST TP See ae A | )
+
+FRAME: slide_04_frame_3.jpg
+Timestamp: 1413000 ms (1413.00s)
+7 Z |
+| — ——__—__ — Sa ed |
+ed 21), ae ~—— ao —— 1) ||
+| {|
+
+===========================================================================
+SLIDE 05
+Description: Likelihood function.
+Interval: 1415000 - 1640000 ms
+===========================================================================
+
+FRAME: slide_05_frame_1.jpg
+Timestamp: 1417000 ms (1417.00s)
+/ |
+a — ~ Ss es
+aioe |
+
+FRAME: slide_05_frame_2.jpg
+Timestamp: 1527500 ms (1527.50s)
+el
+a
+
+FRAME: slide_05_frame_3.jpg
+Timestamp: 1638000 ms (1638.00s)
+the data the most (is most likely ).
+ul - .
+L(0) =p(y|X; 6) = [[ eo | x; 0) iid assumption
+B Ty (i) _ yli))2
+a ee
+i=1 avon 20
+For convenience, we use the Log Likelihood €(6) = log L(6).
+ue 1 (97 xf) — y())2
+LO Oe ee
+
+===========================================================================
+SLIDE 06
+Description: Log likelihood derivation.
+Interval: 1640000 - 2070000 ms
+===========================================================================
+
+FRAME: slide_06_frame_1.jpg
+Timestamp: 1642000 ms (1642.00s)
+the data the most (is most likely ).
+ul -
+L(@) =p(y|X; 6) = [[ eo” | x; 8) iid assumption
+i=1
+n Ty (i) _ yli))2
+= a aes
+i=1 oV2n 20
+For convenience, we use the Log Likelihood €(@) = log L(6).
+ue 1 (97 xf) — y())2
+(0) =D log ae Oe?
+
+FRAME: slide_06_frame_2.jpg
+Timestamp: 1855000 ms (1855.00s)
+(Log) Likelihoods!
+So we've shown that finding a # to maximize L(@) is the same as
+maximizing
+~ 1
+(0) = Pn FH
+Or minimizing, J(@) directly (why?)
+Takeaway: ‘Under the hood,” solving least squares is
+solving a maximum likelihood problem for a particular
+probabilistic model.
+This view shows a path to generalize to new situations!
+
+FRAME: slide_06_frame_3.jpg
+Timestamp: 2068000 ms (2068.00s)
+|
+|
+|
+i]
+|
+|
+% |
+' ys |
+ns | | |
+=
+= a |
+y, fa——) ‘||
+)
+
+===========================================================================
+SLIDE 07
+Description: Classification.
+Interval: 2070000 - 2264000 ms
+===========================================================================
+
+FRAME: slide_07_frame_1.jpg
+Timestamp: 2072000 ms (2072.00s)
+'
+|
+!
+¢ }
+} N |
+~~ sO oral)
+
+FRAME: slide_07_frame_2.jpg
+Timestamp: 2167000 ms (2167.00s)
+Classification
+Given a training set {(x), y) for §=1,..., a} let y € {0,1}.
+Why not use regression, say least squares? A picture ...
+& Ss <> + — ———_————_
+
+FRAME: slide_07_frame_3.jpg
+Timestamp: 2262000 ms (2262.00s)
+||
+|
+. |
+nes *
+
+===========================================================================
+SLIDE 08
+Description: Sigmoid function.
+Interval: 2264000 - 2513000 ms
+===========================================================================
+
+FRAME: slide_08_frame_1.jpg
+Timestamp: 2266000 ms (2266.00s)
+SS Dis |
+
+FRAME: slide_08_frame_2.jpg
+Timestamp: 2388500 ms (2388.50s)
+Logistic Regression: Link Functions
+Given a training set {(x"), y() for i= 1,...,n} let y!) © {0,1}.
+Want fo(x) € [0,1]. Let's pick a smooth function:
+holx) = g(x)
+Here, g is a link function. There are many... but we'll pick one!
+1
+62) = TF
+=
+J
+-6 -s -2 0 2 4 6
+
+FRAME: slide_08_frame_3.jpg
+Timestamp: 2511000 ms (2511.00s)
+Logistic Regression: Link Functions
+Let's write the Likelihood function. Recall:
+Ply =1| x:0) =ho(x)
+P(y =0| x; 0) =1 — ho(x)
+Then,
+or -
+£(6) =P(y | X;6) = TJ p(y"? | x; 6)
+i=1
+n
+=] tol) = a(x)" exponents encode “if-then”
+i=1
+
+===========================================================================
+SLIDE 09
+Description: Logistic regression likelihood.
+Interval: 2513000 - 2696000 ms
+===========================================================================
+
+FRAME: slide_09_frame_1.jpg
+Timestamp: 2515000 ms (2515.00s)
+Logistic Regression: Link Functions
+Let's write the Likelihood function. Recall:
+Ply =1| x:0) =ho(x)
+P(y =0| x; 0) =1 — ho(x)
+Then,
+or -
+£(6) =P(y | X;6) = TJ p(y"? | x; 6)
+i=1
+n
+=] tolx (1 = (x) exponents encode “if-then”
+i=1
+
+FRAME: slide_09_frame_2.jpg
+Timestamp: 2604500 ms (2604.50s)
+Now to solve it...
+£(8) = log L(8) = D> y log hax") + (1 — y) log(1 — ha(x!))
+i=1
+
+We maximize for @ but we already saw how to do this! Just
+
+compute derivative, run (S)GD and you're done with it!
+Takeaway: This is another example of the max likelihood
+method: we setup the likelihood, take logs, and compute
+derivatives.
+
+FRAME: slide_09_frame_3.jpg
+Timestamp: 2694000 ms (2694.00s)
+‘
+|
+“\¥
+3 =?  y
+, Stanf
+
+===========================================================================
+SLIDE 10
+Description: Gradient derivation.
+Interval: 2696000 - 2878000 ms
+===========================================================================
+
+FRAME: slide_10_frame_1.jpg
+Timestamp: 2698000 ms (2698.00s)
+['
+;
+: |
+
+2)
+:
+deg
+— ~ ] et
+=
+= / Stanford
+
+FRAME: slide_10_frame_2.jpg
+Timestamp: 2787000 ms (2787.00s)
+Time Permitting: There is magic in the derivative. . .
+Even more, the batch update can be written in a remarkably
+familiar form:
+
+BD = Gf 4 Sy — ho(x)) x0),
+Jeb
+We sketch why (you can check!) We drop superscripts to simplify
+notation and examine a single data point:
+y log ho(x) + (1 — y) log(1 — ho(x))
+= — ylog(1 + e~°"*) + (1 — y)(-07 x) — (1 - y) log(1 + e-”™*)
+= —log(1 + e-*"*) — (1 y)(87x)
+We used 1 — ha(x) = re: We now compute the derivative of
+this expression wrt @ and get:
+e- 07x
+Ta ectx* ~ (1 — y)x = (y — ho(x))x
+
+FRAME: slide_10_frame_3.jpg
+Timestamp: 2876000 ms (2876.00s)
+Y a | |
+i |
+= Bi Stanford
+
+===========================================================================
+SLIDE 11
+Description: Newton's method.
+Interval: 2878000 - 3060000 ms
+===========================================================================
+
+FRAME: slide_11_frame_1.jpg
+Timestamp: 2880000 ms (2880.00s)
+Newton's Method
+Given f : R4 > R find x s.t. f(x) = 0.
+
+FRAME: slide_11_frame_2.jpg
+Timestamp: 2969000 ms (2969.00s)
+|
+ch N <i i
+— 7 Ly -
+co. = 2A —s ail!
+, |]
+
+FRAME: slide_11_frame_3.jpg
+Timestamp: 3058000 ms (3058.00s)
+Newton's Method (Drawn in Class)
+Given f : R4 > R find x s.t. f(x) = 0.
+JL
+| 94, de)
+©,
+
+===========================================================================
+SLIDE 12
+Description: Hessian matrix.
+Interval: 3060000 - 3303000 ms
+===========================================================================
+
+FRAME: slide_12_frame_1.jpg
+Timestamp: 3062000 ms (3062.00s)
+Newton's Method (Drawn in Class)
+Given f : R4 > R find x s.t. f(x) = 0.
+£124
+ro
+
+FRAME: slide_12_frame_2.jpg
+Timestamp: 3181500 ms (3181.50s)
+Newton's Method (Drawn in Class)
+Given f : R4 > R find x s.t. f(x) = 0.
+Pie) s V. Lig Ji O- By ¥
+Vi
+
+FRAME: slide_12_frame_3.jpg
+Timestamp: 3301000 ms (3301.00s)
+i
+i]
+| | |
+|
+’ |
+al |
+\
+p f |
+al! |
+aha i
+ss {| St Word
+—— > r [
+
+===========================================================================
+SLIDE 13
+Description: Optimization methods comparison.
+Interval: 3303000 - 3425000 ms
+===========================================================================
+
+FRAME: slide_13_frame_1.jpg
+Timestamp: 3305000 ms (3305.00s)
+|
+|
+i
+4
+|
+i Yl
+| a
+\ =
+
+FRAME: slide_13_frame_2.jpg
+Timestamp: 3364000 ms (3364.00s)
+Optimization Method Summary
+Method | Compute per Step Number of Steps
+‘me Sef) —— we —
+Minibatch SGD Of\B] - d)) Moderate
+GD | O{nd) Few
+Newton | O(nd? + d3) Very few
+> In classical stats, d is small (< 100), n is often small, and
+exact parameters matter
+>» In modern ML, d is huge (billions, trillions), n is huge
+(trillions), and parameters used only for prediction
+>» Asa result, (minibatch) SGD is the workhorse of ML.
+
+FRAME: slide_13_frame_3.jpg
+Timestamp: 3423000 ms (3423.00s)
+Optimization Method Summary
+Method | Compute per Step Number of Steps
+—___SGD| Od) Many
+Minibatch SGD O(|B| - d) Moderate
+GD O(nd) Few
+Newton | O(nd* +d”) Very few
+> In classical stats, d is small (< 100), nis often small, and
+exact parameters matter
+> In modern ML, d is huge (billions, trillions), n is huge
+(trillions), and parameters used only for prediction
+>» Asa result, (minibatch) SGD is the workhorse of ML.

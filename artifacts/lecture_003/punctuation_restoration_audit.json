@@ -1,0 +1,3840 @@
+{
+    "created_at": "2026-12-09T20:06:27.640875+00:00",
+    "model": "Horizon-Labs/punctuation-restoration-small",
+    "source": "artifacts\\lecture_003\\transcript.json",
+    "candidate": "artifacts\\lecture_003\\transcript_punctuated_candidate.json",
+    "backup": "artifacts\\lecture_003\\transcript_before_punctuation_restoration.json",
+    "segments_processed": 1640,
+    "segments_skipped": 0,
+    "words_processed": 13676,
+    "punctuation_changes": 366,
+    "skipped_segments": [],
+    "changes": [
+        {
+            "segment_id": "seg_0007",
+            "changes": [
+                {
+                    "original": "practice",
+                    "updated": "practice,",
+                    "model_label": ",",
+                    "model_confidence": 0.4943958520889282
+                },
+                {
+                    "original": "thumb",
+                    "updated": "thumb.",
+                    "model_label": ".",
+                    "model_confidence": 0.7792139053344727
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0013",
+            "changes": [
+                {
+                    "original": "it",
+                    "updated": "it,",
+                    "model_label": ",",
+                    "model_confidence": 0.6236464977264404
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0014",
+            "changes": [
+                {
+                    "original": "well,",
+                    "updated": "well?",
+                    "model_label": "?",
+                    "model_confidence": 0.5205578804016113
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0016",
+            "changes": [
+                {
+                    "original": "course",
+                    "updated": "course.",
+                    "model_label": ".",
+                    "model_confidence": 0.8357613682746887
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0020",
+            "changes": [
+                {
+                    "original": "with",
+                    "updated": "with.",
+                    "model_label": ".",
+                    "model_confidence": 0.7955703139305115
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0022",
+            "changes": [
+                {
+                    "original": "there,",
+                    "updated": "there.",
+                    "model_label": ".",
+                    "model_confidence": 0.7270591855049133
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0025",
+            "changes": [
+                {
+                    "original": "theory",
+                    "updated": "theory,",
+                    "model_label": ",",
+                    "model_confidence": 0.5295200347900391
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0028",
+            "changes": [
+                {
+                    "original": "course",
+                    "updated": "course,",
+                    "model_label": ",",
+                    "model_confidence": 0.6763643622398376
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0032",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.9476635456085205
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0035",
+            "changes": [
+                {
+                    "original": "then",
+                    "updated": "then,",
+                    "model_label": ",",
+                    "model_confidence": 0.617146372795105
+                },
+                {
+                    "original": "problem,",
+                    "updated": "problem.",
+                    "model_label": ".",
+                    "model_confidence": 0.927366316318512
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0040",
+            "changes": [
+                {
+                    "original": "course",
+                    "updated": "course.",
+                    "model_label": ".",
+                    "model_confidence": 0.984697699546814
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0043",
+            "changes": [
+                {
+                    "original": "so",
+                    "updated": "so,",
+                    "model_label": ",",
+                    "model_confidence": 0.6289119124412537
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0045",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.8708029985427856
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0054",
+            "changes": [
+                {
+                    "original": "improvement",
+                    "updated": "improvement.",
+                    "model_label": ".",
+                    "model_confidence": 0.8874048590660095
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0055",
+            "changes": [
+                {
+                    "original": "that.",
+                    "updated": "that?",
+                    "model_label": "?",
+                    "model_confidence": 0.697403073310852
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0057",
+            "changes": [
+                {
+                    "original": "-on",
+                    "updated": "-on.",
+                    "model_label": ".",
+                    "model_confidence": 0.4834896922111511
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0058",
+            "changes": [
+                {
+                    "original": "recommendation",
+                    "updated": "recommendation.",
+                    "model_label": ".",
+                    "model_confidence": 0.8357747197151184
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0059",
+            "changes": [
+                {
+                    "original": "money",
+                    "updated": "money,",
+                    "model_label": ",",
+                    "model_confidence": 0.6417622566223145
+                },
+                {
+                    "original": "dollar",
+                    "updated": "dollar.",
+                    "model_label": ".",
+                    "model_confidence": 0.80568927526474
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0060",
+            "changes": [
+                {
+                    "original": "learning",
+                    "updated": "learning,",
+                    "model_label": ",",
+                    "model_confidence": 0.5407784581184387
+                },
+                {
+                    "original": "example",
+                    "updated": "example,",
+                    "model_label": ",",
+                    "model_confidence": 0.702589213848114
+                },
+                {
+                    "original": "forecasting",
+                    "updated": "forecasting.",
+                    "model_label": ".",
+                    "model_confidence": 0.884559154510498
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0061",
+            "changes": [
+                {
+                    "original": "money",
+                    "updated": "money.",
+                    "model_label": ".",
+                    "model_confidence": 0.8512812256813049
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0062",
+            "changes": [
+                {
+                    "original": "Okay",
+                    "updated": "Okay,",
+                    "model_label": ",",
+                    "model_confidence": 0.8910534381866455
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0064",
+            "changes": [
+                {
+                    "original": "applications",
+                    "updated": "applications.",
+                    "model_label": ".",
+                    "model_confidence": 0.7547268271446228
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0066",
+            "changes": [
+                {
+                    "original": "algorithms",
+                    "updated": "algorithms.",
+                    "model_label": ".",
+                    "model_confidence": 0.931237518787384
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0067",
+            "changes": [
+                {
+                    "original": "prize",
+                    "updated": "prize.",
+                    "model_label": ".",
+                    "model_confidence": 0.8908237814903259
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0068",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.6135045289993286
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0069",
+            "changes": [
+                {
+                    "original": "learning",
+                    "updated": "learning,",
+                    "model_label": ",",
+                    "model_confidence": 0.6390516757965088
+                },
+                {
+                    "original": "components",
+                    "updated": "components.",
+                    "model_label": ".",
+                    "model_confidence": 0.8050598502159119
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0070",
+            "changes": [
+                {
+                    "original": "field",
+                    "updated": "field,",
+                    "model_label": ",",
+                    "model_confidence": 0.7380191087722778
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0071",
+            "changes": [
+                {
+                    "original": "tool",
+                    "updated": "tool.",
+                    "model_label": ".",
+                    "model_confidence": 0.9167518615722656
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0073",
+            "changes": [
+                {
+                    "original": "exists",
+                    "updated": "exists.",
+                    "model_label": ".",
+                    "model_confidence": 0.5231519341468811
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0074",
+            "changes": [
+                {
+                    "original": "exist",
+                    "updated": "exist,",
+                    "model_label": ",",
+                    "model_confidence": 0.7475038170814514
+                },
+                {
+                    "original": "for",
+                    "updated": "for.",
+                    "model_label": ".",
+                    "model_confidence": 0.883952260017395
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0075",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5343620777130127
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0077",
+            "changes": [
+                {
+                    "original": "movies",
+                    "updated": "movies.",
+                    "model_label": ".",
+                    "model_confidence": 0.86161208152771
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0078",
+            "changes": [
+                {
+                    "original": "movie",
+                    "updated": "movie.",
+                    "model_label": ".",
+                    "model_confidence": 0.9776089191436768
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0079",
+            "changes": [
+                {
+                    "original": "much",
+                    "updated": "much.",
+                    "model_label": ".",
+                    "model_confidence": 0.7211585640907288
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0080",
+            "changes": [
+                {
+                    "original": "discovered",
+                    "updated": "discovered.",
+                    "model_label": ".",
+                    "model_confidence": 0.8437528014183044
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0081",
+            "changes": [
+                {
+                    "original": "mathematically",
+                    "updated": "mathematically.",
+                    "model_label": ".",
+                    "model_confidence": 0.9064311385154724
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0082",
+            "changes": [
+                {
+                    "original": "movies",
+                    "updated": "movies.",
+                    "model_label": ".",
+                    "model_confidence": 0.7689034938812256
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0083",
+            "changes": [
+                {
+                    "original": "mathematically",
+                    "updated": "mathematically,",
+                    "model_label": ",",
+                    "model_confidence": 0.5750192403793335
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0084",
+            "changes": [
+                {
+                    "original": "data",
+                    "updated": "data?",
+                    "model_label": "?",
+                    "model_confidence": 0.4439762830734253
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0085",
+            "changes": [
+                {
+                    "original": "own",
+                    "updated": "own.",
+                    "model_label": ".",
+                    "model_confidence": 0.9528505802154541
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0087",
+            "changes": [
+                {
+                    "original": "important",
+                    "updated": "important.",
+                    "model_label": ".",
+                    "model_confidence": 0.816935658454895
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0088",
+            "changes": [
+                {
+                    "original": "that",
+                    "updated": "that,",
+                    "model_label": ",",
+                    "model_confidence": 0.7675443291664124
+                },
+                {
+                    "original": "luck",
+                    "updated": "luck.",
+                    "model_label": ".",
+                    "model_confidence": 0.9728145599365234
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0090",
+            "changes": [
+                {
+                    "original": "application",
+                    "updated": "application,",
+                    "model_label": ",",
+                    "model_confidence": 0.46463507413864136
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0091",
+            "changes": [
+                {
+                    "original": "be",
+                    "updated": "be.",
+                    "model_label": ".",
+                    "model_confidence": 0.9610586166381836
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0092",
+            "changes": [
+                {
+                    "original": "make",
+                    "updated": "make?",
+                    "model_label": "?",
+                    "model_confidence": 0.7710903882980347
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0095",
+            "changes": [
+                {
+                    "original": "data",
+                    "updated": "data,",
+                    "model_label": ",",
+                    "model_confidence": 0.8466616272926331
+                },
+                {
+                    "original": "business",
+                    "updated": "business.",
+                    "model_label": ".",
+                    "model_confidence": 0.9245709180831909
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0096",
+            "changes": [
+                {
+                    "original": "don't",
+                    "updated": "don't,",
+                    "model_label": ",",
+                    "model_confidence": 0.8511609435081482
+                },
+                {
+                    "original": "luck",
+                    "updated": "luck.",
+                    "model_label": ".",
+                    "model_confidence": 0.9833068251609802
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0097",
+            "changes": [
+                {
+                    "original": "components",
+                    "updated": "components,",
+                    "model_label": ",",
+                    "model_confidence": 0.6878044009208679
+                },
+                {
+                    "original": "learning",
+                    "updated": "learning.",
+                    "model_label": ".",
+                    "model_confidence": 0.8646602630615234
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0098",
+            "changes": [
+                {
+                    "original": "it",
+                    "updated": "it.",
+                    "model_label": ".",
+                    "model_confidence": 0.9521331191062927
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0099",
+            "changes": [
+                {
+                    "original": "it",
+                    "updated": "it.",
+                    "model_label": ".",
+                    "model_confidence": 0.5850679874420166
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0100",
+            "changes": [
+                {
+                    "original": "factors",
+                    "updated": "factors.",
+                    "model_label": ".",
+                    "model_confidence": 0.694069504737854
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0101",
+            "changes": [
+                {
+                    "original": "will",
+                    "updated": "will.",
+                    "model_label": ".",
+                    "model_confidence": 0.9010772109031677
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0102",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7025455236434937
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0103",
+            "changes": [
+                {
+                    "original": "content",
+                    "updated": "content.",
+                    "model_label": ".",
+                    "model_confidence": 0.898389458656311
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0105",
+            "changes": [
+                {
+                    "original": "Okay",
+                    "updated": "Okay,",
+                    "model_label": ",",
+                    "model_confidence": 0.8910534381866455
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0106",
+            "changes": [
+                {
+                    "original": "view",
+                    "updated": "view,",
+                    "model_label": ",",
+                    "model_confidence": 0.5081784129142761
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0109",
+            "changes": [
+                {
+                    "original": "way",
+                    "updated": "way,",
+                    "model_label": ",",
+                    "model_confidence": 0.7984082698822021
+                },
+                {
+                    "original": "not",
+                    "updated": "not.",
+                    "model_label": ".",
+                    "model_confidence": 0.9786665439605713
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0110",
+            "changes": [
+                {
+                    "original": "part",
+                    "updated": "part.",
+                    "model_label": ".",
+                    "model_confidence": 0.7869101762771606
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0111",
+            "changes": [
+                {
+                    "original": "comedy",
+                    "updated": "comedy,",
+                    "model_label": ",",
+                    "model_confidence": 0.5014261603355408
+                },
+                {
+                    "original": "blockbuster",
+                    "updated": "blockbuster,",
+                    "model_label": ",",
+                    "model_confidence": 0.47142553329467773
+                },
+                {
+                    "original": "on",
+                    "updated": "on.",
+                    "model_label": ".",
+                    "model_confidence": 0.9158098101615906
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0113",
+            "changes": [
+                {
+                    "original": "you'll",
+                    "updated": "you'll.",
+                    "model_label": ".",
+                    "model_confidence": 0.5324870347976685
+                },
+                {
+                    "original": "comedy",
+                    "updated": "comedy,",
+                    "model_label": ",",
+                    "model_confidence": 0.8363388776779175
+                },
+                {
+                    "original": "comedy",
+                    "updated": "comedy.",
+                    "model_label": ".",
+                    "model_confidence": 0.9496890306472778
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0114",
+            "changes": [
+                {
+                    "original": "it",
+                    "updated": "it.",
+                    "model_label": ".",
+                    "model_confidence": 0.9498841166496277
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0115",
+            "changes": [
+                {
+                    "original": "know",
+                    "updated": "know,",
+                    "model_label": ",",
+                    "model_confidence": 0.7133419513702393
+                },
+                {
+                    "original": "factors",
+                    "updated": "factors.",
+                    "model_label": ".",
+                    "model_confidence": 0.6198937296867371
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0116",
+            "changes": [
+                {
+                    "original": "mismatch",
+                    "updated": "mismatch,",
+                    "model_label": ",",
+                    "model_confidence": 0.6423609256744385
+                },
+                {
+                    "original": "movie",
+                    "updated": "movie.",
+                    "model_label": ".",
+                    "model_confidence": 0.9229376316070557
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0117",
+            "changes": [
+                {
+                    "original": "do",
+                    "updated": "do,",
+                    "model_label": ",",
+                    "model_confidence": 0.888278603553772
+                },
+                {
+                    "original": "take",
+                    "updated": "take,",
+                    "model_label": ",",
+                    "model_confidence": 0.8432073593139648
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0118",
+            "changes": [
+                {
+                    "original": "that",
+                    "updated": "that,",
+                    "model_label": ",",
+                    "model_confidence": 0.5885359644889832
+                },
+                {
+                    "original": "rating",
+                    "updated": "rating.",
+                    "model_label": ".",
+                    "model_confidence": 0.9207368493080139
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0119",
+            "changes": [
+                {
+                    "original": "Okay",
+                    "updated": "Okay,",
+                    "model_label": ",",
+                    "model_confidence": 0.8910534381866455
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0120",
+            "changes": [
+                {
+                    "original": "problem",
+                    "updated": "problem.",
+                    "model_label": ".",
+                    "model_confidence": 0.884254515171051
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0121",
+            "changes": [
+                {
+                    "original": "learning",
+                    "updated": "learning.",
+                    "model_label": ".",
+                    "model_confidence": 0.7113824486732483
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0122",
+            "changes": [
+                {
+                    "original": "thing",
+                    "updated": "thing,",
+                    "model_label": ",",
+                    "model_confidence": 0.7896358966827393
+                },
+                {
+                    "original": "content",
+                    "updated": "content.",
+                    "model_label": ".",
+                    "model_confidence": 0.9011025428771973
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0123",
+            "changes": [
+                {
+                    "original": "taste",
+                    "updated": "taste.",
+                    "model_label": ".",
+                    "model_confidence": 0.6301829814910889
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0124",
+            "changes": [
+                {
+                    "original": "that",
+                    "updated": "that,",
+                    "model_label": ",",
+                    "model_confidence": 0.6425954699516296
+                },
+                {
+                    "original": "rating",
+                    "updated": "rating.",
+                    "model_label": ".",
+                    "model_confidence": 0.8090668320655823
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0125",
+            "changes": [
+                {
+                    "original": "Okay",
+                    "updated": "Okay,",
+                    "model_label": ",",
+                    "model_confidence": 0.8910534381866455
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0126",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.7945743203163147
+                },
+                {
+                    "original": "that",
+                    "updated": "that.",
+                    "model_label": ".",
+                    "model_confidence": 0.6312034130096436
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0127",
+            "changes": [
+                {
+                    "original": "something",
+                    "updated": "something.",
+                    "model_label": ".",
+                    "model_confidence": 0.8278567790985107
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0129",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.9682595729827881
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0130",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5831949710845947
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0135",
+            "changes": [
+                {
+                    "original": "here,",
+                    "updated": "here.",
+                    "model_label": ".",
+                    "model_confidence": 0.7857287526130676
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0142",
+            "changes": [
+                {
+                    "original": "engineer",
+                    "updated": "engineer.",
+                    "model_label": ".",
+                    "model_confidence": 0.6971948146820068
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0146",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.901589035987854
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0148",
+            "changes": [
+                {
+                    "original": "beginning",
+                    "updated": "beginning.",
+                    "model_label": ".",
+                    "model_confidence": 0.7048017978668213
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0149",
+            "changes": [
+                {
+                    "original": "end",
+                    "updated": "end.",
+                    "model_label": ".",
+                    "model_confidence": 0.9056546688079834
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0156",
+            "changes": [
+                {
+                    "original": "happened,",
+                    "updated": "happened.",
+                    "model_label": ".",
+                    "model_confidence": 0.8434420228004456
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0157",
+            "changes": [
+                {
+                    "original": "slightly",
+                    "updated": "slightly.",
+                    "model_label": ".",
+                    "model_confidence": 0.9342148900032043
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0166",
+            "changes": [
+                {
+                    "original": "this",
+                    "updated": "this,",
+                    "model_label": ",",
+                    "model_confidence": 0.767336368560791
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0168",
+            "changes": [
+                {
+                    "original": "over,",
+                    "updated": "over.",
+                    "model_label": ".",
+                    "model_confidence": 0.8466932773590088
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0173",
+            "changes": [
+                {
+                    "original": "that",
+                    "updated": "that.",
+                    "model_label": ".",
+                    "model_confidence": 0.7706134915351868
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0175",
+            "changes": [
+                {
+                    "original": "product",
+                    "updated": "product.",
+                    "model_label": ".",
+                    "model_confidence": 0.6529479622840881
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0176",
+            "changes": [
+                {
+                    "original": "consistent",
+                    "updated": "consistent.",
+                    "model_label": ".",
+                    "model_confidence": 0.7869998216629028
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0179",
+            "changes": [
+                {
+                    "original": "solutions",
+                    "updated": "solutions.",
+                    "model_label": ".",
+                    "model_confidence": 0.931454062461853
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0185",
+            "changes": [
+                {
+                    "original": "problems",
+                    "updated": "problems.",
+                    "model_label": ".",
+                    "model_confidence": 0.7834473252296448
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0186",
+            "changes": [
+                {
+                    "original": "see,",
+                    "updated": "see.",
+                    "model_label": ".",
+                    "model_confidence": 0.479556143283844
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0189",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.8202163577079773
+                },
+                {
+                    "original": "application",
+                    "updated": "application.",
+                    "model_label": ".",
+                    "model_confidence": 0.8284290432929993
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0193",
+            "changes": [
+                {
+                    "original": "you",
+                    "updated": "you.",
+                    "model_label": ".",
+                    "model_confidence": 0.5303978323936462
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0196",
+            "changes": [
+                {
+                    "original": "money,",
+                    "updated": "money.",
+                    "model_label": ".",
+                    "model_confidence": 0.4781216084957123
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0200",
+            "changes": [
+                {
+                    "original": "movie,",
+                    "updated": "movie.",
+                    "model_label": ".",
+                    "model_confidence": 0.5958920121192932
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0202",
+            "changes": [
+                {
+                    "original": "on",
+                    "updated": "on.",
+                    "model_label": ".",
+                    "model_confidence": 0.6085071563720703
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0208",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5639641880989075
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0209",
+            "changes": [
+                {
+                    "original": "information,",
+                    "updated": "information.",
+                    "model_label": ".",
+                    "model_confidence": 0.6705198884010315
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0210",
+            "changes": [
+                {
+                    "original": "information,",
+                    "updated": "information.",
+                    "model_label": ".",
+                    "model_confidence": 0.7503229379653931
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0211",
+            "changes": [
+                {
+                    "original": "gender,",
+                    "updated": "gender.",
+                    "model_label": ".",
+                    "model_confidence": 0.8186219930648804
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0214",
+            "changes": [
+                {
+                    "original": "movie,",
+                    "updated": "movie.",
+                    "model_label": ".",
+                    "model_confidence": 0.8926989436149597
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0224",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.8973332047462463
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0230",
+            "changes": [
+                {
+                    "original": "residence,",
+                    "updated": "residence.",
+                    "model_label": ".",
+                    "model_confidence": 0.6817161440849304
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0239",
+            "changes": [
+                {
+                    "original": "space",
+                    "updated": "space,",
+                    "model_label": ",",
+                    "model_confidence": 0.4544062316417694
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0259",
+            "changes": [
+                {
+                    "original": "again,",
+                    "updated": "again.",
+                    "model_label": ".",
+                    "model_confidence": 0.86198890209198
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0271",
+            "changes": [
+                {
+                    "original": "records,",
+                    "updated": "records.",
+                    "model_label": ".",
+                    "model_confidence": 0.841679573059082
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0274",
+            "changes": [
+                {
+                    "original": "formula",
+                    "updated": "formula,",
+                    "model_label": ",",
+                    "model_confidence": 0.6082603931427002
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0275",
+            "changes": [
+                {
+                    "original": "target",
+                    "updated": "target.",
+                    "model_label": ".",
+                    "model_confidence": 0.8963260650634766
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0284",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7163525223731995
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0292",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.7877693176269531
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0294",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5224583148956299
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0310",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.688187301158905
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0321",
+            "changes": [
+                {
+                    "original": "one",
+                    "updated": "one.",
+                    "model_label": ".",
+                    "model_confidence": 0.9350293278694153
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0326",
+            "changes": [
+                {
+                    "original": "algorithm,",
+                    "updated": "algorithm.",
+                    "model_label": ".",
+                    "model_confidence": 0.9635744094848633
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0327",
+            "changes": [
+                {
+                    "original": "g",
+                    "updated": "g,",
+                    "model_label": ",",
+                    "model_confidence": 0.8865257501602173
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0328",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.6660858988761902
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0329",
+            "changes": [
+                {
+                    "original": "training",
+                    "updated": "training.",
+                    "model_label": ".",
+                    "model_confidence": 0.40936997532844543
+                },
+                {
+                    "original": "learning",
+                    "updated": "learning.",
+                    "model_label": ".",
+                    "model_confidence": 0.9301284551620483
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0330",
+            "changes": [
+                {
+                    "original": "hypothesis,",
+                    "updated": "hypothesis.",
+                    "model_label": ".",
+                    "model_confidence": 0.7853155732154846
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0335",
+            "changes": [
+                {
+                    "original": "H?",
+                    "updated": "H.",
+                    "model_label": ".",
+                    "model_confidence": 0.7307618260383606
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0344",
+            "changes": [
+                {
+                    "original": "view,",
+                    "updated": "view.",
+                    "model_label": ".",
+                    "model_confidence": 0.7911989688873291
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0351",
+            "changes": [
+                {
+                    "original": "all,",
+                    "updated": "all.",
+                    "model_label": ".",
+                    "model_confidence": 0.40783047676086426
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0358",
+            "changes": [
+                {
+                    "original": "theory",
+                    "updated": "theory.",
+                    "model_label": ".",
+                    "model_confidence": 0.5747848153114319
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0360",
+            "changes": [
+                {
+                    "original": "learn,",
+                    "updated": "learn?",
+                    "model_label": "?",
+                    "model_confidence": 0.5210303664207458
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0381",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.9068323969841003
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0383",
+            "changes": [
+                {
+                    "original": "tools.",
+                    "updated": "tools?",
+                    "model_label": "?",
+                    "model_confidence": 0.7091025114059448
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0393",
+            "changes": [
+                {
+                    "original": "small",
+                    "updated": "small,",
+                    "model_label": ",",
+                    "model_confidence": 0.484613299369812
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0398",
+            "changes": [
+                {
+                    "original": "then",
+                    "updated": "then,",
+                    "model_label": ",",
+                    "model_confidence": 0.6358461380004883
+                },
+                {
+                    "original": "inferred",
+                    "updated": "inferred.",
+                    "model_label": ".",
+                    "model_confidence": 0.6520028114318848
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0400",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5195394158363342
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0415",
+            "changes": [
+                {
+                    "original": "set",
+                    "updated": "set.",
+                    "model_label": ".",
+                    "model_confidence": 0.7684588432312012
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0416",
+            "changes": [
+                {
+                    "original": "detail,",
+                    "updated": "detail.",
+                    "model_label": ".",
+                    "model_confidence": 0.45827338099479675
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0418",
+            "changes": [
+                {
+                    "original": "data",
+                    "updated": "data.",
+                    "model_label": ".",
+                    "model_confidence": 0.44058874249458313
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0423",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7270441055297852
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0428",
+            "changes": [
+                {
+                    "original": "said,",
+                    "updated": "said.",
+                    "model_label": ".",
+                    "model_confidence": 0.5487285852432251
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0434",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7337957620620728
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0444",
+            "changes": [
+                {
+                    "original": "form,",
+                    "updated": "form.",
+                    "model_label": ".",
+                    "model_confidence": 0.8334150910377502
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0447",
+            "changes": [
+                {
+                    "original": "credit",
+                    "updated": "credit.",
+                    "model_label": ".",
+                    "model_confidence": 0.9074719548225403
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0450",
+            "changes": [
+                {
+                    "original": "are,",
+                    "updated": "are.",
+                    "model_label": ".",
+                    "model_confidence": 0.8750775456428528
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0451",
+            "changes": [
+                {
+                    "original": "formula,",
+                    "updated": "formula.",
+                    "model_label": ".",
+                    "model_confidence": 0.5008052587509155
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0456",
+            "changes": [
+                {
+                    "original": "us",
+                    "updated": "us.",
+                    "model_label": ".",
+                    "model_confidence": 0.7895564436912537
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0463",
+            "changes": [
+                {
+                    "original": "thing,",
+                    "updated": "thing.",
+                    "model_label": ".",
+                    "model_confidence": 0.8058726191520691
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0473",
+            "changes": [
+                {
+                    "original": "hypothesis",
+                    "updated": "hypothesis.",
+                    "model_label": ".",
+                    "model_confidence": 0.8725112676620483
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0481",
+            "changes": [
+                {
+                    "original": "wi",
+                    "updated": "wi.",
+                    "model_label": ".",
+                    "model_confidence": 0.708286702632904
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0483",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.9114035964012146
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0497",
+            "changes": [
+                {
+                    "original": "here",
+                    "updated": "here.",
+                    "model_label": ".",
+                    "model_confidence": 0.5370361804962158
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0505",
+            "changes": [
+                {
+                    "original": "one",
+                    "updated": "one.",
+                    "model_label": ".",
+                    "model_confidence": 0.5922446846961975
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0508",
+            "changes": [
+                {
+                    "original": "playing",
+                    "updated": "playing.",
+                    "model_label": ".",
+                    "model_confidence": 0.6772589087486267
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0509",
+            "changes": [
+                {
+                    "original": "line",
+                    "updated": "line.",
+                    "model_label": ".",
+                    "model_confidence": 0.720238208770752
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0568",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5068254470825195
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0572",
+            "changes": [
+                {
+                    "original": "with,",
+                    "updated": "with.",
+                    "model_label": ".",
+                    "model_confidence": 0.40457555651664734
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0582",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.8452473282814026
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0588",
+            "changes": [
+                {
+                    "original": "negative,",
+                    "updated": "negative.",
+                    "model_label": ".",
+                    "model_confidence": 0.8015795946121216
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0591",
+            "changes": [
+                {
+                    "original": "one,",
+                    "updated": "one.",
+                    "model_label": ".",
+                    "model_confidence": 0.40890568494796753
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0595",
+            "changes": [
+                {
+                    "original": "point,",
+                    "updated": "point.",
+                    "model_label": ".",
+                    "model_confidence": 0.7436518669128418
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0605",
+            "changes": [
+                {
+                    "original": "that",
+                    "updated": "that,",
+                    "model_label": ",",
+                    "model_confidence": 0.545132577419281
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0612",
+            "changes": [
+                {
+                    "original": "case",
+                    "updated": "case,",
+                    "model_label": ",",
+                    "model_confidence": 0.6103877425193787
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0622",
+            "changes": [
+                {
+                    "original": "rule,",
+                    "updated": "rule.",
+                    "model_label": ".",
+                    "model_confidence": 0.8538367748260498
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0624",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.8890539407730103
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0627",
+            "changes": [
+                {
+                    "original": "w",
+                    "updated": "w.",
+                    "model_label": ".",
+                    "model_confidence": 0.7832369804382324
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0638",
+            "changes": [
+                {
+                    "original": "move",
+                    "updated": "move.",
+                    "model_label": ".",
+                    "model_confidence": 0.5008874535560608
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0639",
+            "changes": [
+                {
+                    "original": "guy",
+                    "updated": "guy,",
+                    "model_label": ",",
+                    "model_confidence": 0.5757418870925903
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0640",
+            "changes": [
+                {
+                    "original": "one,",
+                    "updated": "one.",
+                    "model_label": ".",
+                    "model_confidence": 0.5588953495025635
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0641",
+            "changes": [
+                {
+                    "original": "now",
+                    "updated": "now,",
+                    "model_label": ",",
+                    "model_confidence": 0.5139681696891785
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0647",
+            "changes": [
+                {
+                    "original": "cetera,",
+                    "updated": "cetera.",
+                    "model_label": ".",
+                    "model_confidence": 0.5075108408927917
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0649",
+            "changes": [
+                {
+                    "original": "it,",
+                    "updated": "it.",
+                    "model_label": ".",
+                    "model_confidence": 0.6181676983833313
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0650",
+            "changes": [
+                {
+                    "original": "one.",
+                    "updated": "one?",
+                    "model_label": "?",
+                    "model_confidence": 0.8506371974945068
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0655",
+            "changes": [
+                {
+                    "original": "them",
+                    "updated": "them.",
+                    "model_label": ".",
+                    "model_confidence": 0.9158321022987366
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0670",
+            "changes": [
+                {
+                    "original": "behavior,",
+                    "updated": "behavior.",
+                    "model_label": ".",
+                    "model_confidence": 0.7592905759811401
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0674",
+            "changes": [
+                {
+                    "original": "records,",
+                    "updated": "records.",
+                    "model_label": ".",
+                    "model_confidence": 0.5142932534217834
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0675",
+            "changes": [
+                {
+                    "original": "right,",
+                    "updated": "right?",
+                    "model_label": "?",
+                    "model_confidence": 0.5168163180351257
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0676",
+            "changes": [
+                {
+                    "original": "matters?",
+                    "updated": "matters.",
+                    "model_label": ".",
+                    "model_confidence": 0.7578839063644409
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0682",
+            "changes": [
+                {
+                    "original": "detail",
+                    "updated": "detail.",
+                    "model_label": ".",
+                    "model_confidence": 0.8052099347114563
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0683",
+            "changes": [
+                {
+                    "original": "learning.",
+                    "updated": "learning,",
+                    "model_label": ",",
+                    "model_confidence": 0.6375781297683716
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0685",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7907553315162659
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0691",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.8356578946113586
+                },
+                {
+                    "original": "learning",
+                    "updated": "learning,",
+                    "model_label": ",",
+                    "model_confidence": 0.6405156254768372
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0696",
+            "changes": [
+                {
+                    "original": "observations,",
+                    "updated": "observations-",
+                    "model_label": "-",
+                    "model_confidence": 0.49211516976356506
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0702",
+            "changes": [
+                {
+                    "original": "learning",
+                    "updated": "learning?",
+                    "model_label": "?",
+                    "model_confidence": 0.9862959980964661
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0703",
+            "changes": [
+                {
+                    "original": "premise?",
+                    "updated": "premise.",
+                    "model_label": ".",
+                    "model_confidence": 0.9487020969390869
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0705",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5105573534965515
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0714",
+            "changes": [
+                {
+                    "original": "OK,",
+                    "updated": "OK.",
+                    "model_label": ".",
+                    "model_confidence": 0.8660894632339478
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0724",
+            "changes": [
+                {
+                    "original": "algorithms,",
+                    "updated": "algorithms.",
+                    "model_label": ".",
+                    "model_confidence": 0.47675004601478577
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0726",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5237066149711609
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0732",
+            "changes": [
+                {
+                    "original": "it",
+                    "updated": "it.",
+                    "model_label": ".",
+                    "model_confidence": 0.6870643496513367
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0743",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7339766025543213
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0749",
+            "changes": [
+                {
+                    "original": "credit",
+                    "updated": "credit.",
+                    "model_label": ".",
+                    "model_confidence": 0.8983330726623535
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0754",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7715449929237366
+                },
+                {
+                    "original": "recognition",
+                    "updated": "recognition,",
+                    "model_label": ",",
+                    "model_confidence": 0.5260121822357178
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0756",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.8175621628761292
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0774",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7227938175201416
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0776",
+            "changes": [
+                {
+                    "original": "cents,",
+                    "updated": "cents.",
+                    "model_label": ".",
+                    "model_confidence": 0.45807433128356934
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0780",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7610524296760559
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0783",
+            "changes": [
+                {
+                    "original": "10",
+                    "updated": "10,",
+                    "model_label": ",",
+                    "model_confidence": 0.8067225217819214
+                },
+                {
+                    "original": "5",
+                    "updated": "5,",
+                    "model_label": ",",
+                    "model_confidence": 0.7336515188217163
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0791",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.9122797250747681
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0793",
+            "changes": [
+                {
+                    "original": "form,",
+                    "updated": "form:",
+                    "model_label": ":",
+                    "model_confidence": 0.5308536887168884
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0801",
+            "changes": [
+                {
+                    "original": "target",
+                    "updated": "target.",
+                    "model_label": ".",
+                    "model_confidence": 0.7994000911712646
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0848",
+            "changes": [
+                {
+                    "original": "cetera,",
+                    "updated": "cetera.",
+                    "model_label": ".",
+                    "model_confidence": 0.5204624533653259
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0856",
+            "changes": [
+                {
+                    "original": "school",
+                    "updated": "school,",
+                    "model_label": ",",
+                    "model_confidence": 0.47376349568367004
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0878",
+            "changes": [
+                {
+                    "original": "go",
+                    "updated": "go.",
+                    "model_label": ".",
+                    "model_confidence": 0.81611168384552
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0880",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5539623498916626
+                },
+                {
+                    "original": "another",
+                    "updated": "another,",
+                    "model_label": ",",
+                    "model_confidence": 0.546258270740509
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0881",
+            "changes": [
+                {
+                    "original": "input,",
+                    "updated": "input.",
+                    "model_label": ".",
+                    "model_confidence": 0.6078346967697144
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0883",
+            "changes": [
+                {
+                    "original": "higher",
+                    "updated": "higher.",
+                    "model_label": ".",
+                    "model_confidence": 0.6471283435821533
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0886",
+            "changes": [
+                {
+                    "original": "Now",
+                    "updated": "Now,",
+                    "model_label": ",",
+                    "model_confidence": 0.9215121269226074
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0888",
+            "changes": [
+                {
+                    "original": "learning,",
+                    "updated": "learning:",
+                    "model_label": ":",
+                    "model_confidence": 0.3607214093208313
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0895",
+            "changes": [
+                {
+                    "original": "output?",
+                    "updated": "output.",
+                    "model_label": ".",
+                    "model_confidence": 0.8642995357513428
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0899",
+            "changes": [
+                {
+                    "original": "learning,",
+                    "updated": "learning.",
+                    "model_label": ".",
+                    "model_confidence": 0.46656280755996704
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0906",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.8296079635620117
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0907",
+            "changes": [
+                {
+                    "original": "output,",
+                    "updated": "output.",
+                    "model_label": ".",
+                    "model_confidence": 0.8466877341270447
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0923",
+            "changes": [
+                {
+                    "original": "it,",
+                    "updated": "it.",
+                    "model_label": ".",
+                    "model_confidence": 0.516960084438324
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0943",
+            "changes": [
+                {
+                    "original": "computer",
+                    "updated": "computer.",
+                    "model_label": ".",
+                    "model_confidence": 0.41689398884773254
+                },
+                {
+                    "original": "output,",
+                    "updated": "output.",
+                    "model_label": ".",
+                    "model_confidence": 0.7168541550636292
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0951",
+            "changes": [
+                {
+                    "original": "like",
+                    "updated": "like,",
+                    "model_label": ",",
+                    "model_confidence": 0.6538291573524475
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0960",
+            "changes": [
+                {
+                    "original": "playing",
+                    "updated": "playing,",
+                    "model_label": ",",
+                    "model_confidence": 0.6796329617500305
+                },
+                {
+                    "original": "playing",
+                    "updated": "playing,",
+                    "model_label": ",",
+                    "model_confidence": 0.7558670043945312
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0962",
+            "changes": [
+                {
+                    "original": "computer,",
+                    "updated": "computer.",
+                    "model_label": ".",
+                    "model_confidence": 0.6680734753608704
+                },
+                {
+                    "original": "hours,",
+                    "updated": "hours.",
+                    "model_label": ".",
+                    "model_confidence": 0.7512502074241638
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0964",
+            "changes": [
+                {
+                    "original": "backgammon",
+                    "updated": "backgammon.",
+                    "model_label": ".",
+                    "model_confidence": 0.847113311290741
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0970",
+            "changes": [
+                {
+                    "original": "Because,",
+                    "updated": "Because:",
+                    "model_label": ":",
+                    "model_confidence": 0.5456652045249939
+                },
+                {
+                    "original": "so",
+                    "updated": "so,",
+                    "model_label": ",",
+                    "model_confidence": 0.6236724853515625
+                },
+                {
+                    "original": "learning",
+                    "updated": "learning.",
+                    "model_label": ".",
+                    "model_confidence": 0.579456627368927
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0977",
+            "changes": [
+                {
+                    "original": "all",
+                    "updated": "all.",
+                    "model_label": ".",
+                    "model_confidence": 0.7807051539421082
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0980",
+            "changes": [
+                {
+                    "original": "debugging,",
+                    "updated": "debugging.",
+                    "model_label": ".",
+                    "model_confidence": 0.6120871901512146
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0988",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.6177460551261902
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_0994",
+            "changes": [
+                {
+                    "original": "set,",
+                    "updated": "set.",
+                    "model_label": ".",
+                    "model_confidence": 0.5789130926132202
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1001",
+            "changes": [
+                {
+                    "original": "1.",
+                    "updated": "1?",
+                    "model_label": "?",
+                    "model_confidence": 0.6549740433692932
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1021",
+            "changes": [
+                {
+                    "original": "point?",
+                    "updated": "point.",
+                    "model_label": ".",
+                    "model_confidence": 0.8945627212524414
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1026",
+            "changes": [
+                {
+                    "original": "converged,",
+                    "updated": "converged.",
+                    "model_label": ".",
+                    "model_confidence": 0.9209051728248596
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1051",
+            "changes": [
+                {
+                    "original": "symmetric,",
+                    "updated": "symmetric.",
+                    "model_label": ".",
+                    "model_confidence": 0.8190756440162659
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1062",
+            "changes": [
+                {
+                    "original": "Yes,",
+                    "updated": "Yes.",
+                    "model_label": ".",
+                    "model_confidence": 0.5288292169570923
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1065",
+            "changes": [
+                {
+                    "original": "anything",
+                    "updated": "anything.",
+                    "model_label": ".",
+                    "model_confidence": 0.800656259059906
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1069",
+            "changes": [
+                {
+                    "original": "right.",
+                    "updated": "right?",
+                    "model_label": "?",
+                    "model_confidence": 0.5659018158912659
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1085",
+            "changes": [
+                {
+                    "original": "class",
+                    "updated": "class.",
+                    "model_label": ".",
+                    "model_confidence": 0.8583492636680603
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1087",
+            "changes": [
+                {
+                    "original": "go",
+                    "updated": "go.",
+                    "model_label": ".",
+                    "model_confidence": 0.5381743311882019
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1092",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.9437409043312073
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1093",
+            "changes": [
+                {
+                    "original": "is,",
+                    "updated": "is:",
+                    "model_label": ":",
+                    "model_confidence": 0.4885714054107666
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1094",
+            "changes": [
+                {
+                    "original": "separable?",
+                    "updated": "separable,",
+                    "model_label": ",",
+                    "model_confidence": 0.6063277125358582
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1110",
+            "changes": [
+                {
+                    "original": "linearly",
+                    "updated": "linearly?",
+                    "model_label": "?",
+                    "model_confidence": 0.538844645023346
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1111",
+            "changes": [
+                {
+                    "original": "separable?",
+                    "updated": "separable.",
+                    "model_label": ".",
+                    "model_confidence": 0.9391189813613892
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1113",
+            "changes": [
+                {
+                    "original": "assume",
+                    "updated": "assume.",
+                    "model_label": ".",
+                    "model_confidence": 0.5423827767372131
+                },
+                {
+                    "original": "general",
+                    "updated": "general,",
+                    "model_label": ",",
+                    "model_confidence": 0.7209786772727966
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1121",
+            "changes": [
+                {
+                    "original": "algorithm",
+                    "updated": "algorithm,",
+                    "model_label": ",",
+                    "model_confidence": 0.5062277913093567
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1124",
+            "changes": [
+                {
+                    "original": "separable,",
+                    "updated": "separable.",
+                    "model_label": ".",
+                    "model_confidence": 0.7749944925308228
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1134",
+            "changes": [
+                {
+                    "original": "another,",
+                    "updated": "another.",
+                    "model_label": ".",
+                    "model_confidence": 0.4122205078601837
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1144",
+            "changes": [
+                {
+                    "original": "data?",
+                    "updated": "data.",
+                    "model_label": ".",
+                    "model_confidence": 0.9560227394104004
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1150",
+            "changes": [
+                {
+                    "original": "algorithm",
+                    "updated": "algorithm.",
+                    "model_label": ".",
+                    "model_confidence": 0.6441600322723389
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1156",
+            "changes": [
+                {
+                    "original": "Perceptron?",
+                    "updated": "Perceptron.",
+                    "model_label": ".",
+                    "model_confidence": 0.5635960698127747
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1161",
+            "changes": [
+                {
+                    "original": "minutes",
+                    "updated": "minutes,",
+                    "model_label": ",",
+                    "model_confidence": 0.37004145979881287
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1164",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.6156553030014038
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1169",
+            "changes": [
+                {
+                    "original": "not,",
+                    "updated": "not?",
+                    "model_label": "?",
+                    "model_confidence": 0.5011914968490601
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1171",
+            "changes": [
+                {
+                    "original": "function,",
+                    "updated": "function.",
+                    "model_label": ".",
+                    "model_confidence": 0.6054747104644775
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1185",
+            "changes": [
+                {
+                    "original": "separable,",
+                    "updated": "separable.",
+                    "model_label": ".",
+                    "model_confidence": 0.830718457698822
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1187",
+            "changes": [
+                {
+                    "original": "-no",
+                    "updated": "-no.",
+                    "model_label": ".",
+                    "model_confidence": 0.7892937660217285
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1191",
+            "changes": [
+                {
+                    "original": "why",
+                    "updated": "why,",
+                    "model_label": ",",
+                    "model_confidence": 0.5074597001075745
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1192",
+            "changes": [
+                {
+                    "original": "in",
+                    "updated": "in,",
+                    "model_label": ",",
+                    "model_confidence": 0.6084294319152832
+                },
+                {
+                    "original": "it",
+                    "updated": "it,",
+                    "model_label": ",",
+                    "model_confidence": 0.48608094453811646
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1193",
+            "changes": [
+                {
+                    "original": "separable?",
+                    "updated": "separable.",
+                    "model_label": ".",
+                    "model_confidence": 0.9391189813613892
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1207",
+            "changes": [
+                {
+                    "original": "disappointed",
+                    "updated": "disappointed.",
+                    "model_label": ".",
+                    "model_confidence": 0.5894737243652344
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1211",
+            "changes": [
+                {
+                    "original": "learning,",
+                    "updated": "learning.",
+                    "model_label": ".",
+                    "model_confidence": 0.4352353513240814
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1212",
+            "changes": [
+                {
+                    "original": "techniques?",
+                    "updated": "techniques.",
+                    "model_label": ".",
+                    "model_confidence": 0.9790450930595398
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1219",
+            "changes": [
+                {
+                    "original": "results",
+                    "updated": "results.",
+                    "model_label": ".",
+                    "model_confidence": 0.8050506114959717
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1223",
+            "changes": [
+                {
+                    "original": "range,",
+                    "updated": "range.",
+                    "model_label": ".",
+                    "model_confidence": 0.8749574422836304
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1226",
+            "changes": [
+                {
+                    "original": "it,",
+                    "updated": "it.",
+                    "model_label": ".",
+                    "model_confidence": 0.5031612515449524
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1239",
+            "changes": [
+                {
+                    "original": "name",
+                    "updated": "name:",
+                    "model_label": ":",
+                    "model_confidence": 0.585828423500061
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1261",
+            "changes": [
+                {
+                    "original": "methods?",
+                    "updated": "methods.",
+                    "model_label": ".",
+                    "model_confidence": 0.9401389360427856
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1279",
+            "changes": [
+                {
+                    "original": "question,",
+                    "updated": "question.",
+                    "model_label": ".",
+                    "model_confidence": 0.48217129707336426
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1280",
+            "changes": [
+                {
+                    "original": "sense",
+                    "updated": "sense,",
+                    "model_label": ",",
+                    "model_confidence": 0.5151716470718384
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1287",
+            "changes": [
+                {
+                    "original": "infinite,",
+                    "updated": "infinite.",
+                    "model_label": ".",
+                    "model_confidence": 0.49839624762535095
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1291",
+            "changes": [
+                {
+                    "original": "theory,",
+                    "updated": "theory.",
+                    "model_label": ".",
+                    "model_confidence": 0.4048702120780945
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1292",
+            "changes": [
+                {
+                    "original": "learn",
+                    "updated": "learn,",
+                    "model_label": ",",
+                    "model_confidence": 0.5325175523757935
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1293",
+            "changes": [
+                {
+                    "original": "yes?",
+                    "updated": "yes.",
+                    "model_label": ".",
+                    "model_confidence": 0.6184599995613098
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1294",
+            "changes": [
+                {
+                    "original": "idea,",
+                    "updated": "idea.",
+                    "model_label": ".",
+                    "model_confidence": 0.781992495059967
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1295",
+            "changes": [
+                {
+                    "original": "example",
+                    "updated": "example.",
+                    "model_label": ".",
+                    "model_confidence": 0.9064984321594238
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1304",
+            "changes": [
+                {
+                    "original": "so",
+                    "updated": "so,",
+                    "model_label": ",",
+                    "model_confidence": 0.6782307624816895
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1316",
+            "changes": [
+                {
+                    "original": "tell",
+                    "updated": "tell.",
+                    "model_label": ".",
+                    "model_confidence": 0.7018164992332458
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1317",
+            "changes": [
+                {
+                    "original": "case",
+                    "updated": "case,",
+                    "model_label": ",",
+                    "model_confidence": 0.8612843155860901
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1320",
+            "changes": [
+                {
+                    "original": "it,",
+                    "updated": "it.",
+                    "model_label": ".",
+                    "model_confidence": 0.9196001291275024
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1321",
+            "changes": [
+                {
+                    "original": "decently,",
+                    "updated": "decently.",
+                    "model_label": ".",
+                    "model_confidence": 0.6805592775344849
+                },
+                {
+                    "original": "actually",
+                    "updated": "actually,",
+                    "model_label": ",",
+                    "model_confidence": 0.6968376636505127
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1323",
+            "changes": [
+                {
+                    "original": "boundary",
+                    "updated": "boundary.",
+                    "model_label": ".",
+                    "model_confidence": 0.729237973690033
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1330",
+            "changes": [
+                {
+                    "original": "here?",
+                    "updated": "here.",
+                    "model_label": ".",
+                    "model_confidence": 0.8700383901596069
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1333",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5230029225349426
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1337",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.6359575986862183
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1341",
+            "changes": [
+                {
+                    "original": "see",
+                    "updated": "see,",
+                    "model_label": ",",
+                    "model_confidence": 0.7554551362991333
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1352",
+            "changes": [
+                {
+                    "original": "something",
+                    "updated": "something.",
+                    "model_label": ".",
+                    "model_confidence": 0.7241286039352417
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1368",
+            "changes": [
+                {
+                    "original": "customer",
+                    "updated": "customer,",
+                    "model_label": ",",
+                    "model_confidence": 0.6052086353302002
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1370",
+            "changes": [
+                {
+                    "original": "do",
+                    "updated": "do?",
+                    "model_label": "?",
+                    "model_confidence": 0.8651726245880127
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1374",
+            "changes": [
+                {
+                    "original": "Yes?",
+                    "updated": "Yes.",
+                    "model_label": ".",
+                    "model_confidence": 0.9087260961532593
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1379",
+            "changes": [
+                {
+                    "original": "do,",
+                    "updated": "do.",
+                    "model_label": ".",
+                    "model_confidence": 0.5820261836051941
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1390",
+            "changes": [
+                {
+                    "original": "pattern,",
+                    "updated": "pattern.",
+                    "model_label": ".",
+                    "model_confidence": 0.7058761119842529
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1393",
+            "changes": [
+                {
+                    "original": "polynomial,",
+                    "updated": "polynomial.",
+                    "model_label": ".",
+                    "model_confidence": 0.5497667789459229
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1403",
+            "changes": [
+                {
+                    "original": "give",
+                    "updated": "give.",
+                    "model_label": ".",
+                    "model_confidence": 0.7698563933372498
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1412",
+            "changes": [
+                {
+                    "original": "see,",
+                    "updated": "see?",
+                    "model_label": "?",
+                    "model_confidence": 0.736831545829773
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1413",
+            "changes": [
+                {
+                    "original": "that,",
+                    "updated": "that.",
+                    "model_label": ".",
+                    "model_confidence": 0.34614676237106323
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1414",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7221397161483765
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1416",
+            "changes": [
+                {
+                    "original": "OK,",
+                    "updated": "OK.",
+                    "model_label": ".",
+                    "model_confidence": 0.5828362107276917
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1418",
+            "changes": [
+                {
+                    "original": "solution",
+                    "updated": "solution,",
+                    "model_label": ",",
+                    "model_confidence": 0.6993998885154724
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1419",
+            "changes": [
+                {
+                    "original": "technique",
+                    "updated": "technique.",
+                    "model_label": ".",
+                    "model_confidence": 0.9045462608337402
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1425",
+            "changes": [
+                {
+                    "original": "problem?",
+                    "updated": "problem.",
+                    "model_label": ".",
+                    "model_confidence": 0.9263755679130554
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1432",
+            "changes": [
+                {
+                    "original": "big",
+                    "updated": "big.",
+                    "model_label": ".",
+                    "model_confidence": 0.8948346972465515
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1436",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5316205620765686
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1438",
+            "changes": [
+                {
+                    "original": "behavior",
+                    "updated": "behavior.",
+                    "model_label": ".",
+                    "model_confidence": 0.8444699645042419
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1442",
+            "changes": [
+                {
+                    "original": "bad",
+                    "updated": "bad.",
+                    "model_label": ".",
+                    "model_confidence": 0.8916094899177551
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1451",
+            "changes": [
+                {
+                    "original": "real",
+                    "updated": "real?",
+                    "model_label": "?",
+                    "model_confidence": 0.789523720741272
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1452",
+            "changes": [
+                {
+                    "original": "functions,",
+                    "updated": "functions.",
+                    "model_label": ".",
+                    "model_confidence": 0.2545708417892456
+                },
+                {
+                    "original": "functions?",
+                    "updated": "functions.",
+                    "model_label": ".",
+                    "model_confidence": 0.7615324258804321
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1458",
+            "changes": [
+                {
+                    "original": "sophisticated",
+                    "updated": "sophisticated.",
+                    "model_label": ".",
+                    "model_confidence": 0.9641366600990295
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1465",
+            "changes": [
+                {
+                    "original": "showed,",
+                    "updated": "showed.",
+                    "model_label": ".",
+                    "model_confidence": 0.6808099746704102
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1466",
+            "changes": [
+                {
+                    "original": "algorithm?",
+                    "updated": "algorithm.",
+                    "model_label": ".",
+                    "model_confidence": 0.9417431354522705
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1467",
+            "changes": [
+                {
+                    "original": "then",
+                    "updated": "then,",
+                    "model_label": ",",
+                    "model_confidence": 0.5331238508224487
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1474",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.6566923260688782
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1483",
+            "changes": [
+                {
+                    "original": "question,",
+                    "updated": "question.",
+                    "model_label": ".",
+                    "model_confidence": 0.9080343842506409
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1493",
+            "changes": [
+                {
+                    "original": "measures,",
+                    "updated": "measures.",
+                    "model_label": ".",
+                    "model_confidence": 0.9308232665061951
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1498",
+            "changes": [
+                {
+                    "original": "case?",
+                    "updated": "case.",
+                    "model_label": ".",
+                    "model_confidence": 0.966936469078064
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1502",
+            "changes": [
+                {
+                    "original": "threshold.",
+                    "updated": "threshold?",
+                    "model_label": "?",
+                    "model_confidence": 0.8972647786140442
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1512",
+            "changes": [
+                {
+                    "original": "case",
+                    "updated": "case,",
+                    "model_label": ",",
+                    "model_confidence": 0.5167018175125122
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1527",
+            "changes": [
+                {
+                    "original": "data?",
+                    "updated": "data.",
+                    "model_label": ".",
+                    "model_confidence": 0.718810498714447
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1533",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.6607539057731628
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1544",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.499790221452713
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1556",
+            "changes": [
+                {
+                    "original": "Whereas",
+                    "updated": "Whereas,",
+                    "model_label": ",",
+                    "model_confidence": 0.639930009841919
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1560",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7108730673789978
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1563",
+            "changes": [
+                {
+                    "original": "questions",
+                    "updated": "questions.",
+                    "model_label": ".",
+                    "model_confidence": 0.9035279154777527
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1564",
+            "changes": [
+                {
+                    "original": "like",
+                    "updated": "like,",
+                    "model_label": ",",
+                    "model_confidence": 0.6545302271842957
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1574",
+            "changes": [
+                {
+                    "original": "it",
+                    "updated": "it.",
+                    "model_label": ".",
+                    "model_confidence": 0.9388983249664307
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1576",
+            "changes": [
+                {
+                    "original": "tell,",
+                    "updated": "tell?",
+                    "model_label": "?",
+                    "model_confidence": 0.5384663939476013
+                },
+                {
+                    "original": "questions",
+                    "updated": "questions.",
+                    "model_label": ".",
+                    "model_confidence": 0.6063967943191528
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1583",
+            "changes": [
+                {
+                    "original": "neuron,",
+                    "updated": "neuron.",
+                    "model_label": ".",
+                    "model_confidence": 0.8232595920562744
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1592",
+            "changes": [
+                {
+                    "original": "together,",
+                    "updated": "together.",
+                    "model_label": ".",
+                    "model_confidence": 0.8294819593429565
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1593",
+            "changes": [
+                {
+                    "original": "talking",
+                    "updated": "talking.",
+                    "model_label": ".",
+                    "model_confidence": 0.8285736441612244
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1596",
+            "changes": [
+                {
+                    "original": "whatnot,",
+                    "updated": "whatnot.",
+                    "model_label": ".",
+                    "model_confidence": 0.521146833896637
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1601",
+            "changes": [
+                {
+                    "original": "set?",
+                    "updated": "set.",
+                    "model_label": ".",
+                    "model_confidence": 0.8082197308540344
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1605",
+            "changes": [
+                {
+                    "original": "selection",
+                    "updated": "selection.",
+                    "model_label": ".",
+                    "model_confidence": 0.933120846748352
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1606",
+            "changes": [
+                {
+                    "original": "validation.",
+                    "updated": "validation,",
+                    "model_label": ",",
+                    "model_confidence": 0.4931882321834564
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1608",
+            "changes": [
+                {
+                    "original": "is,",
+                    "updated": "is.",
+                    "model_label": ".",
+                    "model_confidence": 0.5624802112579346
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1609",
+            "changes": [
+                {
+                    "original": "differently.",
+                    "updated": "differently?",
+                    "model_label": "?",
+                    "model_confidence": 0.5868589878082275
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1610",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.8424459099769592
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1621",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.5355818867683411
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1632",
+            "changes": [
+                {
+                    "original": "stuff",
+                    "updated": "stuff.",
+                    "model_label": ".",
+                    "model_confidence": 0.9708654880523682
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1634",
+            "changes": [
+                {
+                    "original": "So",
+                    "updated": "So,",
+                    "model_label": ",",
+                    "model_confidence": 0.7726705074310303
+                }
+            ]
+        },
+        {
+            "segment_id": "seg_1635",
+            "changes": [
+                {
+                    "original": "learning",
+                    "updated": "learning.",
+                    "model_label": ".",
+                    "model_confidence": 0.6071052551269531
+                }
+            ]
+        }
+    ]
+}

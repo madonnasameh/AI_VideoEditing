@@ -1,0 +1,60 @@
+{
+    "started_at": "2026-12-18T21:56:09.563991+00:00",
+    "finished_at": "2026-12-18T21:56:23.566235+00:00",
+    "overall_status": "passed",
+    "total_steps": 7,
+    "passed_steps": 7,
+    "failed_steps": 0,
+    "steps": [
+        {
+            "name": "Duration and Decode",
+            "status": "passed",
+            "outputs": [
+                "evaluation/results/lecture_001_metrics.json"
+            ]
+        },
+        {
+            "name": "Mid-word Cuts",
+            "status": "passed",
+            "outputs": [
+                "evaluation/results/lecture_001_midword_metrics.json"
+            ]
+        },
+        {
+            "name": "Locked Content",
+            "status": "passed",
+            "outputs": [
+                "evaluation/results/lecture_001_locked_metrics.json"
+            ]
+        },
+        {
+            "name": "Concept Recall",
+            "status": "passed",
+            "outputs": [
+                "evaluation/results/lecture_001_concept_metrics.json"
+            ]
+        },
+        {
+            "name": "Prerequisite Violations",
+            "status": "passed",
+            "outputs": [
+                "evaluation/results/lecture_001_prerequisite_metrics.json"
+            ]
+        },
+        {
+            "name": "Boundary Quality",
+            "status": "passed",
+            "outputs": [
+                "artifacts/lecture_001/boundary_quality_report.json"
+            ]
+        },
+        {
+            "name": "Phase 1 Summary",
+            "status": "passed",
+            "outputs": [
+                "evaluation/results/phase1_evaluation_summary.json",
+                "evaluation/results/phase1_evaluation_summary.md"
+            ]
+        }
+    ]
+}

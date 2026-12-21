@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-lecture-editor/schemas/render-report.schema.json",
+  "title": "Render Report",
+  "description": "Rendering-stage result describing the produced output, rendering configuration, source-to-output mapping, and output verification.",
+  "type": "object",
+  "$defs": {
+    "mapping_item": {
+      "type": "object",
+      "properties": {
+        "output_start_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_end_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_start_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_end_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clip_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "output_start_ms",
+        "output_end_ms",
+        "source_start_ms",
+        "source_end_ms",
+        "clip_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "type": "string",
+      "const": "render_report"
+    },
+    "video_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "render_status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "partial",
+        "failed"
+      ]
+    },
+    "output": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "filename": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "duration_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "width": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "height": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "fps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "video_codec": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audio_codec": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "has_audio": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "rendering": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "tool_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "elapsed_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "command_args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "tool"
+      ],
+      "additionalProperties": false
+    },
+    "source_to_output_map": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mapping_item"
+      }
+    },
+    "verification": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "probe_passed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "decode_passed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "duration_matches_plan": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "audio_video_sync_passed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "video_id",
+    "plan_id",
+    "render_status"
+  ],
+  "additionalProperties": false
+}

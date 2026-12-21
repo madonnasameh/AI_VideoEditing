@@ -1,0 +1,215 @@
+{
+  "video_id": "lecture_001",
+  "title": "The Column Space of A Contains All Vectors Ax",
+  "status": "draft_from_chapter_markers",
+  "teaching_units": [
+    {
+      "unit_id": "unit_001",
+      "name": "Course Introduction",
+      "description": "Course context and motivation for matrix methods.",
+      "start_ms": 0,
+      "end_ms": 357000,
+      "importance": 0.35,
+      "proposed_action": "SHORTEN"
+    },
+    {
+      "unit_id": "unit_002",
+      "name": "Matrix-Vector Multiplication (Column View)",
+      "description": "Interpreting Ax as a weighted linear combination of the columns of A.",
+      "start_ms": 357000,
+      "end_ms": 541000,
+      "importance": 1.0,
+      "proposed_action": "KEEP"
+    },
+    {
+      "unit_id": "unit_003",
+      "name": "Column Space",
+      "description": "The set of all vectors Ax, equivalently the span of the columns of A.",
+      "start_ms": 541000,
+      "end_ms": 701000,
+      "importance": 1.0,
+      "proposed_action": "KEEP"
+    },
+    {
+      "unit_id": "unit_004",
+      "name": "Rank and Independent Columns",
+      "description": "Rank, independent columns, and the dimension of the column space.",
+      "start_ms": 701000,
+      "end_ms": 1264000,
+      "importance": 1.0,
+      "proposed_action": "KEEP"
+    },
+    {
+      "unit_id": "unit_005",
+      "name": "Matrix Factorization C × R",
+      "description": "Representing a matrix using selected independent columns and a coefficient matrix.",
+      "start_ms": 1264000,
+      "end_ms": 1616000,
+      "importance": 0.95,
+      "proposed_action": "KEEP"
+    },
+    {
+      "unit_id": "unit_006",
+      "name": "Row Space",
+      "description": "The span of the rows of A and its relationship to the transpose.",
+      "start_ms": 1616000,
+      "end_ms": 1819000,
+      "importance": 0.9,
+      "proposed_action": "KEEP"
+    },
+    {
+      "unit_id": "unit_007",
+      "name": "Random Sampling of a Matrix",
+      "description": "Random choices of x produce samples Ax within the column space.",
+      "start_ms": 1819000,
+      "end_ms": 1992000,
+      "importance": 0.75,
+      "proposed_action": "SHORTEN"
+    },
+    {
+      "unit_id": "unit_008",
+      "name": "Matrix Factorization A = CR",
+      "description": "A = CR factorization using independent columns and a coefficient matrix.",
+      "start_ms": 1992000,
+      "end_ms": 2171000,
+      "importance": 1.0,
+      "proposed_action": "KEEP"
+    },
+    {
+      "unit_id": "unit_009",
+      "name": "Random Sampling of Matrices",
+      "description": "Further discussion of random sampling of matrices.",
+      "start_ms": 2171000,
+      "end_ms": 2244000,
+      "importance": 0.7,
+      "proposed_action": "SHORTEN"
+    },
+    {
+      "unit_id": "unit_010",
+      "name": "Basis for the Row Space",
+      "description": "Identifying a basis for the row space.",
+      "start_ms": 2244000,
+      "end_ms": 2798000,
+      "importance": 0.9,
+      "proposed_action": "KEEP"
+    },
+    {
+      "unit_id": "unit_011",
+      "name": "Matrix Multiplication by Columns and Rows",
+      "description": "Interpreting matrix multiplication through columns and rows.",
+      "start_ms": 2798000,
+      "end_ms": 3000000,
+      "importance": 0.9,
+      "proposed_action": "KEEP"
+    },
+    {
+      "unit_id": "unit_012",
+      "name": "Matrix Multiplication Cost",
+      "description": "Discussion of the computational cost of matrix multiplication.",
+      "start_ms": 3000000,
+      "end_ms": 3071000,
+      "importance": 0.65,
+      "proposed_action": "SHORTEN"
+    },
+    {
+      "unit_id": "unit_013",
+      "name": "Rank-One Update Representation",
+      "description": "Representing matrix multiplication through rank-one updates.",
+      "start_ms": 3071000,
+      "end_ms": 3135000,
+      "importance": 0.9,
+      "proposed_action": "KEEP"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "concept_001",
+      "name": "Matrix-Vector Multiplication as a Linear Combination",
+      "description": "Ax is the sum of the columns of A weighted by the entries of x.",
+      "start_ms": 357000,
+      "end_ms": 541000,
+      "importance": 1.0
+    },
+    {
+      "concept_id": "concept_002",
+      "name": "Column Space",
+      "description": "The set of all vectors Ax, equivalently the span of the columns of A.",
+      "start_ms": 541000,
+      "end_ms": 701000,
+      "importance": 1.0
+    },
+    {
+      "concept_id": "concept_003",
+      "name": "Rank and Independent Columns",
+      "description": "Rank counts the independent columns and gives the dimension of the column space.",
+      "start_ms": 701000,
+      "end_ms": 1264000,
+      "importance": 1.0
+    },
+    {
+      "concept_id": "concept_004",
+      "name": "C × R Matrix Factorization",
+      "description": "Representing a matrix using selected independent columns and their coefficients.",
+      "start_ms": 1264000,
+      "end_ms": 1616000,
+      "importance": 0.95
+    },
+    {
+      "concept_id": "concept_005",
+      "name": "Row Space",
+      "description": "The span of the rows of A, related to the column space of the transpose.",
+      "start_ms": 1616000,
+      "end_ms": 1819000,
+      "importance": 0.9
+    },
+    {
+      "concept_id": "concept_006",
+      "name": "Random Sampling of a Matrix",
+      "description": "Random choices of x produce samples Ax within the column space.",
+      "start_ms": 1819000,
+      "end_ms": 1992000,
+      "importance": 0.75
+    },
+    {
+      "concept_id": "concept_007",
+      "name": "A = CR Factorization",
+      "description": "Representing A through independent columns C and a coefficient matrix R.",
+      "start_ms": 1992000,
+      "end_ms": 2171000,
+      "importance": 1.0
+    },
+    {
+      "concept_id": "concept_008",
+      "name": "Basis for the Row Space",
+      "description": "Independent rows form a basis for the row space.",
+      "start_ms": 2244000,
+      "end_ms": 2798000,
+      "importance": 0.85
+    },
+    {
+      "concept_id": "concept_009",
+      "name": "Outer Products and Rank-One Updates",
+      "description": "Matrix multiplication can be represented through column-row products and rank-one updates.",
+      "start_ms": 2798000,
+      "end_ms": 3135000,
+      "importance": 0.9
+    }
+  ],
+  "prerequisites": [
+    {
+      "topic": "Vectors",
+      "required_before": "Matrix-Vector Multiplication (Column View)",
+      "description": "Understanding vectors and scalar multiplication."
+    },
+    {
+      "topic": "Matrices and Matrix Dimensions",
+      "required_before": "Matrix-Vector Multiplication (Column View)",
+      "description": "Understanding rows, columns, and compatible dimensions."
+    },
+    {
+      "topic": "Linear Combinations",
+      "required_before": "Column Space",
+      "description": "Understanding weighted sums of vectors."
+    }
+  ]
+}

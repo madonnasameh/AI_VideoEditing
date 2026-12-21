@@ -1,0 +1,23 @@
+{
+    "lecture_id": "lec02",
+    "title": "Stanford CS229 Machine Learning | Spring 2026 | Lecture 3: Weighted Least Squares",
+    "source_url": "https://youtu.be/uJF_gL3jhxI",
+    "course_url": "https://cs229.stanford.edu/index.html",
+    "channel": "Stanford Online",
+    "published_on": "2026-07-30",
+    "instructor": "Chris Ré / Tengyu Ma (teaching team; confirm who gives this lecture)",
+    "course": "Stanford CS229 Machine Learning, Spring 2026",
+    "institution": "Stanford University",
+    "language": "en",
+    "type": "slides | whiteboard | mixed",
+    "license": "Standard YouTube License (confirm on the video page)",
+    "course_lecture_number": 3,
+    "original_filename": "",
+    "duration_ms": 0,
+    "segment": {
+        "start_ms": 0,
+        "end_ms": 0
+    },
+    "sha256": "",
+    "downloaded_at": "2026-11-27"
+}

@@ -1,0 +1,315 @@
+{
+    "title": "Educational Video Annotation Schema",
+    "description": "Schema for annotating educational videos for the AI Video Editing project. All timestamps are in milliseconds.",
+    "type": "object",
+    "required": [
+        "video_id",
+        "title",
+        "duration_ms",
+        "language",
+        "video_type",
+        "verification_status",
+        "teaching_units",
+        "important_concepts",
+        "must_keep_segments",
+        "removable_segments",
+        "prerequisites",
+        "worked_examples",
+        "slide_intervals"
+    ],
+    "properties": {
+        "video_id": {
+            "type": "string"
+        },
+        "title": {
+            "type": "string"
+        },
+        "instructor": {
+            "type": "string"
+        },
+        "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Total video duration in milliseconds."
+        },
+        "language": {
+            "type": "string"
+        },
+        "video_type": {
+            "type": "string",
+            "enum": [
+                "educational_lecture",
+                "tutorial",
+                "presentation",
+                "other"
+            ]
+        },
+        "verification_status": {
+            "type": "string",
+            "enum": [
+                "preliminary_unverified",
+                "verified"
+            ]
+        },
+        "teaching_units": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/teachingUnit"
+            }
+        },
+        "important_concepts": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/concept"
+            }
+        },
+        "must_keep_segments": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/segment"
+            }
+        },
+        "removable_segments": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/removableSegment"
+            }
+        },
+        "prerequisites": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/prerequisite"
+            }
+        },
+        "worked_examples": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/workedExample"
+            }
+        },
+        "slide_intervals": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/slideInterval"
+            }
+        }
+    },
+    "$defs": {
+        "timeRange": {
+            "type": "object",
+            "required": [
+                "start_ms",
+                "end_ms"
+            ],
+            "properties": {
+                "start_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "end_ms": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            }
+        },
+        "teachingUnit": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/timeRange"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "unit_id",
+                        "topic",
+                        "description",
+                        "importance",
+                        "action"
+                    ],
+                    "properties": {
+                        "unit_id": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "topic": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "importance": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                        },
+                        "action": {
+                            "$ref": "#/$defs/editingAction"
+                        }
+                    }
+                }
+            ]
+        },
+        "concept": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/timeRange"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "concept",
+                        "description",
+                        "importance"
+                    ],
+                    "properties": {
+                        "concept": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "importance": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                        }
+                    }
+                }
+            ]
+        },
+        "segment": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/timeRange"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "description",
+                        "reason"
+                    ],
+                    "properties": {
+                        "description": {
+                            "type": "string"
+                        },
+                        "reason": {
+                            "type": "string"
+                        }
+                    }
+                }
+            ]
+        },
+        "removableSegment": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/timeRange"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "description",
+                        "reason",
+                        "action"
+                    ],
+                    "properties": {
+                        "description": {
+                            "type": "string"
+                        },
+                        "reason": {
+                            "type": "string"
+                        },
+                        "action": {
+                            "type": "string",
+                            "enum": [
+                                "SHORTEN",
+                                "REMOVE"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "prerequisite": {
+            "type": "object",
+            "required": [
+                "topic",
+                "required_before",
+                "description"
+            ],
+            "properties": {
+                "topic": {
+                    "type": "string"
+                },
+                "required_before": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        },
+        "workedExample": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/timeRange"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "title",
+                        "description",
+                        "importance"
+                    ],
+                    "properties": {
+                        "title": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "importance": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                        }
+                    }
+                }
+            ]
+        },
+        "slideInterval": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/timeRange"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "description",
+                        "visual_content",
+                        "verified"
+                    ],
+                    "properties": {
+                        "description": {
+                            "type": "string"
+                        },
+                        "visual_content": {
+                            "type": "string"
+                        },
+                        "verified": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            ]
+        },
+        "editingAction": {
+            "type": "string",
+            "enum": [
+                "KEEP",
+                "SHORTEN",
+                "REMOVE",
+                "HIGHLIGHT"
+            ]
+        }
+    }
+}

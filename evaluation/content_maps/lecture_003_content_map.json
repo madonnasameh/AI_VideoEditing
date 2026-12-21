@@ -1,0 +1,441 @@
+{
+  "lecture_id": "lecture_003",
+  "title": "The Learning Problem",
+  "duration_ms": 4887243,
+  "status": "preliminary_content_selection",
+  "note": "Preliminary content selection. Decisions and boundaries must be verified against the video and audio before editing.",
+  "decisions": [
+    {
+      "start_ms": 0,
+      "end_ms": 152000,
+      "start": "00:00",
+      "end": "02:32",
+      "topic": "Course Introduction",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 152000,
+      "end_ms": 248000,
+      "start": "02:32",
+      "end": "04:08",
+      "topic": "Lecture Roadmap",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 248000,
+      "end_ms": 352000,
+      "start": "04:08",
+      "end": "05:52",
+      "topic": "Netflix Example",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 352000,
+      "end_ms": 477000,
+      "start": "05:52",
+      "end": "07:57",
+      "topic": "Three Components of ML",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 477000,
+      "end_ms": 566000,
+      "start": "07:57",
+      "end": "09:26",
+      "topic": "Movie Rating Model",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 566000,
+      "end_ms": 600000,
+      "start": "09:26",
+      "end": "10:00",
+      "topic": "Why Manual Modeling Is Not ML",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 600000,
+      "end_ms": 755000,
+      "start": "10:00",
+      "end": "12:35",
+      "topic": "Learning Through Data",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 755000,
+      "end_ms": 790000,
+      "start": "12:35",
+      "end": "13:10",
+      "topic": "From Example to Abstract Problem",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 790000,
+      "end_ms": 877000,
+      "start": "13:10",
+      "end": "14:37",
+      "topic": "Credit Approval Example",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 877000,
+      "end_ms": 1200000,
+      "start": "14:37",
+      "end": "20:00",
+      "topic": "Formal Learning Problem",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 1200000,
+      "end_ms": 1300000,
+      "start": "20:00",
+      "end": "21:40",
+      "topic": "Why Hypothesis Set Matters",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 1300000,
+      "end_ms": 1419000,
+      "start": "21:40",
+      "end": "23:39",
+      "topic": "Hypothesis Notation and Learning Model",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 1419000,
+      "end_ms": 1550000,
+      "start": "23:39",
+      "end": "25:50",
+      "topic": "Perceptron and Weights",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 1550000,
+      "end_ms": 1662000,
+      "start": "25:50",
+      "end": "27:42",
+      "topic": "Parameters and Linear Separability",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 1662000,
+      "end_ms": 1759000,
+      "start": "27:42",
+      "end": "29:19",
+      "topic": "Artificial Coordinate and Vector Form",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 1759000,
+      "end_ms": 1817000,
+      "start": "29:19",
+      "end": "30:17",
+      "topic": "Learning Algorithm Introduction",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 1817000,
+      "end_ms": 2094000,
+      "start": "30:17",
+      "end": "34:54",
+      "topic": "Perceptron Learning Algorithm",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 2094000,
+      "end_ms": 2151000,
+      "start": "34:54",
+      "end": "35:51",
+      "topic": "PLA Limitation and Generalization",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 2151000,
+      "end_ms": 2296000,
+      "start": "35:51",
+      "end": "38:16",
+      "topic": "General Premise and Learning Types",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 2296000,
+      "end_ms": 2453000,
+      "start": "38:16",
+      "end": "40:53",
+      "topic": "Supervised Learning",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 2453000,
+      "end_ms": 2640000,
+      "start": "40:53",
+      "end": "44:00",
+      "topic": "Unsupervised Learning",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 2640000,
+      "end_ms": 2725000,
+      "start": "44:00",
+      "end": "45:25",
+      "topic": "Portuguese Example and Higher Representation",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 2725000,
+      "end_ms": 2850000,
+      "start": "45:25",
+      "end": "47:30",
+      "topic": "Reinforcement Learning Introduction",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 2850000,
+      "end_ms": 2995000,
+      "start": "47:30",
+      "end": "49:55",
+      "topic": "Backgammon Example",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 2995000,
+      "end_ms": 3010000,
+      "start": "49:55",
+      "end": "50:10",
+      "topic": "Learning Problem Summary",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 3010000,
+      "end_ms": 3074000,
+      "start": "50:10",
+      "end": "51:14",
+      "topic": "Learning Puzzle Introduction",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 3074000,
+      "end_ms": 3177000,
+      "start": "51:14",
+      "end": "52:57",
+      "topic": "3x3 Pattern Puzzle",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 3177000,
+      "end_ms": 3277000,
+      "start": "52:57",
+      "end": "54:37",
+      "topic": "Multiple Functions Fit Same Data",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 3277000,
+      "end_ms": 3324000,
+      "start": "54:37",
+      "end": "55:24",
+      "topic": "Generalization vs Memorization",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 3324000,
+      "end_ms": 3381000,
+      "start": "55:24",
+      "end": "56:21",
+      "topic": "Break and Q&A Introduction",
+      "decision": "Remove",
+      "reason": "Non-essential transition, break, or closing content."
+    },
+    {
+      "start_ms": 3381000,
+      "end_ms": 3563000,
+      "start": "56:21",
+      "end": "59:23",
+      "topic": "Linear Separability and Pocket Algorithm",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 3563000,
+      "end_ms": 3683000,
+      "start": "59:23",
+      "end": "61:23",
+      "topic": "Pattern Existence and Data Snooping",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 3683000,
+      "end_ms": 3800000,
+      "start": "61:23",
+      "end": "63:20",
+      "topic": "Machine Learning and Statistics",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 3800000,
+      "end_ms": 3868000,
+      "start": "63:20",
+      "end": "64:28",
+      "topic": "Applications and Optimization",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 3868000,
+      "end_ms": 3923000,
+      "start": "64:28",
+      "end": "65:23",
+      "topic": "Hypothesis Set Complexity",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 3923000,
+      "end_ms": 4029000,
+      "start": "65:23",
+      "end": "67:09",
+      "topic": "Sampling Bias",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 4029000,
+      "end_ms": 4136000,
+      "start": "67:09",
+      "end": "68:56",
+      "topic": "Amount of Data",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 4136000,
+      "end_ms": 4230000,
+      "start": "68:56",
+      "end": "70:30",
+      "topic": "Model Complexity and Overfitting",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 4230000,
+      "end_ms": 4274000,
+      "start": "70:30",
+      "end": "71:14",
+      "topic": "Validation",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 4274000,
+      "end_ms": 4348000,
+      "start": "71:14",
+      "end": "72:28",
+      "topic": "Computation vs Generalization",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 4348000,
+      "end_ms": 4385000,
+      "start": "72:28",
+      "end": "73:05",
+      "topic": "Binary and Real-Valued Functions",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 4385000,
+      "end_ms": 4475000,
+      "start": "73:05",
+      "end": "74:35",
+      "topic": "Model Selection and Error Function",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 4475000,
+      "end_ms": 4553000,
+      "start": "74:35",
+      "end": "75:53",
+      "topic": "Perceptron Threshold Question",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 4553000,
+      "end_ms": 4636000,
+      "start": "75:53",
+      "end": "77:16",
+      "topic": "Problems That Cannot Be Learned",
+      "decision": "Keep",
+      "reason": "Core concept or example that should be preserved."
+    },
+    {
+      "start_ms": 4636000,
+      "end_ms": 4680000,
+      "start": "77:16",
+      "end": "78:00",
+      "topic": "Why Learning Theory Matters",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 4680000,
+      "end_ms": 4734000,
+      "start": "78:00",
+      "end": "78:54",
+      "topic": "Perceptron and Biological Neurons",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 4734000,
+      "end_ms": 4827000,
+      "start": "78:54",
+      "end": "80:27",
+      "topic": "Model Selection and Hierarchical Methods",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    },
+    {
+      "start_ms": 4827000,
+      "end_ms": 4887243,
+      "start": "80:27",
+      "end": "81:27.243",
+      "topic": "Theory vs Practice and Closing",
+      "decision": "Shorten",
+      "reason": "Supporting content that can be condensed while preserving its key idea."
+    }
+  ]
+}

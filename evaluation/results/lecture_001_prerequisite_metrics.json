@@ -1,0 +1,105 @@
+{
+  "video_id": "lecture_001",
+  "metric": "prerequisite_violations",
+  "status": "partially_evaluated",
+  "total_relationships": 8,
+  "evaluable_relationships": 3,
+  "not_evaluable_relationships": 5,
+  "violations": 0,
+  "potential_violations": 0,
+  "no_violations_detected": 3,
+  "details": [
+    {
+      "prerequisite": "Vectors",
+      "dependent": "Matrix-Vector Multiplication",
+      "prerequisite_status": "not_evaluable",
+      "dependent_status": "not_evaluable",
+      "result": "not_evaluable",
+      "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+    },
+    {
+      "prerequisite": "Matrices and Matrix Dimensions",
+      "dependent": "Matrix-Vector Multiplication",
+      "prerequisite_status": "not_evaluable",
+      "dependent_status": "not_evaluable",
+      "result": "not_evaluable",
+      "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+    },
+    {
+      "prerequisite": "Dot Products",
+      "dependent": "Matrix-Vector Multiplication (Row View)",
+      "prerequisite_status": "not_evaluable",
+      "dependent_status": "not_evaluable",
+      "result": "not_evaluable",
+      "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+    },
+    {
+      "prerequisite": "Linear Combinations",
+      "dependent": "Column Space",
+      "evidence_intervals": [
+        {
+          "start_ms": 384430,
+          "end_ms": 552540
+        }
+      ],
+      "dependent_interval": {
+        "start_ms": 553040,
+        "end_ms": 694280
+      },
+      "prerequisite_status": "confirmed_keep",
+      "dependent_status": "confirmed_keep",
+      "result": "no_violation_detected"
+    },
+    {
+      "prerequisite": "Linear Independence and Dependence",
+      "dependent": "Rank and Independent Columns",
+      "prerequisite_status": "not_evaluable",
+      "dependent_status": "not_evaluable",
+      "result": "not_evaluable",
+      "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+    },
+    {
+      "prerequisite": "Matrix Transpose",
+      "dependent": "Row Space",
+      "prerequisite_status": "not_evaluable",
+      "dependent_status": "not_evaluable",
+      "result": "not_evaluable",
+      "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+    },
+    {
+      "prerequisite": "Independent Columns and Column-Space Basis",
+      "dependent": "A = CR Factorization",
+      "evidence_intervals": [
+        {
+          "start_ms": 1082690,
+          "end_ms": 1264140
+        }
+      ],
+      "dependent_interval": {
+        "start_ms": 1264140,
+        "end_ms": 1576400
+      },
+      "prerequisite_status": "confirmed_keep",
+      "dependent_status": "confirmed_keep",
+      "result": "no_violation_detected"
+    },
+    {
+      "prerequisite": "Matrix Multiplication",
+      "dependent": "Outer Products",
+      "evidence_intervals": [
+        {
+          "start_ms": 2747100,
+          "end_ms": 2796770
+        }
+      ],
+      "dependent_interval": {
+        "start_ms": 2798130,
+        "end_ms": 2989300
+      },
+      "prerequisite_status": "confirmed_keep",
+      "dependent_status": "confirmed_keep",
+      "result": "no_violation_detected"
+    }
+  ],
+  "note": "Temporal preservation proxy only. Prerequisite evidence intervals are based on transcript review. SHORTEN intervals are uncertain because retained subintervals are not specified. This evaluator does not verify semantic preservation or actual learner knowledge."
+}

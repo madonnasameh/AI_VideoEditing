@@ -1,0 +1,16 @@
+# Virtual environments
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated audio
+artifacts/lecture_*/audio.wav
+artifacts/lecture_*/audio_chunks/
+
+# Original lecture videos
+evaluation/datasets/*/video.mp4
+
+# Downloaded installation packages
+*.whl

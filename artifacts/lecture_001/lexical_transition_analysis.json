@@ -1,0 +1,1343 @@
+{
+  "video_id": "lecture_001",
+  "method": "tfidf_cosine_transition_v1",
+  "window_size_sentences": 5,
+  "total_windows": 119,
+  "total_transitions": 118,
+  "top_transitions": [
+    {
+      "previous_window": 13,
+      "current_window": 14,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 444910,
+      "previous_text": "so that s the right answer and of course the first component is two x1 and one x2 and three x3 the same two one three the same dot product comes out right but you see it like sort of all at once instead of piecemeal so that s you know part of the course i guess part of what i hope to get across is thinking of a matrix as a whole thing not just a bunch of nine or m times n numbers but thinking of it as a thing a matrix multiplies a vector to give another vector",
+      "current_text": "so when i say ax that you immediately think that you immediately think okay ax has a clear meaning it s a combination of the columns of a so now let me take that next step and the next step is think about all combinations of the columns of a"
+    },
+    {
+      "previous_window": 20,
+      "current_window": 21,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 621780,
+      "previous_text": "its columns are gonna be independent its rows are gonna be independent it s gonna be invertible it s gonna be great but is this matrix what s up with that matrix",
+      "current_text": "no it s not right so what do i get instead of all of r3 i get a plane yeah if you get that insight so by taking all xs everybody s with me all xs here"
+    },
+    {
+      "previous_window": 31,
+      "current_window": 32,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 881990,
+      "previous_text": "that s a rank one matrix do you see that that s a true multiplication there it looks a little weird but it s a three by one matrix times a one by three matrix these numbers have to be the same and then the output is three by three",
+      "current_text": "and it s that and you see that it factors so i m going to move on to that idea the next idea coming up will be that we can see well that s coming that we re going to see matrices with two factors"
+    },
+    {
+      "previous_window": 53,
+      "current_window": 54,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 1474800,
+      "previous_text": "do you believe that i mean you gotta believe it this is like linear algebra the matrix is not invertible it s square but the columns are dependent so the rows have to be dependent",
+      "current_text": "and i don t exactly see there s some combination of that row and that row that gives that one and of course when i looked at the first column i thought okay it s gonna be too easy one of that and one of that gives that but then my eye went over to the second column and i realized it s not easy at all"
+    },
+    {
+      "previous_window": 56,
+      "current_window": 57,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 1549420,
+      "previous_text": "yeah yeah so this is the theorem so i have to tell you i mean i was really pleased so the first two pages got two more pages to follow up on that idea that here we were seeing something that i sort of proved in 1806 but not in the first lecture that s for sure and not maybe so clearly",
+      "current_text": "but now i can try to prove it so there won t be a lot of proofs in this class but this is such an important fact a equals cr is important factorization and out of it we can connect them so what am i saying"
+    },
+    {
+      "previous_window": 78,
+      "current_window": 79,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 2135740,
+      "previous_text": "and here was the special case where those column space the column space is all multiples of u it s a line through u the row space is all multiples of v it s a line through v and that s the basic building block",
+      "current_text": "yeah can i just say another little word before i push on beyond cr that this has become if you have a giant matrix like size 10 to the fifth you can t put that into fast memory it s a mess how do you deal with a matrix of size 10 to the fifth"
+    },
+    {
+      "previous_window": 85,
+      "current_window": 86,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 2291400,
+      "previous_text": "suppose i have matrices a b and c and a vector x and i take the product does that give me something in the column space of a yes good for you why how do you know that",
+      "current_text": "yeah it s a times something putting parentheses in the right place is the key to linear algebra and there it is ok that was just a question just occurred to me and i thought well i wonder if you d do it"
+    },
+    {
+      "previous_window": 101,
+      "current_window": 102,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 2730640,
+      "previous_text": "anything on your mind and you can email me so we will have a stellar site and you ll see all the tas are still to be named but the wonderful thing is that undergraduates who took this course last year are volunteering to be graders for you guys so they will know what those online homeworks were about",
+      "current_text": "ok so that s a first word about what s coming and about the language ok i m going to finish by a very important topic multiplying a times b oh look a clean board so now i want to multiply a matrix by a vector"
+    },
+    {
+      "previous_window": 50,
+      "current_window": 51,
+      "similarity": 0.0045,
+      "change_score": 0.9955,
+      "boundary_ms": 1405910,
+      "previous_text": "because one of this plus one of this produces the third column so all i did was put in the right numbers there really this is correct now a is c times r and so this is like what i ve done here is like the first two pages of section 1 1 in these notes so 1 1",
+      "current_text": "and actually so i tell you literally what happened earlier this year i d finished this i wrote this down with a different example and then i realized something that sitting here in front of me was the first great theorem in linear algebra the fact that the column rank equals the row rank"
+    },
+    {
+      "previous_window": 77,
+      "current_window": 78,
+      "similarity": 0.0125,
+      "change_score": 0.9875,
+      "boundary_ms": 2118680,
+      "previous_text": "i could just say so that s really you ve seen now the main point of section 1 1 of the notes to come up with that factorization and that conclusion and you see why c has the same number of columns the number of columns of c equals the number of rows of r and those are the column rank and the row rank yeah it s just pretty neat",
+      "current_text": "and here was the special case where those column space the column space is all multiples of u it s a line through u the row space is all multiples of v it s a line through v and that s the basic building block"
+    },
+    {
+      "previous_window": 86,
+      "current_window": 87,
+      "similarity": 0.013,
+      "change_score": 0.987,
+      "boundary_ms": 2307470,
+      "previous_text": "yeah it s a times something putting parentheses in the right place is the key to linear algebra and there it is ok that was just a question just occurred to me and i thought well i wonder if you d do it",
+      "current_text": "ok so we have still time to multiply matrices oh i was going to say about c and r so these are real columns from a but r is the rows are not taken directly from the rows of a actually there s a name for this it s called the row reduced echelon form of the matrix"
+    },
+    {
+      "previous_window": 69,
+      "current_window": 70,
+      "similarity": 0.0139,
+      "change_score": 0.9861,
+      "boundary_ms": 1924440,
+      "previous_text": "what combination what numbers should i multiply these two rows by to get the first row of a two and one and where do you find two and one it s sitting there in c and will it work again",
+      "current_text": "does three of this plus one of that give 3 1 4 yes so far so good does five of this and seven of that see i m multiplying i guess i m doing matrix multiplication a sort of backward way or a different way i m taking combinations of the rows of the second guy it s another way"
+    },
+    {
+      "previous_window": 55,
+      "current_window": 56,
+      "similarity": 0.0159,
+      "change_score": 0.9841,
+      "boundary_ms": 1521420,
+      "previous_text": "so you re entitled to pull out your phone and figure this out but there is some damn combination of those two rows it gives the third row otherwise like the course is over we stop but maybe we re gonna find it somehow",
+      "current_text": "yeah yeah so this is the theorem so i have to tell you i mean i was really pleased so the first two pages got two more pages to follow up on that idea that here we were seeing something that i sort of proved in 1806 but not in the first lecture that s for sure and not maybe so clearly"
+    },
+    {
+      "previous_window": 4,
+      "current_window": 5,
+      "similarity": 0.0165,
+      "change_score": 0.9835,
+      "boundary_ms": 167880,
+      "previous_text": "and we knew there wouldn t be a final exam but we imagined there might be quizzes along the way but then we couldn t think of anything to put on the quizzes so we canceled those but you do learn a lot nevertheless and so i guess we base the grades on the homeworks",
+      "current_text": "so the homeworks will be partly linear algebra questions and partly online like recognizing handwriting stitching images together many other things and i ll talk about those as we go right good yeah so that s the general picture and i ll say more about it today"
+    },
+    {
+      "previous_window": 75,
+      "current_window": 76,
+      "similarity": 0.0169,
+      "change_score": 0.9831,
+      "boundary_ms": 2061660,
+      "previous_text": "what s its other name the column space of a matrix range i think it s the range yeah right right yeah yeah and of course all this is fundamental in mathematics",
+      "current_text": "so of course everything here has different languages and different emphasis but you see what the emphasis is here ok so you see the proof that a equals cr is just reveals everything so it s a first idea of a factorization of a matrix and we ve multiplied c times r"
+    },
+    {
+      "previous_window": 87,
+      "current_window": 88,
+      "similarity": 0.0172,
+      "change_score": 0.9828,
+      "boundary_ms": 2333350,
+      "previous_text": "ok so we have still time to multiply matrices oh i was going to say about c and r so these are real columns from a but r is the rows are not taken directly from the rows of a actually there s a name for this it s called the row reduced echelon form of the matrix",
+      "current_text": "and it s a big goal in 1806 it has the identity there and then the other columns are i can tell you the right combinations yeah yeah another big factorization would be to take columns from a so this is another"
+    },
+    {
+      "previous_window": 88,
+      "current_window": 89,
+      "similarity": 0.0182,
+      "change_score": 0.9818,
+      "boundary_ms": 2357250,
+      "previous_text": "and it s a big goal in 1806 it has the identity there and then the other columns are i can tell you the right combinations yeah yeah another big factorization would be to take columns from a so this is another",
+      "current_text": "so i ll put maybe or a equal and we won t be doing this for a month we could start take columns of a and put them into c if they were independent and suppose i took rows of a now i m going to take literally rows of a and put them into r well so i call it r twiddle or something because it ll be a different r"
+    },
+    {
+      "previous_window": 108,
+      "current_window": 109,
+      "similarity": 0.0188,
+      "change_score": 0.9812,
+      "boundary_ms": 2869940,
+      "previous_text": "it will multiply sure enough it multiplies row k everybody sees that it will happen that way if you do it the old way when you do a dot product of something here something here you re doing these multiplications and when you hit column k here you hit row k there",
+      "current_text": "so these are connected so i get things like column k of a times row k of b and i don t know what notation to use so i just wrote the words but now that s one piece of the final answer ab that s a rank one piece"
+    },
+    {
+      "previous_window": 45,
+      "current_window": 46,
+      "similarity": 0.0191,
+      "change_score": 0.9809,
+      "boundary_ms": 1257240,
+      "previous_text": "this is three by two so r has to be two by something so i m like so i guess it has to be two by three because i wanna come out this way two by three what am i gonna do here",
+      "current_text": "i m just gonna put in the numbers r that make this correct so this is a first matrix factorization it s not well it is a famous one actually when we see it we ll recognize what it is it s famous in teaching linear algebra but now actually c times r columns times rows has become very very important in large scale numerical linear algebra"
+    },
+    {
+      "previous_window": 98,
+      "current_window": 99,
+      "similarity": 0.024,
+      "change_score": 0.976,
+      "boundary_ms": 2652000,
+      "previous_text": "and the class did too and there was a certain amount of bitching about it i mean but i think with maybe one exception who still got an a everybody was kind of ok and was glad to learn julia and professor rao now uses julia entirely",
+      "current_text": "so he s creating a new on ramp with julia matlab by the way has just issued an on ramp to deep learning that i ll tell you about and probably get a matlab somebody from mathworks to say something about it yeah so that s what s coming that we don t quite know exactly how we ll organize those homeworks we ll just take the first one and see what happens"
+    },
+    {
+      "previous_window": 71,
+      "current_window": 72,
+      "similarity": 0.0259,
+      "change_score": 0.9741,
+      "boundary_ms": 1979570,
+      "previous_text": "the wonderful thing about matrix multiplication is you can do it a lot of ways it comes out the same every way and each way tells you something so five of that row plus seven of that row sure enough is here do you see that that is not like accident the proof is really to look at this multiplication c times r two ways",
+      "current_text": "look at it first as combinations of columns of c to give the columns look at it second to get as combinations of the rows of r and that produces the rows so that factorization a equals cr was the key idea and actually this r that we ve come up with has a name anybody remember or enough 1806"
+    },
+    {
+      "previous_window": 91,
+      "current_window": 92,
+      "similarity": 0.0267,
+      "change_score": 0.9733,
+      "boundary_ms": 2442910,
+      "previous_text": "so i ll just mention that ok so now i m ready oh i wanted to say something about the course the excited thing about math but there is this course",
+      "current_text": "so what s up so there ll be linear algebra problems but what makes this course special is the other homeworks which are online and you would use let s see in principle you could use any of the languages matlab python which has become the biggest most used for deep learning or julia which is the hot new language and so last time last year the problems"
+    },
+    {
+      "previous_window": 57,
+      "current_window": 58,
+      "similarity": 0.0269,
+      "change_score": 0.9731,
+      "boundary_ms": 1568880,
+      "previous_text": "but now i can try to prove it so there won t be a lot of proofs in this class but this is such an important fact a equals cr is important factorization and out of it we can connect them so what am i saying",
+      "current_text": "i am saying that all that the row so what s the row rank yeah i have to back up here what s the row rank what s the row space so the row rank is gonna be the dimension of that space"
+    },
+    {
+      "previous_window": 74,
+      "current_window": 75,
+      "similarity": 0.0271,
+      "change_score": 0.9729,
+      "boundary_ms": 2046210,
+      "previous_text": "for a while 1806 was taught in a very abstract way i said what s going on but anyway so if you took it that semester you maybe never heard of the column space i m not sure or by a different name it has another name",
+      "current_text": "what s its other name the column space of a matrix range i think it s the range yeah right right yeah yeah and of course all this is fundamental in mathematics"
+    },
+    {
+      "previous_window": 3,
+      "current_window": 4,
+      "similarity": 0.0273,
+      "change_score": 0.9727,
+      "boundary_ms": 146080,
+      "previous_text": "so that s linear algebra course because the course sort of begins with linear algebra actually things that you would know from 1806 but this is a way to say this is really important stuff so that s what i ll do today i d like to do some start on the linear algebra today and here s the great facts about the course at least we knew there were so we taught it last year several of us together",
+      "current_text": "and we knew there wouldn t be a final exam but we imagined there might be quizzes along the way but then we couldn t think of anything to put on the quizzes so we canceled those but you do learn a lot nevertheless and so i guess we base the grades on the homeworks"
+    },
+    {
+      "previous_window": 7,
+      "current_window": 8,
+      "similarity": 0.0284,
+      "change_score": 0.9716,
+      "boundary_ms": 237100,
+      "previous_text": "so this is like the next step 18065 that s pretty exciting for me so any question or shall i do a little math why not and then i ll say a little more about the course just so you have an idea of what s ahead",
+      "current_text": "yeah and it looks like this room is exactly the right size to me so i m pleased okay so what s the deal in linear algebra let me i ll start forgive me if i start with what i do the very first day in 1806 which is multiply a matrix by a vector and then i ll graduate to multiplying a matrix by a matrix so then you will say i know that stuff"
+    },
+    {
+      "previous_window": 37,
+      "current_window": 38,
+      "similarity": 0.0285,
+      "change_score": 0.9715,
+      "boundary_ms": 1060110,
+      "previous_text": "are we good i know i m reviewing here but allow me for this first class and part of next time also to review but you ll see something new in fact why don t we see something new right away let me follow up on the idea of independence in a systematic way so here s my matrix a",
+      "current_text": "can i write that again two three five one one seven and this guy was the sum of those okay so that s my matrix a okay so let s start from scratch and find a basis for the column space in the most natural way"
+    },
+    {
+      "previous_window": 51,
+      "current_window": 52,
+      "similarity": 0.0286,
+      "change_score": 0.9714,
+      "boundary_ms": 1437690,
+      "previous_text": "and actually so i tell you literally what happened earlier this year i d finished this i wrote this down with a different example and then i realized something that sitting here in front of me was the first great theorem in linear algebra the fact that the column rank equals the row rank",
+      "current_text": "the fact that if i have a matrix where that column plus that column gives that one oh ooh so what am i gonna say here i m getting nervous about it i believe that a combination of the rows gives zero"
+    },
+    {
+      "previous_window": 36,
+      "current_window": 37,
+      "similarity": 0.0287,
+      "change_score": 0.9713,
+      "boundary_ms": 1030640,
+      "previous_text": "you have the idea of column space of a which allows all x s then now we re moving into the idea of independent columns and the number of independent columns is the rank so the rank shall i write that somewhere maybe here the rank is the number of independent columns and right now what do i mean by independent columns well let s just see what that means by using it",
+      "current_text": "are we good i know i m reviewing here but allow me for this first class and part of next time also to review but you ll see something new in fact why don t we see something new right away let me follow up on the idea of independence in a systematic way so here s my matrix a"
+    },
+    {
+      "previous_window": 81,
+      "current_window": 82,
+      "similarity": 0.0298,
+      "change_score": 0.9702,
+      "boundary_ms": 2208840,
+      "previous_text": "so you have a matrix of course you re not looking at it and you want to get some typical columns ok here s the natural idea you just look at a times x let x be a random vector random vector so it s got m rows and one column it s a vector",
+      "current_text": "and what can i say about a x it s in what space is it in column space thanks that was the first idea in this lecture a x is in the column space"
+    }
+  ],
+  "all_transitions": [
+    {
+      "previous_window": 0,
+      "current_window": 1,
+      "similarity": 0.1189,
+      "change_score": 0.8811,
+      "boundary_ms": 35500,
+      "previous_text": "the following content is provided under a creative commons license your support will help mit opencourseware continue to offer high quality educational resources for free to make a donation or to view additional materials from hundreds of mit courses visit mit opencourseware at ocw mit edu shall we start let me just say this is a great adventure for me to be here all on my own teaching a course that involves learning from data",
+      "current_text": "so it s an exciting subject and a lot of linear algebra goes into it so it s sort of a second course on linear algebra can i just you ll know what so there is a stellar site established and that will be the basic thing that we use this is a public site math mit edu learning from data"
+    },
+    {
+      "previous_window": 1,
+      "current_window": 2,
+      "similarity": 0.0471,
+      "change_score": 0.9529,
+      "boundary_ms": 63400,
+      "previous_text": "so it s an exciting subject and a lot of linear algebra goes into it so it s sort of a second course on linear algebra can i just you ll know what so there is a stellar site established and that will be the basic thing that we use this is a public site math mit edu learning from data",
+      "current_text": "and so a book is coming pretty quickly as we speak or after we speak and that site has the table of contents of the book which would give you an idea of what could be in the course and i printed out a copy for everybody just of that one page this is probably the final first and last handout maybe with a table of contents which you ll see there and also you ll see there the first two sections of the book which is what i ll talk about today and on a little bit into friday"
+    },
+    {
+      "previous_window": 2,
+      "current_window": 3,
+      "similarity": 0.0474,
+      "change_score": 0.9526,
+      "boundary_ms": 107580,
+      "previous_text": "and so a book is coming pretty quickly as we speak or after we speak and that site has the table of contents of the book which would give you an idea of what could be in the course and i printed out a copy for everybody just of that one page this is probably the final first and last handout maybe with a table of contents which you ll see there and also you ll see there the first two sections of the book which is what i ll talk about today and on a little bit into friday",
+      "current_text": "so that s linear algebra course because the course sort of begins with linear algebra actually things that you would know from 1806 but this is a way to say this is really important stuff so that s what i ll do today i d like to do some start on the linear algebra today and here s the great facts about the course at least we knew there were so we taught it last year several of us together"
+    },
+    {
+      "previous_window": 3,
+      "current_window": 4,
+      "similarity": 0.0273,
+      "change_score": 0.9727,
+      "boundary_ms": 146080,
+      "previous_text": "so that s linear algebra course because the course sort of begins with linear algebra actually things that you would know from 1806 but this is a way to say this is really important stuff so that s what i ll do today i d like to do some start on the linear algebra today and here s the great facts about the course at least we knew there were so we taught it last year several of us together",
+      "current_text": "and we knew there wouldn t be a final exam but we imagined there might be quizzes along the way but then we couldn t think of anything to put on the quizzes so we canceled those but you do learn a lot nevertheless and so i guess we base the grades on the homeworks"
+    },
+    {
+      "previous_window": 4,
+      "current_window": 5,
+      "similarity": 0.0165,
+      "change_score": 0.9835,
+      "boundary_ms": 167880,
+      "previous_text": "and we knew there wouldn t be a final exam but we imagined there might be quizzes along the way but then we couldn t think of anything to put on the quizzes so we canceled those but you do learn a lot nevertheless and so i guess we base the grades on the homeworks",
+      "current_text": "so the homeworks will be partly linear algebra questions and partly online like recognizing handwriting stitching images together many other things and i ll talk about those as we go right good yeah so that s the general picture and i ll say more about it today"
+    },
+    {
+      "previous_window": 5,
+      "current_window": 6,
+      "similarity": 0.0413,
+      "change_score": 0.9587,
+      "boundary_ms": 194800,
+      "previous_text": "so the homeworks will be partly linear algebra questions and partly online like recognizing handwriting stitching images together many other things and i ll talk about those as we go right good yeah so that s the general picture and i ll say more about it today",
+      "current_text": "and i could answer any question about it so we re getting videotaped so if anybody s bash we ll sit at the far back but it ll be fun yeah you may know the videos for 1806"
+    },
+    {
+      "previous_window": 6,
+      "current_window": 7,
+      "similarity": 0.0437,
+      "change_score": 0.9563,
+      "boundary_ms": 213320,
+      "previous_text": "and i could answer any question about it so we re getting videotaped so if anybody s bash we ll sit at the far back but it ll be fun yeah you may know the videos for 1806",
+      "current_text": "so this is like the next step 18065 that s pretty exciting for me so any question or shall i do a little math why not and then i ll say a little more about the course just so you have an idea of what s ahead"
+    },
+    {
+      "previous_window": 7,
+      "current_window": 8,
+      "similarity": 0.0284,
+      "change_score": 0.9716,
+      "boundary_ms": 237100,
+      "previous_text": "so this is like the next step 18065 that s pretty exciting for me so any question or shall i do a little math why not and then i ll say a little more about the course just so you have an idea of what s ahead",
+      "current_text": "yeah and it looks like this room is exactly the right size to me so i m pleased okay so what s the deal in linear algebra let me i ll start forgive me if i start with what i do the very first day in 1806 which is multiply a matrix by a vector and then i ll graduate to multiplying a matrix by a matrix so then you will say i know that stuff"
+    },
+    {
+      "previous_window": 8,
+      "current_window": 9,
+      "similarity": 0.0977,
+      "change_score": 0.9023,
+      "boundary_ms": 269640,
+      "previous_text": "yeah and it looks like this room is exactly the right size to me so i m pleased okay so what s the deal in linear algebra let me i ll start forgive me if i start with what i do the very first day in 1806 which is multiply a matrix by a vector and then i ll graduate to multiplying a matrix by a matrix so then you will say i know that stuff",
+      "current_text": "but do you know it the right way do you think of the multiplication the right way so let me tell you what i believe to be the right way so let me take a matrix say two three five one one seven and three four 12 okay and i ll always call matrices a"
+    },
+    {
+      "previous_window": 9,
+      "current_window": 10,
+      "similarity": 0.0829,
+      "change_score": 0.9171,
+      "boundary_ms": 299380,
+      "previous_text": "but do you know it the right way do you think of the multiplication the right way so let me tell you what i believe to be the right way so let me take a matrix say two three five one one seven and three four 12 okay and i ll always call matrices a",
+      "current_text": "okay so first step is just a times x a times a vector so i multiply a by let s say x1 x2 x3 and how do i look at that answer so the choice is think of the rows of the matrix or think of the columns and if you think of the rows which is the standard way to multiply you would take the dot product"
+    },
+    {
+      "previous_window": 10,
+      "current_window": 11,
+      "similarity": 0.1303,
+      "change_score": 0.8697,
+      "boundary_ms": 332700,
+      "previous_text": "okay so first step is just a times x a times a vector so i multiply a by let s say x1 x2 x3 and how do i look at that answer so the choice is think of the rows of the matrix or think of the columns and if you think of the rows which is the standard way to multiply you would take the dot product",
+      "current_text": "so the first way is the first way is dot product of row row dotted with x two x1 plus x2 plus three x3 it gives you the answer or component at a time that s the low level way the good way to see it is vector wise"
+    },
+    {
+      "previous_window": 11,
+      "current_window": 12,
+      "similarity": 0.0664,
+      "change_score": 0.9336,
+      "boundary_ms": 360130,
+      "previous_text": "so the first way is the first way is dot product of row row dotted with x two x1 plus x2 plus three x3 it gives you the answer or component at a time that s the low level way the good way to see it is vector wise",
+      "current_text": "see this as x1 multiplies that first column x2 times the second column one one seven and x3 times the third column three four 12 good so it s a combination of vectors and of course it produces a vector and here we have a three by three matrix and our vectors are in r3 and most vectors will be in r3 or rn for this course"
+    },
+    {
+      "previous_window": 12,
+      "current_window": 13,
+      "similarity": 0.1141,
+      "change_score": 0.8859,
+      "boundary_ms": 402350,
+      "previous_text": "see this as x1 multiplies that first column x2 times the second column one one seven and x3 times the third column three four 12 good so it s a combination of vectors and of course it produces a vector and here we have a three by three matrix and our vectors are in r3 and most vectors will be in r3 or rn for this course",
+      "current_text": "so that s the right answer and of course the first component is two x1 and one x2 and three x3 the same two one three the same dot product comes out right but you see it like sort of all at once instead of piecemeal so that s you know part of the course i guess part of what i hope to get across is thinking of a matrix as a whole thing not just a bunch of nine or m times n numbers but thinking of it as a thing a matrix multiplies a vector to give another vector"
+    },
+    {
+      "previous_window": 13,
+      "current_window": 14,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 444910,
+      "previous_text": "so that s the right answer and of course the first component is two x1 and one x2 and three x3 the same two one three the same dot product comes out right but you see it like sort of all at once instead of piecemeal so that s you know part of the course i guess part of what i hope to get across is thinking of a matrix as a whole thing not just a bunch of nine or m times n numbers but thinking of it as a thing a matrix multiplies a vector to give another vector",
+      "current_text": "so when i say ax that you immediately think that you immediately think okay ax has a clear meaning it s a combination of the columns of a so now let me take that next step and the next step is think about all combinations of the columns of a"
+    },
+    {
+      "previous_window": 14,
+      "current_window": 15,
+      "similarity": 0.0319,
+      "change_score": 0.9681,
+      "boundary_ms": 470690,
+      "previous_text": "so when i say ax that you immediately think that you immediately think okay ax has a clear meaning it s a combination of the columns of a so now let me take that next step and the next step is think about all combinations of the columns of a",
+      "current_text": "we take the matrix a and we take all xs and we imagine all the outputs and what i wanna ask you is what does that look like if i just take one x one vector x i get a vector output takes a vector to a vector but now i take all xs the whole all the vectors x in 3d and i get all these answers and i think of them all together"
+    },
+    {
+      "previous_window": 15,
+      "current_window": 16,
+      "similarity": 0.0522,
+      "change_score": 0.9478,
+      "boundary_ms": 500150,
+      "previous_text": "we take the matrix a and we take all xs and we imagine all the outputs and what i wanna ask you is what does that look like if i just take one x one vector x i get a vector output takes a vector to a vector but now i take all xs the whole all the vectors x in 3d and i get all these answers and i think of them all together",
+      "current_text": "and so i ve got a bunch of vectors infinitely many vectors actually and the question is what if i plot those infinitely many vectors what do i have and the beauty of linear algebra is that questions like this you can answer them and they intuitively see it you certainly see it in 3d and you kind of have the right idea in 10 dimensions even though most of us don t see too well in 10d in r10 but here we got three"
+    },
+    {
+      "previous_window": 16,
+      "current_window": 17,
+      "similarity": 0.1223,
+      "change_score": 0.8777,
+      "boundary_ms": 535770,
+      "previous_text": "and so i ve got a bunch of vectors infinitely many vectors actually and the question is what if i plot those infinitely many vectors what do i have and the beauty of linear algebra is that questions like this you can answer them and they intuitively see it you certainly see it in 3d and you kind of have the right idea in 10 dimensions even though most of us don t see too well in 10d in r10 but here we got three",
+      "current_text": "okay so do you see what i m saying i m taking all xs so now so all ax gives us a big bunch of vectors and that collection of vectors is called the column space of a it s a space in other words"
+    },
+    {
+      "previous_window": 17,
+      "current_window": 18,
+      "similarity": 0.0996,
+      "change_score": 0.9004,
+      "boundary_ms": 559980,
+      "previous_text": "okay so do you see what i m saying i m taking all xs so now so all ax gives us a big bunch of vectors and that collection of vectors is called the column space of a it s a space in other words",
+      "current_text": "that s the key word there the column space of a and i ll just write it as c of a when i need letters for it okay so i m gonna ask you what does this column space look like and that depends on the matrix sometimes the column space would be the whole of r3"
+    },
+    {
+      "previous_window": 18,
+      "current_window": 19,
+      "similarity": 0.1444,
+      "change_score": 0.8556,
+      "boundary_ms": 581120,
+      "previous_text": "that s the key word there the column space of a and i ll just write it as c of a when i need letters for it okay so i m gonna ask you what does this column space look like and that depends on the matrix sometimes the column space would be the whole of r3",
+      "current_text": "sometimes it s a smaller set in r3 a space do you know what it is in this case do i get all of 3d out of these guys by choosing all x1 and x2 and x3 it seemed like if it was a random matrix the answer would be surely yes if a random three by three matrix is its column space is gonna be all of r3"
+    },
+    {
+      "previous_window": 19,
+      "current_window": 20,
+      "similarity": 0.0678,
+      "change_score": 0.9322,
+      "boundary_ms": 610620,
+      "previous_text": "sometimes it s a smaller set in r3 a space do you know what it is in this case do i get all of 3d out of these guys by choosing all x1 and x2 and x3 it seemed like if it was a random matrix the answer would be surely yes if a random three by three matrix is its column space is gonna be all of r3",
+      "current_text": "its columns are gonna be independent its rows are gonna be independent it s gonna be invertible it s gonna be great but is this matrix what s up with that matrix"
+    },
+    {
+      "previous_window": 20,
+      "current_window": 21,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 621780,
+      "previous_text": "its columns are gonna be independent its rows are gonna be independent it s gonna be invertible it s gonna be great but is this matrix what s up with that matrix",
+      "current_text": "no it s not right so what do i get instead of all of r3 i get a plane yeah if you get that insight so by taking all xs everybody s with me all xs here"
+    },
+    {
+      "previous_window": 21,
+      "current_window": 22,
+      "similarity": 0.0826,
+      "change_score": 0.9174,
+      "boundary_ms": 638380,
+      "previous_text": "no it s not right so what do i get instead of all of r3 i get a plane yeah if you get that insight so by taking all xs everybody s with me all xs here",
+      "current_text": "so that means that like it fills in whatever and well because it s linear algebra it s gonna be likely all of r3 or a plane or even a line let me just bat over here for a moment give me a matrix which would whose column space would only be a line all ones okay wow that s a let me liven it up a little three three three eight eight eight"
+    },
+    {
+      "previous_window": 22,
+      "current_window": 23,
+      "similarity": 0.2143,
+      "change_score": 0.7857,
+      "boundary_ms": 674540,
+      "previous_text": "so that means that like it fills in whatever and well because it s linear algebra it s gonna be likely all of r3 or a plane or even a line let me just bat over here for a moment give me a matrix which would whose column space would only be a line all ones okay wow that s a let me liven it up a little three three three eight eight eight",
+      "current_text": "i think okay so i think that the combinations of those columns are all on the same line that says that the column space is just a line and i would say then that the matrix so column space of this a is a line another way i could say this is that the rank of the matrix is one"
+    },
+    {
+      "previous_window": 23,
+      "current_window": 24,
+      "similarity": 0.2849,
+      "change_score": 0.7151,
+      "boundary_ms": 701320,
+      "previous_text": "i think okay so i think that the combinations of those columns are all on the same line that says that the column space is just a line and i would say then that the matrix so column space of this a is a line another way i could say this is that the rank of the matrix is one",
+      "current_text": "the rank is sort of the dimension of the column space well not sort of that s what it is the rank is the dimension of the column space everybody sees that you get a line because any combination x one of that plus x two of that plus x three of that is gonna go in along that line here s the first column here s the second column they re all on a line so i ll never get off that line"
+    },
+    {
+      "previous_window": 24,
+      "current_window": 25,
+      "similarity": 0.2601,
+      "change_score": 0.7399,
+      "boundary_ms": 727000,
+      "previous_text": "the rank is sort of the dimension of the column space well not sort of that s what it is the rank is the dimension of the column space everybody sees that you get a line because any combination x one of that plus x two of that plus x three of that is gonna go in along that line here s the first column here s the second column they re all on a line so i ll never get off that line",
+      "current_text": "if i allow all x s i ll get the whole line now here you said not a line right what was the column space for this guy plane now why isn t it all of our three"
+    },
+    {
+      "previous_window": 25,
+      "current_window": 26,
+      "similarity": 0.0639,
+      "change_score": 0.9361,
+      "boundary_ms": 742620,
+      "previous_text": "if i allow all x s i ll get the whole line now here you said not a line right what was the column space for this guy plane now why isn t it all of our three",
+      "current_text": "what do you see that s special there because it is special that s making the column space sort of special a plane instead of the whole thing yeah what s up with these three columns"
+    },
+    {
+      "previous_window": 26,
+      "current_window": 27,
+      "similarity": 0.0301,
+      "change_score": 0.9699,
+      "boundary_ms": 760690,
+      "previous_text": "what do you see that s special there because it is special that s making the column space sort of special a plane instead of the whole thing yeah what s up with these three columns",
+      "current_text": "the third column is the sum of these two so the first column is fine two three five second column is in a different direction and when i take combinations of the first two columns what will i get sorry to keep asking you questions but that s anyway that s what i always do"
+    },
+    {
+      "previous_window": 27,
+      "current_window": 28,
+      "similarity": 0.0894,
+      "change_score": 0.9106,
+      "boundary_ms": 786160,
+      "previous_text": "the third column is the sum of these two so the first column is fine two three five second column is in a different direction and when i take combinations of the first two columns what will i get sorry to keep asking you questions but that s anyway that s what i always do",
+      "current_text": "so the combinations of those first two columns are a plane because they re indifferent everybody kind of sees that picture we ve got one column one going that way and column two going that way and then if i take any multiple of column one i ve got a whole line any multiple of column two and then when i put the two together it fills in the plane"
+    },
+    {
+      "previous_window": 28,
+      "current_window": 29,
+      "similarity": 0.0475,
+      "change_score": 0.9525,
+      "boundary_ms": 812960,
+      "previous_text": "so the combinations of those first two columns are a plane because they re indifferent everybody kind of sees that picture we ve got one column one going that way and column two going that way and then if i take any multiple of column one i ve got a whole line any multiple of column two and then when i put the two together it fills in the plane",
+      "current_text": "yeah yeah our ear intuition says that s right so this is a matrix of rank what s the rank of this matrix two because it s got two independent columns but the third column is dependent the third column is a combination of the others so this is matrices like this are really the building blocks of linear algebra"
+    },
+    {
+      "previous_window": 29,
+      "current_window": 30,
+      "similarity": 0.1536,
+      "change_score": 0.8464,
+      "boundary_ms": 838080,
+      "previous_text": "yeah yeah our ear intuition says that s right so this is a matrix of rank what s the rank of this matrix two because it s got two independent columns but the third column is dependent the third column is a combination of the others so this is matrices like this are really the building blocks of linear algebra",
+      "current_text": "they re the building blocks of data science they re rank one matrices and let me show you a special way to write those rank one matrices i think of this matrix as the column vector 111 times the row vector 138 so it s a column times a row"
+    },
+    {
+      "previous_window": 30,
+      "current_window": 31,
+      "similarity": 0.0656,
+      "change_score": 0.9344,
+      "boundary_ms": 865710,
+      "previous_text": "they re the building blocks of data science they re rank one matrices and let me show you a special way to write those rank one matrices i think of this matrix as the column vector 111 times the row vector 138 so it s a column times a row",
+      "current_text": "that s a rank one matrix do you see that that s a true multiplication there it looks a little weird but it s a three by one matrix times a one by three matrix these numbers have to be the same and then the output is three by three"
+    },
+    {
+      "previous_window": 31,
+      "current_window": 32,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 881990,
+      "previous_text": "that s a rank one matrix do you see that that s a true multiplication there it looks a little weird but it s a three by one matrix times a one by three matrix these numbers have to be the same and then the output is three by three",
+      "current_text": "and it s that and you see that it factors so i m going to move on to that idea the next idea coming up will be that we can see well that s coming that we re going to see matrices with two factors"
+    },
+    {
+      "previous_window": 32,
+      "current_window": 33,
+      "similarity": 0.0342,
+      "change_score": 0.9658,
+      "boundary_ms": 908380,
+      "previous_text": "and it s that and you see that it factors so i m going to move on to that idea the next idea coming up will be that we can see well that s coming that we re going to see matrices with two factors",
+      "current_text": "okay let me move to that but back for this original matrix okay so what s with this the column space is a plane so if i think about now the key idea of independent columns how many independent columns have i got here"
+    },
+    {
+      "previous_window": 33,
+      "current_window": 34,
+      "similarity": 0.1499,
+      "change_score": 0.8501,
+      "boundary_ms": 934000,
+      "previous_text": "okay let me move to that but back for this original matrix okay so what s with this the column space is a plane so if i think about now the key idea of independent columns how many independent columns have i got here",
+      "current_text": "two correct two the third column if i want to especially pick on that one so i ll often go left to right so say the first guy s good second guy s good the third guy is not independent of the others so i just have two independent columns and those two columns would be a basis for the column space"
+    },
+    {
+      "previous_window": 34,
+      "current_window": 35,
+      "similarity": 0.0861,
+      "change_score": 0.9139,
+      "boundary_ms": 960960,
+      "previous_text": "two correct two the third column if i want to especially pick on that one so i ll often go left to right so say the first guy s good second guy s good the third guy is not independent of the others so i just have two independent columns and those two columns would be a basis for the column space",
+      "current_text": "so that s like the critical idea of linear algebra that s what you compute with you find a basis and everything in the column space is a combination of these including that is also that s already a combination of those but everything else in the column space is a combination of those two so they re a basis for it okay so you have the idea of a times x"
+    },
+    {
+      "previous_window": 35,
+      "current_window": 36,
+      "similarity": 0.0628,
+      "change_score": 0.9372,
+      "boundary_ms": 990900,
+      "previous_text": "so that s like the critical idea of linear algebra that s what you compute with you find a basis and everything in the column space is a combination of these including that is also that s already a combination of those but everything else in the column space is a combination of those two so they re a basis for it okay so you have the idea of a times x",
+      "current_text": "you have the idea of column space of a which allows all x s then now we re moving into the idea of independent columns and the number of independent columns is the rank so the rank shall i write that somewhere maybe here the rank is the number of independent columns and right now what do i mean by independent columns well let s just see what that means by using it"
+    },
+    {
+      "previous_window": 36,
+      "current_window": 37,
+      "similarity": 0.0287,
+      "change_score": 0.9713,
+      "boundary_ms": 1030640,
+      "previous_text": "you have the idea of column space of a which allows all x s then now we re moving into the idea of independent columns and the number of independent columns is the rank so the rank shall i write that somewhere maybe here the rank is the number of independent columns and right now what do i mean by independent columns well let s just see what that means by using it",
+      "current_text": "are we good i know i m reviewing here but allow me for this first class and part of next time also to review but you ll see something new in fact why don t we see something new right away let me follow up on the idea of independence in a systematic way so here s my matrix a"
+    },
+    {
+      "previous_window": 37,
+      "current_window": 38,
+      "similarity": 0.0285,
+      "change_score": 0.9715,
+      "boundary_ms": 1060110,
+      "previous_text": "are we good i know i m reviewing here but allow me for this first class and part of next time also to review but you ll see something new in fact why don t we see something new right away let me follow up on the idea of independence in a systematic way so here s my matrix a",
+      "current_text": "can i write that again two three five one one seven and this guy was the sum of those okay so that s my matrix a okay so let s start from scratch and find a basis for the column space in the most natural way"
+    },
+    {
+      "previous_window": 38,
+      "current_window": 39,
+      "similarity": 0.1066,
+      "change_score": 0.8934,
+      "boundary_ms": 1082690,
+      "previous_text": "can i write that again two three five one one seven and this guy was the sum of those okay so that s my matrix a okay so let s start from scratch and find a basis for the column space in the most natural way",
+      "current_text": "so i m gonna take a basis i m gonna what s a basis a basis is independent columns so all three together would not be a basis but they have to be not just independent but they have to fill the space their combinations have to fill the space so two three five let s say i m gonna create a basis"
+    },
+    {
+      "previous_window": 39,
+      "current_window": 40,
+      "similarity": 0.169,
+      "change_score": 0.831,
+      "boundary_ms": 1109930,
+      "previous_text": "so i m gonna take a basis i m gonna what s a basis a basis is independent columns so all three together would not be a basis but they have to be not just independent but they have to fill the space their combinations have to fill the space so two three five let s say i m gonna create a basis",
+      "current_text": "i ll call the matrix c a basis for the column space so here s a natural way to do it i look at the first column it s not zeros if it was all zeros i wouldn t want that in a basis but it s not so i put it in"
+    },
+    {
+      "previous_window": 40,
+      "current_window": 41,
+      "similarity": 0.11,
+      "change_score": 0.89,
+      "boundary_ms": 1131270,
+      "previous_text": "i ll call the matrix c a basis for the column space so here s a natural way to do it i look at the first column it s not zeros if it was all zeros i wouldn t want that in a basis but it s not so i put it in",
+      "current_text": "so that s the first vector in my basis then i go on to the second column if that column was four six 10 what would i do if that second column was four six 10 would i put it in the basis no but one one seven is okay right"
+    },
+    {
+      "previous_window": 41,
+      "current_window": 42,
+      "similarity": 0.1056,
+      "change_score": 0.8944,
+      "boundary_ms": 1153190,
+      "previous_text": "so that s the first vector in my basis then i go on to the second column if that column was four six 10 what would i do if that second column was four six 10 would i put it in the basis no but one one seven is okay right",
+      "current_text": "one one seven is in a different direction it s not a combination of what we ve already got so i say okay that adds something new put it in then i move on to the third column do i put that into a basis"
+    },
+    {
+      "previous_window": 42,
+      "current_window": 43,
+      "similarity": 0.1014,
+      "change_score": 0.8986,
+      "boundary_ms": 1169570,
+      "previous_text": "one one seven is in a different direction it s not a combination of what we ve already got so i say okay that adds something new put it in then i move on to the third column do i put that into a basis",
+      "current_text": "you know the answer by now no because i m looking to see is it a combination of these guys and it is it s one of that plus one of that so it s not independent so i ve finished now i ve got a matrix c which was taken directly from a and i kept only independent columns and i worked from left to right"
+    },
+    {
+      "previous_window": 43,
+      "current_window": 44,
+      "similarity": 0.0639,
+      "change_score": 0.9361,
+      "boundary_ms": 1197910,
+      "previous_text": "you know the answer by now no because i m looking to see is it a combination of these guys and it is it s one of that plus one of that so it s not independent so i ve finished now i ve got a matrix c which was taken directly from a and i kept only independent columns and i worked from left to right",
+      "current_text": "and i can see that right away now that the rank is two the column rank i should say the column rank the number of independent columns is two good now comes the key step i m gonna produce a third matrix r which is gonna tell me how to get these columns from these columns and its shape is gonna be well its shape i don t have any choice"
+    },
+    {
+      "previous_window": 44,
+      "current_window": 45,
+      "similarity": 0.0556,
+      "change_score": 0.9444,
+      "boundary_ms": 1239820,
+      "previous_text": "and i can see that right away now that the rank is two the column rank i should say the column rank the number of independent columns is two good now comes the key step i m gonna produce a third matrix r which is gonna tell me how to get these columns from these columns and its shape is gonna be well its shape i don t have any choice",
+      "current_text": "this is three by two so r has to be two by something so i m like so i guess it has to be two by three because i wanna come out this way two by three what am i gonna do here"
+    },
+    {
+      "previous_window": 45,
+      "current_window": 46,
+      "similarity": 0.0191,
+      "change_score": 0.9809,
+      "boundary_ms": 1257240,
+      "previous_text": "this is three by two so r has to be two by something so i m like so i guess it has to be two by three because i wanna come out this way two by three what am i gonna do here",
+      "current_text": "i m just gonna put in the numbers r that make this correct so this is a first matrix factorization it s not well it is a famous one actually when we see it we ll recognize what it is it s famous in teaching linear algebra but now actually c times r columns times rows has become very very important in large scale numerical linear algebra"
+    },
+    {
+      "previous_window": 46,
+      "current_window": 47,
+      "similarity": 0.0914,
+      "change_score": 0.9086,
+      "boundary_ms": 1290980,
+      "previous_text": "i m just gonna put in the numbers r that make this correct so this is a first matrix factorization it s not well it is a famous one actually when we see it we ll recognize what it is it s famous in teaching linear algebra but now actually c times r columns times rows has become very very important in large scale numerical linear algebra",
+      "current_text": "so let s figure out what goes into r okay so what s going what am i thinking here i m putting in r so every one of these columns is a combination of these that s the whole point and i m just gonna put in the numbers that you need so what goes in the first column of r"
+    },
+    {
+      "previous_window": 47,
+      "current_window": 48,
+      "similarity": 0.0938,
+      "change_score": 0.9062,
+      "boundary_ms": 1314870,
+      "previous_text": "so let s figure out what goes into r okay so what s going what am i thinking here i m putting in r so every one of these columns is a combination of these that s the whole point and i m just gonna put in the numbers that you need so what goes in the first column of r",
+      "current_text": "what goes in the first column of r so i wanna look what combination of that column and that column gives me this one yeah one zero one zero because you remember how we multiply a matrix by a vector when i multiply that matrix by that vector i take one of this plus zero of that i see it vector wise and of course i get it right"
+    },
+    {
+      "previous_window": 48,
+      "current_window": 49,
+      "similarity": 0.1242,
+      "change_score": 0.8758,
+      "boundary_ms": 1345460,
+      "previous_text": "what goes in the first column of r so i wanna look what combination of that column and that column gives me this one yeah one zero one zero because you remember how we multiply a matrix by a vector when i multiply that matrix by that vector i take one of this plus zero of that i see it vector wise and of course i get it right",
+      "current_text": "and what about the second column of r so the second column should be the combination that produces the second column of a correctly what will that be zero one thanks and finally the third column one one yes right"
+    },
+    {
+      "previous_window": 49,
+      "current_window": 50,
+      "similarity": 0.0576,
+      "change_score": 0.9424,
+      "boundary_ms": 1365500,
+      "previous_text": "and what about the second column of r so the second column should be the combination that produces the second column of a correctly what will that be zero one thanks and finally the third column one one yes right",
+      "current_text": "because one of this plus one of this produces the third column so all i did was put in the right numbers there really this is correct now a is c times r and so this is like what i ve done here is like the first two pages of section 1 1 in these notes so 1 1"
+    },
+    {
+      "previous_window": 50,
+      "current_window": 51,
+      "similarity": 0.0045,
+      "change_score": 0.9955,
+      "boundary_ms": 1405910,
+      "previous_text": "because one of this plus one of this produces the third column so all i did was put in the right numbers there really this is correct now a is c times r and so this is like what i ve done here is like the first two pages of section 1 1 in these notes so 1 1",
+      "current_text": "and actually so i tell you literally what happened earlier this year i d finished this i wrote this down with a different example and then i realized something that sitting here in front of me was the first great theorem in linear algebra the fact that the column rank equals the row rank"
+    },
+    {
+      "previous_window": 51,
+      "current_window": 52,
+      "similarity": 0.0286,
+      "change_score": 0.9714,
+      "boundary_ms": 1437690,
+      "previous_text": "and actually so i tell you literally what happened earlier this year i d finished this i wrote this down with a different example and then i realized something that sitting here in front of me was the first great theorem in linear algebra the fact that the column rank equals the row rank",
+      "current_text": "the fact that if i have a matrix where that column plus that column gives that one oh ooh so what am i gonna say here i m getting nervous about it i believe that a combination of the rows gives zero"
+    },
+    {
+      "previous_window": 52,
+      "current_window": 53,
+      "similarity": 0.0697,
+      "change_score": 0.9303,
+      "boundary_ms": 1460040,
+      "previous_text": "the fact that if i have a matrix where that column plus that column gives that one oh ooh so what am i gonna say here i m getting nervous about it i believe that a combination of the rows gives zero",
+      "current_text": "do you believe that i mean you gotta believe it this is like linear algebra the matrix is not invertible it s square but the columns are dependent so the rows have to be dependent"
+    },
+    {
+      "previous_window": 53,
+      "current_window": 54,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 1474800,
+      "previous_text": "do you believe that i mean you gotta believe it this is like linear algebra the matrix is not invertible it s square but the columns are dependent so the rows have to be dependent",
+      "current_text": "and i don t exactly see there s some combination of that row and that row that gives that one and of course when i looked at the first column i thought okay it s gonna be too easy one of that and one of that gives that but then my eye went over to the second column and i realized it s not easy at all"
+    },
+    {
+      "previous_window": 54,
+      "current_window": 55,
+      "similarity": 0.0895,
+      "change_score": 0.9105,
+      "boundary_ms": 1497780,
+      "previous_text": "and i don t exactly see there s some combination of that row and that row that gives that one and of course when i looked at the first column i thought okay it s gonna be too easy one of that and one of that gives that but then my eye went over to the second column and i realized it s not easy at all",
+      "current_text": "so you re entitled to pull out your phone and figure this out but there is some damn combination of those two rows it gives the third row otherwise like the course is over we stop but maybe we re gonna find it somehow"
+    },
+    {
+      "previous_window": 55,
+      "current_window": 56,
+      "similarity": 0.0159,
+      "change_score": 0.9841,
+      "boundary_ms": 1521420,
+      "previous_text": "so you re entitled to pull out your phone and figure this out but there is some damn combination of those two rows it gives the third row otherwise like the course is over we stop but maybe we re gonna find it somehow",
+      "current_text": "yeah yeah so this is the theorem so i have to tell you i mean i was really pleased so the first two pages got two more pages to follow up on that idea that here we were seeing something that i sort of proved in 1806 but not in the first lecture that s for sure and not maybe so clearly"
+    },
+    {
+      "previous_window": 56,
+      "current_window": 57,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 1549420,
+      "previous_text": "yeah yeah so this is the theorem so i have to tell you i mean i was really pleased so the first two pages got two more pages to follow up on that idea that here we were seeing something that i sort of proved in 1806 but not in the first lecture that s for sure and not maybe so clearly",
+      "current_text": "but now i can try to prove it so there won t be a lot of proofs in this class but this is such an important fact a equals cr is important factorization and out of it we can connect them so what am i saying"
+    },
+    {
+      "previous_window": 57,
+      "current_window": 58,
+      "similarity": 0.0269,
+      "change_score": 0.9731,
+      "boundary_ms": 1568880,
+      "previous_text": "but now i can try to prove it so there won t be a lot of proofs in this class but this is such an important fact a equals cr is important factorization and out of it we can connect them so what am i saying",
+      "current_text": "i am saying that all that the row so what s the row rank yeah i have to back up here what s the row rank what s the row space so the row rank is gonna be the dimension of that space"
+    },
+    {
+      "previous_window": 58,
+      "current_window": 59,
+      "similarity": 0.2567,
+      "change_score": 0.7433,
+      "boundary_ms": 1589420,
+      "previous_text": "i am saying that all that the row so what s the row rank yeah i have to back up here what s the row rank what s the row space so the row rank is gonna be the dimension of that space",
+      "current_text": "so i look at my matrix a what s the row space of a i m gonna look at its rows now maybe just so we don t get a whole new letters for the row space for me the row space of a of a matrix so first of all tell me in words what it is"
+    },
+    {
+      "previous_window": 59,
+      "current_window": 60,
+      "similarity": 0.2241,
+      "change_score": 0.7759,
+      "boundary_ms": 1616080,
+      "previous_text": "so i look at my matrix a what s the row space of a i m gonna look at its rows now maybe just so we don t get a whole new letters for the row space for me the row space of a of a matrix so first of all tell me in words what it is",
+      "current_text": "what s the row space of the matrix all combinations of the rows all combinations of the rows that s the space so i would take all combinations of those rows"
+    },
+    {
+      "previous_window": 60,
+      "current_window": 61,
+      "similarity": 0.2732,
+      "change_score": 0.7268,
+      "boundary_ms": 1633980,
+      "previous_text": "what s the row space of the matrix all combinations of the rows all combinations of the rows that s the space so i would take all combinations of those rows",
+      "current_text": "to get combinations of the rows well two ways i can get combinations of the rows and the way i ll do it is i ll just transpose the matrix so those rows become columns and then i m back to what i did so the row space of a is the column space of a transpose and this has the advantage that we don t introduce a new letter so it ll be the column space of a transpose so we don t introduce a new letter we keep the convention that vectors are column vectors which would be the matlab and julia and python convention"
+    },
+    {
+      "previous_window": 61,
+      "current_window": 62,
+      "similarity": 0.1315,
+      "change_score": 0.8685,
+      "boundary_ms": 1683690,
+      "previous_text": "to get combinations of the rows well two ways i can get combinations of the rows and the way i ll do it is i ll just transpose the matrix so those rows become columns and then i m back to what i did so the row space of a is the column space of a transpose and this has the advantage that we don t introduce a new letter so it ll be the column space of a transpose so we don t introduce a new letter we keep the convention that vectors are column vectors which would be the matlab and julia and python convention",
+      "current_text": "so is that okay the row space is the combination of these rows but i ll flip i ll make them stand up two one three to be column vectors so it s a totally different space and actually i happen to take a three by three example so that the column space is part of r3 and the row space is also part of r3 because my matrix is three by three a better example and the whole point of data data doesn t come in square matrices"
+    },
+    {
+      "previous_window": 62,
+      "current_window": 63,
+      "similarity": 0.1728,
+      "change_score": 0.8272,
+      "boundary_ms": 1719670,
+      "previous_text": "so is that okay the row space is the combination of these rows but i ll flip i ll make them stand up two one three to be column vectors so it s a totally different space and actually i happen to take a three by three example so that the column space is part of r3 and the row space is also part of r3 because my matrix is three by three a better example and the whole point of data data doesn t come in square matrices",
+      "current_text": "fortunately for us data very very often comes in matrices but the two the columns might be sample might be patience and the rows might be diseases or something i mean they re different spaces so matrices are not likely to be square but anyway we re good here okay okay so the row space"
+    },
+    {
+      "previous_window": 63,
+      "current_window": 64,
+      "similarity": 0.0474,
+      "change_score": 0.9526,
+      "boundary_ms": 1748970,
+      "previous_text": "fortunately for us data very very often comes in matrices but the two the columns might be sample might be patience and the rows might be diseases or something i mean they re different spaces so matrices are not likely to be square but anyway we re good here okay okay so the row space",
+      "current_text": "now can i come back to the proof because what i want to say is that the proof of this fundamental fact is staring at us but we don t quite see it yet and i want to see it so i claim that these rows are a basis for the row space and we already saw that these columns are a basis for the column space and two equals two right"
+    },
+    {
+      "previous_window": 64,
+      "current_window": 65,
+      "similarity": 0.2674,
+      "change_score": 0.7326,
+      "boundary_ms": 1796020,
+      "previous_text": "now can i come back to the proof because what i want to say is that the proof of this fundamental fact is staring at us but we don t quite see it yet and i want to see it so i claim that these rows are a basis for the row space and we already saw that these columns are a basis for the column space and two equals two right",
+      "current_text": "two vectors here were a basis for the column space now if i can see why this shows me that these two vectors are a basis for the row space then my example is right both of these will give two the column rank is two two columns the row rank is two two rows so i have to explain why i believe that these two rows are a basis for the row space"
+    },
+    {
+      "previous_window": 65,
+      "current_window": 66,
+      "similarity": 0.1063,
+      "change_score": 0.8937,
+      "boundary_ms": 1829970,
+      "previous_text": "two vectors here were a basis for the column space now if i can see why this shows me that these two vectors are a basis for the row space then my example is right both of these will give two the column rank is two two columns the row rank is two two rows so i have to explain why i believe that these two rows are a basis for the row space",
+      "current_text": "right are you with me i have to prove i have to see why first so when i say basis what do i have to check basis is just is the critical idea i have to check that they re independent"
+    },
+    {
+      "previous_window": 66,
+      "current_window": 67,
+      "similarity": 0.182,
+      "change_score": 0.818,
+      "boundary_ms": 1848370,
+      "previous_text": "right are you with me i have to prove i have to see why first so when i say basis what do i have to check basis is just is the critical idea i have to check that they re independent",
+      "current_text": "so i haven t got too many vectors i haven t got any extra vectors in there and i also have to check that their combinations produce all the rows so i say that again that s because that s what i m going to check i m going to check that those guys are independent"
+    },
+    {
+      "previous_window": 67,
+      "current_window": 68,
+      "similarity": 0.2756,
+      "change_score": 0.7244,
+      "boundary_ms": 1869360,
+      "previous_text": "so i haven t got too many vectors i haven t got any extra vectors in there and i also have to check that their combinations produce all the rows so i say that again that s because that s what i m going to check i m going to check that those guys are independent",
+      "current_text": "well you can see that they re independent and i m going to check that their combinations produce all three of these rows we didn t create those numbers for this purpose but what i m saying is they work so i claim that this is a basis because what combination of those two rows would produce this first row yeah let me just ask you that"
+    },
+    {
+      "previous_window": 68,
+      "current_window": 69,
+      "similarity": 0.1243,
+      "change_score": 0.8757,
+      "boundary_ms": 1902380,
+      "previous_text": "well you can see that they re independent and i m going to check that their combinations produce all three of these rows we didn t create those numbers for this purpose but what i m saying is they work so i claim that this is a basis because what combination of those two rows would produce this first row yeah let me just ask you that",
+      "current_text": "what combination what numbers should i multiply these two rows by to get the first row of a two and one and where do you find two and one it s sitting there in c and will it work again"
+    },
+    {
+      "previous_window": 69,
+      "current_window": 70,
+      "similarity": 0.0139,
+      "change_score": 0.9861,
+      "boundary_ms": 1924440,
+      "previous_text": "what combination what numbers should i multiply these two rows by to get the first row of a two and one and where do you find two and one it s sitting there in c and will it work again",
+      "current_text": "does three of this plus one of that give 3 1 4 yes so far so good does five of this and seven of that see i m multiplying i guess i m doing matrix multiplication a sort of backward way or a different way i m taking combinations of the rows of the second guy it s another way"
+    },
+    {
+      "previous_window": 70,
+      "current_window": 71,
+      "similarity": 0.126,
+      "change_score": 0.874,
+      "boundary_ms": 1951180,
+      "previous_text": "does three of this plus one of that give 3 1 4 yes so far so good does five of this and seven of that see i m multiplying i guess i m doing matrix multiplication a sort of backward way or a different way i m taking combinations of the rows of the second guy it s another way",
+      "current_text": "the wonderful thing about matrix multiplication is you can do it a lot of ways it comes out the same every way and each way tells you something so five of that row plus seven of that row sure enough is here do you see that that is not like accident the proof is really to look at this multiplication c times r two ways"
+    },
+    {
+      "previous_window": 71,
+      "current_window": 72,
+      "similarity": 0.0259,
+      "change_score": 0.9741,
+      "boundary_ms": 1979570,
+      "previous_text": "the wonderful thing about matrix multiplication is you can do it a lot of ways it comes out the same every way and each way tells you something so five of that row plus seven of that row sure enough is here do you see that that is not like accident the proof is really to look at this multiplication c times r two ways",
+      "current_text": "look at it first as combinations of columns of c to give the columns look at it second to get as combinations of the rows of r and that produces the rows so that factorization a equals cr was the key idea and actually this r that we ve come up with has a name anybody remember or enough 1806"
+    },
+    {
+      "previous_window": 72,
+      "current_window": 73,
+      "similarity": 0.0299,
+      "change_score": 0.9701,
+      "boundary_ms": 2014970,
+      "previous_text": "look at it first as combinations of columns of c to give the columns look at it second to get as combinations of the rows of r and that produces the rows so that factorization a equals cr was the key idea and actually this r that we ve come up with has a name anybody remember or enough 1806",
+      "current_text": "like have you all taken 1806 no how many have yes ok good"
+    },
+    {
+      "previous_window": 73,
+      "current_window": 74,
+      "similarity": 0.037,
+      "change_score": 0.963,
+      "boundary_ms": 2028050,
+      "previous_text": "like have you all taken 1806 no how many have yes ok good",
+      "current_text": "for a while 1806 was taught in a very abstract way i said what s going on but anyway so if you took it that semester you maybe never heard of the column space i m not sure or by a different name it has another name"
+    },
+    {
+      "previous_window": 74,
+      "current_window": 75,
+      "similarity": 0.0271,
+      "change_score": 0.9729,
+      "boundary_ms": 2046210,
+      "previous_text": "for a while 1806 was taught in a very abstract way i said what s going on but anyway so if you took it that semester you maybe never heard of the column space i m not sure or by a different name it has another name",
+      "current_text": "what s its other name the column space of a matrix range i think it s the range yeah right right yeah yeah and of course all this is fundamental in mathematics"
+    },
+    {
+      "previous_window": 75,
+      "current_window": 76,
+      "similarity": 0.0169,
+      "change_score": 0.9831,
+      "boundary_ms": 2061660,
+      "previous_text": "what s its other name the column space of a matrix range i think it s the range yeah right right yeah yeah and of course all this is fundamental in mathematics",
+      "current_text": "so of course everything here has different languages and different emphasis but you see what the emphasis is here ok so you see the proof that a equals cr is just reveals everything so it s a first idea of a factorization of a matrix and we ve multiplied c times r"
+    },
+    {
+      "previous_window": 76,
+      "current_window": 77,
+      "similarity": 0.0524,
+      "change_score": 0.9476,
+      "boundary_ms": 2089860,
+      "previous_text": "so of course everything here has different languages and different emphasis but you see what the emphasis is here ok so you see the proof that a equals cr is just reveals everything so it s a first idea of a factorization of a matrix and we ve multiplied c times r",
+      "current_text": "i could just say so that s really you ve seen now the main point of section 1 1 of the notes to come up with that factorization and that conclusion and you see why c has the same number of columns the number of columns of c equals the number of rows of r and those are the column rank and the row rank yeah it s just pretty neat"
+    },
+    {
+      "previous_window": 77,
+      "current_window": 78,
+      "similarity": 0.0125,
+      "change_score": 0.9875,
+      "boundary_ms": 2118680,
+      "previous_text": "i could just say so that s really you ve seen now the main point of section 1 1 of the notes to come up with that factorization and that conclusion and you see why c has the same number of columns the number of columns of c equals the number of rows of r and those are the column rank and the row rank yeah it s just pretty neat",
+      "current_text": "and here was the special case where those column space the column space is all multiples of u it s a line through u the row space is all multiples of v it s a line through v and that s the basic building block"
+    },
+    {
+      "previous_window": 78,
+      "current_window": 79,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 2135740,
+      "previous_text": "and here was the special case where those column space the column space is all multiples of u it s a line through u the row space is all multiples of v it s a line through v and that s the basic building block",
+      "current_text": "yeah can i just say another little word before i push on beyond cr that this has become if you have a giant matrix like size 10 to the fifth you can t put that into fast memory it s a mess how do you deal with a matrix of size 10 to the fifth"
+    },
+    {
+      "previous_window": 79,
+      "current_window": 80,
+      "similarity": 0.0494,
+      "change_score": 0.9506,
+      "boundary_ms": 2159360,
+      "previous_text": "yeah can i just say another little word before i push on beyond cr that this has become if you have a giant matrix like size 10 to the fifth you can t put that into fast memory it s a mess how do you deal with a matrix of size 10 to the fifth",
+      "current_text": "when you cannot deal with all the entries that s just not possible well you sample it so later in the course we ll be doing random sampling of a matrix so how could you sample a matrix"
+    },
+    {
+      "previous_window": 80,
+      "current_window": 81,
+      "similarity": 0.0756,
+      "change_score": 0.9244,
+      "boundary_ms": 2176360,
+      "previous_text": "when you cannot deal with all the entries that s just not possible well you sample it so later in the course we ll be doing random sampling of a matrix so how could you sample a matrix",
+      "current_text": "so you have a matrix of course you re not looking at it and you want to get some typical columns ok here s the natural idea you just look at a times x let x be a random vector random vector so it s got m rows and one column it s a vector"
+    },
+    {
+      "previous_window": 81,
+      "current_window": 82,
+      "similarity": 0.0298,
+      "change_score": 0.9702,
+      "boundary_ms": 2208840,
+      "previous_text": "so you have a matrix of course you re not looking at it and you want to get some typical columns ok here s the natural idea you just look at a times x let x be a random vector random vector so it s got m rows and one column it s a vector",
+      "current_text": "and what can i say about a x it s in what space is it in column space thanks that was the first idea in this lecture a x is in the column space"
+    },
+    {
+      "previous_window": 82,
+      "current_window": 83,
+      "similarity": 0.1112,
+      "change_score": 0.8888,
+      "boundary_ms": 2224080,
+      "previous_text": "and what can i say about a x it s in what space is it in column space thanks that was the first idea in this lecture a x is in the column space",
+      "current_text": "so if you want a random vector in the column space i wouldn t suggest to just randomly pick one of the columns better to take a mixture of columns by taking a random vector x and looking at a x and if you wanted 100 random vectors you would take 100 random x s and that would give you a pretty good idea in many cases of what the column space looks like that would be enough to work with often yeah ok"
+    },
+    {
+      "previous_window": 83,
+      "current_window": 84,
+      "similarity": 0.0801,
+      "change_score": 0.9199,
+      "boundary_ms": 2257040,
+      "previous_text": "so if you want a random vector in the column space i wouldn t suggest to just randomly pick one of the columns better to take a mixture of columns by taking a random vector x and looking at a x and if you wanted 100 random vectors you would take 100 random x s and that would give you a pretty good idea in many cases of what the column space looks like that would be enough to work with often yeah ok",
+      "current_text": "can i just throw in another question so a x is in the column space of a let me just ask you this question is a b c x is that in the column space of a"
+    },
+    {
+      "previous_window": 84,
+      "current_window": 85,
+      "similarity": 0.081,
+      "change_score": 0.919,
+      "boundary_ms": 2274970,
+      "previous_text": "can i just throw in another question so a x is in the column space of a let me just ask you this question is a b c x is that in the column space of a",
+      "current_text": "suppose i have matrices a b and c and a vector x and i take the product does that give me something in the column space of a yes good for you why how do you know that"
+    },
+    {
+      "previous_window": 85,
+      "current_window": 86,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 2291400,
+      "previous_text": "suppose i have matrices a b and c and a vector x and i take the product does that give me something in the column space of a yes good for you why how do you know that",
+      "current_text": "yeah it s a times something putting parentheses in the right place is the key to linear algebra and there it is ok that was just a question just occurred to me and i thought well i wonder if you d do it"
+    },
+    {
+      "previous_window": 86,
+      "current_window": 87,
+      "similarity": 0.013,
+      "change_score": 0.987,
+      "boundary_ms": 2307470,
+      "previous_text": "yeah it s a times something putting parentheses in the right place is the key to linear algebra and there it is ok that was just a question just occurred to me and i thought well i wonder if you d do it",
+      "current_text": "ok so we have still time to multiply matrices oh i was going to say about c and r so these are real columns from a but r is the rows are not taken directly from the rows of a actually there s a name for this it s called the row reduced echelon form of the matrix"
+    },
+    {
+      "previous_window": 87,
+      "current_window": 88,
+      "similarity": 0.0172,
+      "change_score": 0.9828,
+      "boundary_ms": 2333350,
+      "previous_text": "ok so we have still time to multiply matrices oh i was going to say about c and r so these are real columns from a but r is the rows are not taken directly from the rows of a actually there s a name for this it s called the row reduced echelon form of the matrix",
+      "current_text": "and it s a big goal in 1806 it has the identity there and then the other columns are i can tell you the right combinations yeah yeah another big factorization would be to take columns from a so this is another"
+    },
+    {
+      "previous_window": 88,
+      "current_window": 89,
+      "similarity": 0.0182,
+      "change_score": 0.9818,
+      "boundary_ms": 2357250,
+      "previous_text": "and it s a big goal in 1806 it has the identity there and then the other columns are i can tell you the right combinations yeah yeah another big factorization would be to take columns from a so this is another",
+      "current_text": "so i ll put maybe or a equal and we won t be doing this for a month we could start take columns of a and put them into c if they were independent and suppose i took rows of a now i m going to take literally rows of a and put them into r well so i call it r twiddle or something because it ll be a different r"
+    },
+    {
+      "previous_window": 89,
+      "current_window": 90,
+      "similarity": 0.1603,
+      "change_score": 0.8397,
+      "boundary_ms": 2390520,
+      "previous_text": "so i ll put maybe or a equal and we won t be doing this for a month we could start take columns of a and put them into c if they were independent and suppose i took rows of a now i m going to take literally rows of a and put them into r well so i call it r twiddle or something because it ll be a different r",
+      "current_text": "i m not going to use those rows but i m going to take two actual rows of a then what so that s an important factorization but it s not correct if i took two other rows of r it wouldn t work so you have to put in the middle some two by two matrix u that makes it correct you ll see in that section 1 1 that i got excited and wrote a page about c u r"
+    },
+    {
+      "previous_window": 90,
+      "current_window": 91,
+      "similarity": 0.0395,
+      "change_score": 0.9605,
+      "boundary_ms": 2428420,
+      "previous_text": "i m not going to use those rows but i m going to take two actual rows of a then what so that s an important factorization but it s not correct if i took two other rows of r it wouldn t work so you have to put in the middle some two by two matrix u that makes it correct you ll see in that section 1 1 that i got excited and wrote a page about c u r",
+      "current_text": "so i ll just mention that ok so now i m ready oh i wanted to say something about the course the excited thing about math but there is this course"
+    },
+    {
+      "previous_window": 91,
+      "current_window": 92,
+      "similarity": 0.0267,
+      "change_score": 0.9733,
+      "boundary_ms": 2442910,
+      "previous_text": "so i ll just mention that ok so now i m ready oh i wanted to say something about the course the excited thing about math but there is this course",
+      "current_text": "so what s up so there ll be linear algebra problems but what makes this course special is the other homeworks which are online and you would use let s see in principle you could use any of the languages matlab python which has become the biggest most used for deep learning or julia which is the hot new language and so last time last year the problems"
+    },
+    {
+      "previous_window": 92,
+      "current_window": 93,
+      "similarity": 0.0932,
+      "change_score": 0.9068,
+      "boundary_ms": 2488860,
+      "previous_text": "so what s up so there ll be linear algebra problems but what makes this course special is the other homeworks which are online and you would use let s see in principle you could use any of the languages matlab python which has become the biggest most used for deep learning or julia which is the hot new language and so last time last year the problems",
+      "current_text": "oh so what happened last year well everything in this course is owed to a professor who visited from university of michigan professor rao raj rao who gave most of the lectures a year ago brought these homework problems online homework problems so that people brought laptops to class and we did things in class and so he had and has a very successful course in e e in michigan but he was a phd from here and he came back on a sabbatical and he created this got us started"
+    },
+    {
+      "previous_window": 93,
+      "current_window": 94,
+      "similarity": 0.0654,
+      "change_score": 0.9346,
+      "boundary_ms": 2534000,
+      "previous_text": "oh so what happened last year well everything in this course is owed to a professor who visited from university of michigan professor rao raj rao who gave most of the lectures a year ago brought these homework problems online homework problems so that people brought laptops to class and we did things in class and so he had and has a very successful course in e e in michigan but he was a phd from here and he came back on a sabbatical and he created this got us started",
+      "current_text": "and we really owe a lot to him also professor edelman was involved with this course and you maybe know that he created julia how many know what julia is oh wonderful"
+    },
+    {
+      "previous_window": 94,
+      "current_window": 95,
+      "similarity": 0.1097,
+      "change_score": 0.8903,
+      "boundary_ms": 2550380,
+      "previous_text": "and we really owe a lot to him also professor edelman was involved with this course and you maybe know that he created julia how many know what julia is oh wonderful",
+      "current_text": "that will make his day he tells me every time i see him julia s good and i tell him i believe it ok so anyway and it s become professor johnson in 1806 has used julia"
+    },
+    {
+      "previous_window": 95,
+      "current_window": 96,
+      "similarity": 0.2238,
+      "change_score": 0.7762,
+      "boundary_ms": 2567520,
+      "previous_text": "that will make his day he tells me every time i see him julia s good and i tell him i believe it ok so anyway and it s become professor johnson in 1806 has used julia",
+      "current_text": "and every semester stephen johnson gives in the first week a tutorial on julia and so he s that s arranged and i promise to tell you where and when that is so i think if you don t know anything about julia try to go it s in stata it s on friday at five five to seven so julia from professor johnson"
+    },
+    {
+      "previous_window": 96,
+      "current_window": 97,
+      "similarity": 0.153,
+      "change_score": 0.847,
+      "boundary_ms": 2605220,
+      "previous_text": "and every semester stephen johnson gives in the first week a tutorial on julia and so he s that s arranged and i promise to tell you where and when that is so i think if you don t know anything about julia try to go it s in stata it s on friday at five five to seven so julia from professor johnson",
+      "current_text": "so he s done this multiple times he s good at it so that s i don t think we know yet what i guess i m hoping that you ll have an option to use any of the three languages but the online thing that we give you was created in julia so professor rao had to learn julia last spring"
+    },
+    {
+      "previous_window": 97,
+      "current_window": 98,
+      "similarity": 0.2069,
+      "change_score": 0.7931,
+      "boundary_ms": 2631400,
+      "previous_text": "so he s done this multiple times he s good at it so that s i don t think we know yet what i guess i m hoping that you ll have an option to use any of the three languages but the online thing that we give you was created in julia so professor rao had to learn julia last spring",
+      "current_text": "and the class did too and there was a certain amount of bitching about it i mean but i think with maybe one exception who still got an a everybody was kind of ok and was glad to learn julia and professor rao now uses julia entirely"
+    },
+    {
+      "previous_window": 98,
+      "current_window": 99,
+      "similarity": 0.024,
+      "change_score": 0.976,
+      "boundary_ms": 2652000,
+      "previous_text": "and the class did too and there was a certain amount of bitching about it i mean but i think with maybe one exception who still got an a everybody was kind of ok and was glad to learn julia and professor rao now uses julia entirely",
+      "current_text": "so he s creating a new on ramp with julia matlab by the way has just issued an on ramp to deep learning that i ll tell you about and probably get a matlab somebody from mathworks to say something about it yeah so that s what s coming that we don t quite know exactly how we ll organize those homeworks we ll just take the first one and see what happens"
+    },
+    {
+      "previous_window": 99,
+      "current_window": 100,
+      "similarity": 0.0954,
+      "change_score": 0.9046,
+      "boundary_ms": 2683440,
+      "previous_text": "so he s creating a new on ramp with julia matlab by the way has just issued an on ramp to deep learning that i ll tell you about and probably get a matlab somebody from mathworks to say something about it yeah so that s what s coming that we don t quite know exactly how we ll organize those homeworks we ll just take the first one and see what happens",
+      "current_text": "so i ll certainly say more about homeworks when maybe even friday but are there other questions that i should answer because some people will be thinking ok am i going to do this or am i going to sit in 6 036 or some other course in deep learning"
+    },
+    {
+      "previous_window": 100,
+      "current_window": 101,
+      "similarity": 0.0366,
+      "change_score": 0.9634,
+      "boundary_ms": 2703760,
+      "previous_text": "so i ll certainly say more about homeworks when maybe even friday but are there other questions that i should answer because some people will be thinking ok am i going to do this or am i going to sit in 6 036 or some other course in deep learning",
+      "current_text": "anything on your mind and you can email me so we will have a stellar site and you ll see all the tas are still to be named but the wonderful thing is that undergraduates who took this course last year are volunteering to be graders for you guys so they will know what those online homeworks were about"
+    },
+    {
+      "previous_window": 101,
+      "current_window": 102,
+      "similarity": 0.0,
+      "change_score": 1.0,
+      "boundary_ms": 2730640,
+      "previous_text": "anything on your mind and you can email me so we will have a stellar site and you ll see all the tas are still to be named but the wonderful thing is that undergraduates who took this course last year are volunteering to be graders for you guys so they will know what those online homeworks were about",
+      "current_text": "ok so that s a first word about what s coming and about the language ok i m going to finish by a very important topic multiplying a times b oh look a clean board so now i want to multiply a matrix by a vector"
+    },
+    {
+      "previous_window": 102,
+      "current_window": 103,
+      "similarity": 0.0412,
+      "change_score": 0.9588,
+      "boundary_ms": 2756720,
+      "previous_text": "ok so that s a first word about what s coming and about the language ok i m going to finish by a very important topic multiplying a times b oh look a clean board so now i want to multiply a matrix by a vector",
+      "current_text": "ok everybody knows how to do it you take a row of a so you take a row of a and you take a column of b and you take that dot product"
+    },
+    {
+      "previous_window": 103,
+      "current_window": 104,
+      "similarity": 0.2292,
+      "change_score": 0.7708,
+      "boundary_ms": 2773290,
+      "previous_text": "ok everybody knows how to do it you take a row of a so you take a row of a and you take a column of b and you take that dot product",
+      "current_text": "so you get dot product row dot column row dot column that s again low level like ok for beginners but we want to see that matrix multiplication a b in a deeper way"
+    },
+    {
+      "previous_window": 104,
+      "current_window": 105,
+      "similarity": 0.1026,
+      "change_score": 0.8974,
+      "boundary_ms": 2798130,
+      "previous_text": "so you get dot product row dot column row dot column that s again low level like ok for beginners but we want to see that matrix multiplication a b in a deeper way",
+      "current_text": "and the deeper way is columns times rows columns of a rows of b columns times a row oh we had a column times a row right that was this rank one example"
+    },
+    {
+      "previous_window": 105,
+      "current_window": 106,
+      "similarity": 0.2073,
+      "change_score": 0.7927,
+      "boundary_ms": 2816980,
+      "previous_text": "and the deeper way is columns times rows columns of a rows of b columns times a row oh we had a column times a row right that was this rank one example",
+      "current_text": "we had a column times a row and it produced a matrix and that s what it looked like and its rank was one so those are what we have so it s a combination of"
+    },
+    {
+      "previous_window": 106,
+      "current_window": 107,
+      "similarity": 0.0323,
+      "change_score": 0.9677,
+      "boundary_ms": 2834470,
+      "previous_text": "we had a column times a row and it produced a matrix and that s what it looked like and its rank was one so those are what we have so it s a combination of",
+      "current_text": "it s very like ax i m really just extending the ax idea to ab so this is the old way a new way is column so there s column k"
+    },
+    {
+      "previous_window": 107,
+      "current_window": 108,
+      "similarity": 0.1103,
+      "change_score": 0.8897,
+      "boundary_ms": 2850420,
+      "previous_text": "it s very like ax i m really just extending the ax idea to ab so this is the old way a new way is column so there s column k",
+      "current_text": "it will multiply sure enough it multiplies row k everybody sees that it will happen that way if you do it the old way when you do a dot product of something here something here you re doing these multiplications and when you hit column k here you hit row k there"
+    },
+    {
+      "previous_window": 108,
+      "current_window": 109,
+      "similarity": 0.0188,
+      "change_score": 0.9812,
+      "boundary_ms": 2869940,
+      "previous_text": "it will multiply sure enough it multiplies row k everybody sees that it will happen that way if you do it the old way when you do a dot product of something here something here you re doing these multiplications and when you hit column k here you hit row k there",
+      "current_text": "so these are connected so i get things like column k of a times row k of b and i don t know what notation to use so i just wrote the words but now that s one piece of the final answer ab that s a rank one piece"
+    },
+    {
+      "previous_window": 109,
+      "current_window": 110,
+      "similarity": 0.1899,
+      "change_score": 0.8101,
+      "boundary_ms": 2902460,
+      "previous_text": "so these are connected so i get things like column k of a times row k of b and i don t know what notation to use so i just wrote the words but now that s one piece of the final answer ab that s a rank one piece",
+      "current_text": "that s like a building block so i add from k equal one column one times row one column one of a times row one of b plus da da da plus column k plus and of course i stop at column n of a times row n of b so it s a sum of outer products so everybody sees a sum because i have column one times row one column k times row k column n times row n"
+    },
+    {
+      "previous_window": 110,
+      "current_window": 111,
+      "similarity": 0.0854,
+      "change_score": 0.9146,
+      "boundary_ms": 2948210,
+      "previous_text": "that s like a building block so i add from k equal one column one times row one column one of a times row one of b plus da da da plus column k plus and of course i stop at column n of a times row n of b so it s a sum of outer products so everybody sees a sum because i have column one times row one column k times row k column n times row n",
+      "current_text": "and then i add those pieces it s just the generalization of ax to matrix b there so it s a sum of column k of a row k of b and maybe we should check that that gives us the right answer or maybe i won t do that here but it s all we re doing is the same multiplications in a different order"
+    },
+    {
+      "previous_window": 111,
+      "current_window": 112,
+      "similarity": 0.0562,
+      "change_score": 0.9438,
+      "boundary_ms": 2984080,
+      "previous_text": "and then i add those pieces it s just the generalization of ax to matrix b there so it s a sum of column k of a row k of b and maybe we should check that that gives us the right answer or maybe i won t do that here but it s all we re doing is the same multiplications in a different order",
+      "current_text": "actually let s just quit with one minute we can figure out how many multiplications there are there how many multiplications to do m by n matrix a times n by p matrix b so that s a times b how many individual numbers"
+    },
+    {
+      "previous_window": 112,
+      "current_window": 113,
+      "similarity": 0.0945,
+      "change_score": 0.9055,
+      "boundary_ms": 3002620,
+      "previous_text": "actually let s just quit with one minute we can figure out how many multiplications there are there how many multiplications to do m by n matrix a times n by p matrix b so that s a times b how many individual numbers",
+      "current_text": "because this would determine the cost of it how many numbers would we need well suppose we do it the old way by inner product row times column so how many multiplications to do a row times a column and get one entry in the answer n right"
+    },
+    {
+      "previous_window": 113,
+      "current_window": 114,
+      "similarity": 0.0783,
+      "change_score": 0.9217,
+      "boundary_ms": 3028970,
+      "previous_text": "because this would determine the cost of it how many numbers would we need well suppose we do it the old way by inner product row times column so how many multiplications to do a row times a column and get one entry in the answer n right",
+      "current_text": "the row has length n the column has length n n multiplications so that s n and now how many of those do i have to do m p because what s the size of this answer"
+    },
+    {
+      "previous_window": 114,
+      "current_window": 115,
+      "similarity": 0.1579,
+      "change_score": 0.8421,
+      "boundary_ms": 3043990,
+      "previous_text": "the row has length n the column has length n n multiplications so that s n and now how many of those do i have to do m p because what s the size of this answer",
+      "current_text": "the size of this answer is m by p ok so if i do it in that old order like n multiplications to do a dot product and i ve got this many dot products in the answer so i ve got m n p multiplies now suppose i do it this way how many multiplications to do one of those guys"
+    },
+    {
+      "previous_window": 115,
+      "current_window": 116,
+      "similarity": 0.0325,
+      "change_score": 0.9675,
+      "boundary_ms": 3075940,
+      "previous_text": "the size of this answer is m by p ok so if i do it in that old order like n multiplications to do a dot product and i ve got this many dot products in the answer so i ve got m n p multiplies now suppose i do it this way how many multiplications to do one of those guys",
+      "current_text": "to multiply a column by a row to multiply a column by a row this is a m by 1 and this is a 1 by p one column one row how many multiplications for that guy m p and how many of those rank ones do i have to do"
+    },
+    {
+      "previous_window": 116,
+      "current_window": 117,
+      "similarity": 0.0322,
+      "change_score": 0.9678,
+      "boundary_ms": 3100420,
+      "previous_text": "to multiply a column by a row to multiply a column by a row this is a m by 1 and this is a 1 by p one column one row how many multiplications for that guy m p and how many of those rank ones do i have to do",
+      "current_text": "n you got it m p times n now the other way was n times m p so it gives the same answer m n p multiplications"
+    },
+    {
+      "previous_window": 117,
+      "current_window": 118,
+      "similarity": 0.0305,
+      "change_score": 0.9695,
+      "boundary_ms": 3120320,
+      "previous_text": "n you got it m p times n now the other way was n times m p so it gives the same answer m n p multiplications",
+      "current_text": "in fact they re exactly the same multiplications just a different order ok we re at 155 thanks for coming today i ll talk more about the class and about linear algebra on friday thank you"
+    }
+  ]
+}

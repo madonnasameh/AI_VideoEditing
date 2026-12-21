@@ -1,0 +1,550 @@
+{
+  "video_id": "lecture_001",
+  "title": "The Column Space of A Contains All Vectors Ax",
+  "instructor": "Gilbert Strang",
+  "duration_ms": 3134369,
+  "language": "English",
+  "video_type": "educational_lecture",
+  "verification_status": "preliminary_unverified",
+  "teaching_units": [
+    {
+      "unit_id": 1,
+      "start_ms": 0,
+      "end_ms": 242540,
+      "topic": "Course Introduction",
+      "description": "Introduces the course, its motivation, and the role of linear algebra in learning from data.",
+      "importance": 0.35,
+      "action": "SHORTEN"
+    },
+    {
+      "unit_id": 2,
+      "start_ms": 242540,
+      "end_ms": 356710,
+      "topic": "Matrix-Vector Multiplication (Row View)",
+      "description": "Explains matrix-vector multiplication using row-by-column dot products.",
+      "importance": 0.85,
+      "action": "KEEP"
+    },
+    {
+      "unit_id": 3,
+      "start_ms": 356710,
+      "end_ms": 553040,
+      "topic": "Matrix-Vector Multiplication (Column View)",
+      "description": "Interprets Ax as a weighted linear combination of the columns of A.",
+      "importance": 1.0,
+      "action": "KEEP"
+    },
+    {
+      "unit_id": 4,
+      "start_ms": 553040,
+      "end_ms": 694280,
+      "topic": "Column Space",
+      "description": "Defines the column space as the set of all possible vectors Ax and all linear combinations of the columns of A.",
+      "importance": 1.0,
+      "action": "HIGHLIGHT"
+    },
+    {
+      "unit_id": 5,
+      "start_ms": 694280,
+      "end_ms": 1082690,
+      "topic": "Rank and Independent Columns",
+      "description": "Explains rank as the dimension of the column space and uses examples to distinguish independent and dependent columns.",
+      "importance": 1.0,
+      "action": "KEEP"
+    },
+    {
+      "unit_id": 6,
+      "start_ms": 1082690,
+      "end_ms": 1264140,
+      "topic": "Finding a Basis for the Column Space",
+      "description": "Selects independent columns from A to construct a basis matrix C for its column space.",
+      "importance": 1.0,
+      "action": "KEEP"
+    },
+    {
+      "unit_id": 7,
+      "start_ms": 1264140,
+      "end_ms": 1576400,
+      "topic": "Matrix Factorization A = CR",
+      "description": "Introduces the factorization A = CR, where C contains independent columns and R contains their coefficients, and connects it to the equality of row and column rank.",
+      "importance": 1.0,
+      "action": "KEEP"
+    },
+    {
+      "unit_id": 8,
+      "start_ms": 1576400,
+      "end_ms": 2143680,
+      "topic": "Row Space and Equality of Row and Column Rank",
+      "description": "Defines row space, relates it to the column space of the transpose, and explains how the factorization connects row rank and column rank through independent rows and columns.",
+      "importance": 1.0,
+      "action": "KEEP"
+    },
+    {
+      "unit_id": 9,
+      "start_ms": 2143680,
+      "end_ms": 2257040,
+      "topic": "Random Sampling of a Matrix",
+      "description": "Explains how multiplying a matrix by random vectors can generate samples that reveal the structure of its column space.",
+      "importance": 0.8,
+      "action": "SHORTEN"
+    },
+    {
+      "unit_id": 10,
+      "start_ms": 2257040,
+      "end_ms": 2314130,
+      "topic": "Column Space Applications",
+      "description": "Applies the column-space definition to products such as ABCx by regrouping matrix multiplication.",
+      "importance": 0.75,
+      "action": "SHORTEN"
+    },
+    {
+      "unit_id": 11,
+      "start_ms": 2314130,
+      "end_ms": 2348490,
+      "topic": "Clarification of the A = CR Factorization",
+      "description": "Clarifies that the rows of R are not necessarily literal rows of A and introduces the row-reduced echelon form.",
+      "importance": 0.75,
+      "action": "SHORTEN"
+    },
+    {
+      "unit_id": 12,
+      "start_ms": 2348490,
+      "end_ms": 2432120,
+      "topic": "Alternative Matrix Factorization (CUR)",
+      "description": "Introduces an alternative factorization using selected columns and rows of A with a middle matrix U.",
+      "importance": 0.85,
+      "action": "KEEP"
+    },
+    {
+      "unit_id": 13,
+      "start_ms": 2432120,
+      "end_ms": 2740620,
+      "topic": "Course Information",
+      "description": "Provides course logistics, computational tools, assignments, and background information.",
+      "importance": 0.3,
+      "action": "SHORTEN"
+    },
+    {
+      "unit_id": 14,
+      "start_ms": 2740620,
+      "end_ms": 2798130,
+      "topic": "Matrix Multiplication: Row by Column",
+      "description": "Reviews the traditional matrix multiplication method using row-column dot products.",
+      "importance": 0.8,
+      "action": "KEEP"
+    },
+    {
+      "unit_id": 15,
+      "start_ms": 2798130,
+      "end_ms": 2989300,
+      "topic": "Matrix Multiplication: Columns by Rows",
+      "description": "Explains AB as a sum of outer products formed by multiplying columns of A by corresponding rows of B.",
+      "importance": 1.0,
+      "action": "HIGHLIGHT"
+    },
+    {
+      "unit_id": 16,
+      "start_ms": 2989300,
+      "end_ms": 3123960,
+      "topic": "Computational Cost of Matrix Multiplication",
+      "description": "Calculates and compares the number of scalar multiplications required by the row-column and column-row approaches.",
+      "importance": 0.8,
+      "action": "KEEP"
+    }
+  ],
+  "important_concepts": [
+    {
+      "start_ms": 242540,
+      "end_ms": 356710,
+      "concept": "Row-Based Matrix-Vector Multiplication",
+      "description": "Each entry of Ax is calculated as the dot product of a row of A with x.",
+      "importance": 0.85
+    },
+    {
+      "start_ms": 356710,
+      "end_ms": 553040,
+      "concept": "Column-Based Matrix-Vector Multiplication",
+      "description": "Ax is a linear combination of the columns of A weighted by the entries of x.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 553040,
+      "end_ms": 694280,
+      "concept": "Column Space",
+      "description": "The column space is the set of all possible outputs Ax and all linear combinations of the columns of A.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 694280,
+      "end_ms": 1082690,
+      "concept": "Rank and Linear Independence",
+      "description": "Rank is the dimension of the column space and equals the number of independent columns.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 1082690,
+      "end_ms": 1264140,
+      "concept": "Basis for the Column Space",
+      "description": "A basis consists of independent columns that span the entire column space.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 1264140,
+      "end_ms": 1576400,
+      "concept": "A = CR Factorization",
+      "description": "A can be represented using a matrix C of independent columns and a coefficient matrix R.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 1422510,
+      "end_ms": 1576400,
+      "concept": "Equality of Row Rank and Column Rank",
+      "description": "The number of independent rows equals the number of independent columns.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 1576400,
+      "end_ms": 2143680,
+      "concept": "Row Space and Transpose",
+      "description": "The row space is the span of the rows of A and is equivalent to the column space of the transpose of A.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 2143680,
+      "end_ms": 2257040,
+      "concept": "Random Sampling Through Ax",
+      "description": "Random vectors x produce samples Ax that belong to the column space of A.",
+      "importance": 0.8
+    },
+    {
+      "start_ms": 2257040,
+      "end_ms": 2314130,
+      "concept": "Column Space Under Matrix Products",
+      "description": "A product ABCx belongs to the column space of A because it can be grouped as A times another vector.",
+      "importance": 0.75
+    },
+    {
+      "start_ms": 2348490,
+      "end_ms": 2432120,
+      "concept": "CUR Factorization",
+      "description": "An alternative matrix factorization uses selected columns C, selected rows R, and a middle matrix U.",
+      "importance": 0.85
+    },
+    {
+      "start_ms": 2798130,
+      "end_ms": 2989300,
+      "concept": "Outer Products",
+      "description": "Matrix multiplication can be expressed as a sum of column-by-row outer products.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 2989300,
+      "end_ms": 3123960,
+      "concept": "Computational Complexity of Matrix Multiplication",
+      "description": "Both multiplication approaches require MNP scalar multiplications in the discussed calculation.",
+      "importance": 0.8
+    }
+  ],
+  "must_keep_segments": [
+    {
+      "start_ms": 356710,
+      "end_ms": 694280,
+      "description": "Column-based matrix-vector multiplication and the definition of column space.",
+      "reason": "These establish the central idea that every Ax is a linear combination of the columns of A."
+    },
+    {
+      "start_ms": 694280,
+      "end_ms": 1264140,
+      "description": "Rank, independent columns, and construction of a column-space basis.",
+      "reason": "These concepts explain the dimension and structure of the column space."
+    },
+    {
+      "start_ms": 1264140,
+      "end_ms": 2143680,
+      "description": "A = CR factorization, row space, and equality of row rank and column rank.",
+      "reason": "This connects the column-space and row-space viewpoints and establishes an important rank result."
+    },
+    {
+      "start_ms": 2143680,
+      "end_ms": 2257040,
+      "description": "The main idea of random sampling through matrix-vector products.",
+      "reason": "Preserves the connection between Ax and sampling the column space."
+    },
+    {
+      "start_ms": 2348490,
+      "end_ms": 2432120,
+      "description": "Introduction to CUR factorization.",
+      "reason": "Introduces an alternative representation using actual rows and columns of A."
+    },
+    {
+      "start_ms": 2798130,
+      "end_ms": 2989300,
+      "description": "Matrix multiplication as a sum of outer products.",
+      "reason": "Provides the deeper column-by-row interpretation of matrix multiplication."
+    },
+    {
+      "start_ms": 2989300,
+      "end_ms": 3123960,
+      "description": "The computational cost comparison between the two multiplication approaches.",
+      "reason": "Preserves the mathematical comparison and its conclusion."
+    }
+  ],
+  "removable_segments": [
+    {
+      "start_ms": 0,
+      "end_ms": 242540,
+      "description": "Course introduction, motivation, and introductory context.",
+      "reason": "Can be condensed while retaining the essential context for the lecture.",
+      "action": "SHORTEN"
+    },
+    {
+      "start_ms": 2143680,
+      "end_ms": 2257040,
+      "description": "Extended random-sampling discussion.",
+      "reason": "Can be shortened while retaining the method of using random vectors x to generate Ax samples.",
+      "action": "SHORTEN"
+    },
+    {
+      "start_ms": 2257040,
+      "end_ms": 2314130,
+      "description": "Additional question about products belonging to the column space.",
+      "reason": "Can be condensed after preserving the key regrouping argument.",
+      "action": "SHORTEN"
+    },
+    {
+      "start_ms": 2314130,
+      "end_ms": 2348490,
+      "description": "Additional clarification of the A = CR factorization.",
+      "reason": "Can be condensed, but retain the distinction between rows of R and original rows of A.",
+      "action": "SHORTEN"
+    },
+    {
+      "start_ms": 2432120,
+      "end_ms": 2740620,
+      "description": "Course logistics and administrative information.",
+      "reason": "Can be shortened substantially because most details are not part of the mathematical learning objectives.",
+      "action": "SHORTEN"
+    },
+    {
+      "start_ms": 2989300,
+      "end_ms": 3123960,
+      "description": "Detailed arithmetic count for matrix multiplication.",
+      "reason": "Can be condensed while retaining the MNP calculation and the conclusion that both approaches use the same number of multiplications.",
+      "action": "SHORTEN"
+    },
+    {
+      "start_ms": 3123960,
+      "end_ms": 3134369,
+      "description": "Lecture closing and thanks.",
+      "reason": "Can be removed from the edited educational video if no closing transition is needed.",
+      "action": "REMOVE"
+    }
+  ],
+  "prerequisites": [
+    {
+      "topic": "Vectors",
+      "required_before": "Matrix-Vector Multiplication",
+      "description": "Understanding vectors, scalar multiplication, and vector addition."
+    },
+    {
+      "topic": "Matrices and Matrix Dimensions",
+      "required_before": "Matrix-Vector Multiplication",
+      "description": "Understanding rows, columns, and compatible matrix dimensions."
+    },
+    {
+      "topic": "Dot Products",
+      "required_before": "Matrix-Vector Multiplication (Row View)",
+      "description": "Understanding the dot product of two vectors."
+    },
+    {
+      "topic": "Linear Combinations",
+      "required_before": "Column Space",
+      "description": "Understanding weighted sums of vectors."
+    },
+    {
+      "topic": "Linear Independence and Dependence",
+      "required_before": "Rank and Independent Columns",
+      "description": "Understanding independent and dependent vectors."
+    },
+    {
+      "topic": "Matrix Transpose",
+      "required_before": "Row Space",
+      "description": "Understanding how rows and columns exchange roles under transposition."
+    },
+    {
+      "topic": "Independent Columns and Rank",
+      "required_before": "A = CR Factorization",
+      "description": "Understanding how independent columns are selected to form a basis."
+    },
+    {
+      "topic": "Matrix Multiplication",
+      "required_before": "Outer Products",
+      "description": "Understanding compatible matrix products and row-column multiplication."
+    }
+  ],
+  "worked_examples": [
+    {
+      "start_ms": 694280,
+      "end_ms": 1082690,
+      "title": "Rank and Independent Columns",
+      "description": "Uses matrix examples to identify independent columns, dependent columns, and the rank.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 1082690,
+      "end_ms": 1264140,
+      "title": "Constructing a Column-Space Basis",
+      "description": "Selects independent columns from A and constructs the basis matrix C.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 1264140,
+      "end_ms": 1576400,
+      "title": "A = CR Factorization",
+      "description": "Expresses A using selected independent columns and their corresponding coefficients.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 1576400,
+      "end_ms": 2143680,
+      "title": "Row-Space Basis and Rank Equality",
+      "description": "Explains how independent rows form a basis for the row space and connects row rank to column rank.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 2798130,
+      "end_ms": 2989300,
+      "title": "Matrix Multiplication as Outer Products",
+      "description": "Builds AB as a sum of outer products of corresponding columns of A and rows of B.",
+      "importance": 1.0
+    },
+    {
+      "start_ms": 2989300,
+      "end_ms": 3123960,
+      "title": "Counting Matrix Multiplication Operations",
+      "description": "Calculates the number of scalar multiplications using both row-column and column-row approaches.",
+      "importance": 0.8
+    }
+  ],
+  "slide_intervals": [
+    {
+      "start_ms": 280000,
+      "end_ms": 356710,
+      "description": "Row-based matrix-vector multiplication.",
+      "visual_content": "Rows of A, vector x, and dot-product calculations.",
+      "verified": false
+    },
+    {
+      "start_ms": 356710,
+      "end_ms": 553040,
+      "description": "Column-based matrix-vector multiplication.",
+      "visual_content": "Matrix A, vector x, and the weighted combination of A's columns.",
+      "verified": false
+    },
+    {
+      "start_ms": 553040,
+      "end_ms": 694280,
+      "description": "Column space.",
+      "visual_content": "The set of possible linear combinations of the columns of A.",
+      "verified": false
+    },
+    {
+      "start_ms": 694280,
+      "end_ms": 1054800,
+      "description": "Rank, dependent columns, and the geometry of the column space.",
+      "visual_content": "Matrix examples illustrate independent and dependent columns, rank, and how combinations of two independent columns span a plane.",
+      "verified": false
+    },
+    {
+      "start_ms": 1054800,
+      "end_ms": 1264140,
+      "description": "Selecting independent columns to construct a basis for the column space.",
+      "visual_content": "The lecturer rewrites matrix A, selects independent columns from left to right, forms basis matrix C, and determines the column rank.",
+      "verified": false
+    },
+    {
+      "start_ms": 1264140,
+      "end_ms": 1426900,
+      "description": "Constructing the A = CR factorization.",
+      "visual_content": "The lecturer explains how C contains independent columns of A and fills matrix R with coefficients so that A equals C times R.",
+      "verified": false
+    },
+    {
+      "start_ms": 1426900,
+      "end_ms": 1576400,
+      "description": "Introducing the theorem that row rank equals column rank.",
+      "visual_content": "Using the A = CR example, the lecturer motivates the equality of row rank and column rank by examining dependencies among rows.",
+      "verified": false
+    },
+    {
+      "start_ms": 1576400,
+      "end_ms": 1751500,
+      "description": "Defining row space and relating it to the column space of the transpose.",
+      "visual_content": "The lecturer defines row space as all linear combinations of rows of A and explains that it equals the column space of A transpose.",
+      "verified": false
+    },
+    {
+      "start_ms": 1751500,
+      "end_ms": 2143680,
+      "description": "Proving equality of row rank and column rank using A = CR.",
+      "visual_content": "The lecturer shows that rows of R generate the rows of A using coefficients from C, establishing a basis for the row space and connecting row rank to column rank.",
+      "verified": false
+    },
+    {
+      "start_ms": 2143680,
+      "end_ms": 2257040,
+      "description": "Random sampling of the column space using A times a random vector.",
+      "visual_content": "A large matrix A, a random vector x, and the product Ax as a sampled vector in the column space.",
+      "verified": false
+    },
+    {
+      "start_ms": 2257040,
+      "end_ms": 2313020,
+      "description": "Associativity and products of matrices with a vector.",
+      "visual_content": "The expression involving A, B, C, and x; the explanation groups the product as A times another vector.",
+      "verified": false
+    },
+    {
+      "start_ms": 2313020,
+      "end_ms": 2348490,
+      "description": "Row-reduced echelon form (RREF) and the structure of R.",
+      "visual_content": "The lecturer introduces the rows in R as coming from the row-reduced echelon form.",
+      "verified": false
+    },
+    {
+      "start_ms": 2348490,
+      "end_ms": 2432120,
+      "description": "CUR factorization.",
+      "visual_content": "Selected columns of A, selected actual rows of A, and a middle matrix U needed to make the factorization correct.",
+      "verified": false
+    },
+    {
+      "start_ms": 2432120,
+      "end_ms": 2750940,
+      "description": "Course logistics and administrative information.",
+      "visual_content": "The instructor discusses course organization and logistics; the board and displayed course information replace the preceding CUR factorization material before the lecture returns to matrix multiplication.",
+      "verified": false
+    },
+    {
+      "start_ms": 2750940,
+      "end_ms": 2798100,
+      "description": "Matrix multiplication using the row-by-column dot-product method.",
+      "visual_content": "The matrix product AB is introduced using rows of A, columns of B, and their dot products to form entries.",
+      "verified": false
+    },
+    {
+      "start_ms": 2798100,
+      "end_ms": 2989300,
+      "description": "Matrix multiplication as a sum of column-by-row outer products.",
+      "visual_content": "Columns of A are paired with corresponding rows of B; each column-by-row product forms a rank-one matrix, and these outer products are summed to obtain AB.",
+      "verified": false
+    },
+    {
+      "start_ms": 2989300,
+      "end_ms": 3125940,
+      "description": "Computational cost of matrix multiplication.",
+      "visual_content": "For an M by N matrix times an N by P matrix, the multiplication count is MNP under both viewpoints.",
+      "verified": false
+    }
+  ]
+}

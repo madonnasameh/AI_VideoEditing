@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-lecture-editor/schemas/qa-report.schema.json",
+  "title": "QA Report",
+  "description": "Quality-assurance results for technical correctness and educational integrity. Deterministic technical failures can be marked as blocking; semantic findings may require human review.",
+  "type": "object",
+  "$defs": {
+    "check": {
+      "type": "object",
+      "properties": {
+        "check_id": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "technical",
+            "educational",
+            "timing",
+            "evidence",
+            "policy"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "warning",
+            "not_run",
+            "needs_review"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "affected_clip_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "measured_value": {},
+        "expected_value": {}
+      },
+      "required": [
+        "check_id",
+        "category",
+        "name",
+        "status",
+        "severity",
+        "blocking",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "repair": {
+      "type": "object",
+      "properties": {
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "parent_plan_id": {
+          "type": "string"
+        },
+        "new_plan_id": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "applied",
+            "failed",
+            "skipped",
+            "requires_human"
+          ]
+        }
+      },
+      "required": [
+        "round",
+        "description",
+        "result"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "type": "string",
+      "const": "qa_report"
+    },
+    "video_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "render_report_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "qa_status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "passed_with_warnings",
+        "failed",
+        "needs_human_review",
+        "not_run"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "concept_coverage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "required_concepts_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_concepts_retained": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "weighted_concept_recall": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "missing_concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "prerequisite_check": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "verified_edges_checked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "violation_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "repair_history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/repair"
+      }
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "video_id",
+    "plan_id",
+    "qa_status",
+    "checks"
+  ],
+  "additionalProperties": false
+}

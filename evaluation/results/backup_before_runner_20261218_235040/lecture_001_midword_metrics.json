@@ -1,0 +1,10 @@
+{
+    "status": "evaluated",
+    "plan_id": "lecture_001_annotation_based_v2",
+    "total_clips": 16,
+    "total_cuts": 20,
+    "midword_cuts": 0,
+    "safe_cuts": 20,
+    "midword_cut_rate_percent": 0.0,
+    "details": []
+}

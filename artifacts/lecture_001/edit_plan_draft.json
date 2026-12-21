@@ -1,0 +1,182 @@
+{
+  "video_id": "lecture_001",
+  "source_title": "The Column Space of A Contains All Vectors Ax",
+  "source_url": "https://youtu.be/YiqIkSHSmyc?si=Px9H4I1Qe3L93AKJ",
+  "status": "draft_not_ready_to_render",
+  "time_unit": "milliseconds",
+  "target_duration_ms": null,
+  "clips": [
+    {
+      "unit_id": "unit_001",
+      "source_start_ms": 0,
+      "source_end_ms": 357000,
+      "proposed_action": "SHORTEN",
+      "importance": 0.35,
+      "topic": "Course Introduction"
+    },
+    {
+      "unit_id": "unit_002",
+      "source_start_ms": 357000,
+      "source_end_ms": 541000,
+      "proposed_action": "KEEP",
+      "importance": 1.0,
+      "topic": "Matrix-Vector Multiplication (Column View)"
+    },
+    {
+      "unit_id": "unit_003",
+      "source_start_ms": 541000,
+      "source_end_ms": 701000,
+      "proposed_action": "KEEP",
+      "importance": 1.0,
+      "topic": "Column Space"
+    },
+    {
+      "unit_id": "unit_004",
+      "source_start_ms": 701000,
+      "source_end_ms": 1264000,
+      "proposed_action": "KEEP",
+      "importance": 1.0,
+      "topic": "Rank and Independent Columns"
+    },
+    {
+      "unit_id": "unit_005",
+      "source_start_ms": 1264000,
+      "source_end_ms": 1616000,
+      "proposed_action": "KEEP",
+      "importance": 0.95,
+      "topic": "Matrix Factorization C × R"
+    },
+    {
+      "unit_id": "unit_006",
+      "source_start_ms": 1616000,
+      "source_end_ms": 1819000,
+      "proposed_action": "KEEP",
+      "importance": 0.9,
+      "topic": "Row Space"
+    },
+    {
+      "unit_id": "unit_007",
+      "source_start_ms": 1819000,
+      "source_end_ms": 1992000,
+      "proposed_action": "SHORTEN",
+      "importance": 0.75,
+      "topic": "Random Sampling of a Matrix"
+    },
+    {
+      "unit_id": "unit_008",
+      "source_start_ms": 1992000,
+      "source_end_ms": 2171000,
+      "proposed_action": "KEEP",
+      "importance": 1.0,
+      "topic": "Matrix Factorization A = CR"
+    },
+    {
+      "unit_id": "unit_009",
+      "source_start_ms": 2171000,
+      "source_end_ms": 2244000,
+      "proposed_action": "SHORTEN",
+      "importance": 0.7,
+      "topic": "Random Sampling of Matrices"
+    },
+    {
+      "unit_id": "unit_010",
+      "source_start_ms": 2244000,
+      "source_end_ms": 2798000,
+      "proposed_action": "KEEP",
+      "importance": 0.9,
+      "topic": "Basis for the Row Space"
+    },
+    {
+      "unit_id": "unit_011",
+      "source_start_ms": 2798000,
+      "source_end_ms": 3000000,
+      "proposed_action": "KEEP",
+      "importance": 0.9,
+      "topic": "Matrix Multiplication by Columns and Rows"
+    },
+    {
+      "unit_id": "unit_012",
+      "source_start_ms": 3000000,
+      "source_end_ms": 3071000,
+      "proposed_action": "SHORTEN",
+      "importance": 0.65,
+      "topic": "Matrix Multiplication Cost"
+    },
+    {
+      "unit_id": "unit_013",
+      "source_start_ms": 3071000,
+      "source_end_ms": 3135000,
+      "proposed_action": "KEEP",
+      "importance": 0.9,
+      "topic": "Rank-One Update Representation"
+    }
+  ],
+  "must_keep_segments": [
+    {
+      "start_ms": 357000,
+      "end_ms": 701000,
+      "description": "Matrix-vector multiplication and the definition of column space.",
+      "reason": "These establish the central idea that all Ax are combinations of A's columns."
+    },
+    {
+      "start_ms": 701000,
+      "end_ms": 1264000,
+      "description": "Rank and independent columns.",
+      "reason": "Core mathematical result needed to understand the dimension and structure of the column space."
+    },
+    {
+      "start_ms": 1264000,
+      "end_ms": 1819000,
+      "description": "C × R factorization and row space.",
+      "reason": "Connects independent columns with matrix representation and introduces the row-space viewpoint."
+    },
+    {
+      "start_ms": 1992000,
+      "end_ms": 2171000,
+      "description": "A = CR factorization.",
+      "reason": "Connects independent columns, matrix representation, and rank."
+    },
+    {
+      "start_ms": 2244000,
+      "end_ms": 2798000,
+      "description": "Basis for the row space.",
+      "reason": "Completes the row-space and rank discussion."
+    },
+    {
+      "start_ms": 2798000,
+      "end_ms": 3135000,
+      "description": "Matrix multiplication by columns and rows, including rank-one updates.",
+      "reason": "Important final interpretation of matrix multiplication."
+    }
+  ],
+  "removable_segments": [
+    {
+      "start_ms": 0,
+      "end_ms": 357000,
+      "description": "Opening course context and introductory remarks.",
+      "reason": "Can be shortened while retaining a brief context-setting introduction.",
+      "action": "SHORTEN"
+    },
+    {
+      "start_ms": 1819000,
+      "end_ms": 1992000,
+      "description": "Random-sampling discussion.",
+      "reason": "Can be condensed, but retain the main idea that Ax for random x samples the column space.",
+      "action": "SHORTEN"
+    },
+    {
+      "start_ms": 2171000,
+      "end_ms": 2244000,
+      "description": "Additional random-sampling discussion.",
+      "reason": "Can be shortened if the main sampling idea has already been explained.",
+      "action": "SHORTEN"
+    },
+    {
+      "start_ms": 3000000,
+      "end_ms": 3071000,
+      "description": "Matrix multiplication cost discussion.",
+      "reason": "Potentially shorten depending on the target learning objectives; retain if computational cost is in scope.",
+      "action": "SHORTEN"
+    }
+  ]
+}

@@ -1,0 +1,5895 @@
+{
+  "video_id": "lecture_001",
+  "source": "sentences_draft.json",
+  "method": "rule_based_quality_screening",
+  "summary": {
+    "low_confidence_words": 289,
+    "short_response_candidate": 48,
+    "long_sentence": 25,
+    "continuation_candidate": 270,
+    "missing_timestamps": 35
+  },
+  "sentences": [
+    {
+      "sentence_id": "sentence_0001",
+      "text": "The following content is provided under a Creative Commons license.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0002",
+      "text": "Your support will help MIT OpenCourseWare continue to offer high quality educational resources for free.",
+      "word_count": 15,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0003",
+      "text": "To make a donation or to view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw .mit .edu.",
+      "word_count": 21,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0004",
+      "text": "Shall we start?",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0005",
+      "text": "Let me just say, this is a great adventure for me to be here all on my own teaching a course that involves learning from data.",
+      "word_count": 26,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0006",
+      "text": "So it's an exciting subject, and a lot of linear algebra goes into it.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0007",
+      "text": "So it's sort of a second course on linear algebra.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0008",
+      "text": "Can I just, you'll know what, so there is a stellar site established.",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0009",
+      "text": "And that will be the basic thing that we use.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0010",
+      "text": "This is a public site, math .mit .edu, learning from data.",
+      "word_count": 11,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0011",
+      "text": "And so a book is coming pretty quickly as we speak, or after we speak.",
+      "word_count": 15,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0012",
+      "text": "And that site has the table of contents of the book, which would give you an idea of what could be in the course.",
+      "word_count": 24,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0013",
+      "text": "And I printed out a copy for everybody just of that one page.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0014",
+      "text": "This is probably the final first and last handout, maybe, with a table of contents, which you'll see there.",
+      "word_count": 19,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0015",
+      "text": "And also, you'll see there the first two sections of the book, which is what I'll talk about today, and on a little bit into Friday.",
+      "word_count": 26,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0016",
+      "text": "So that's linear algebra course, because the course sort of begins with linear algebra.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0017",
+      "text": "Actually, things that you would know from 1806, but this is a way to say, this is really important stuff.",
+      "word_count": 20,
+      "flags": [
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0018",
+      "text": "So that's what I'll do today.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0019",
+      "text": "I'd like to do some start on the linear algebra today.",
+      "word_count": 11,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0020",
+      "text": "And here's the great facts about the course, at least we knew there were, so we taught it last year, several of us together.",
+      "word_count": 24,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0021",
+      "text": "And we knew there wouldn't be a final exam, but we imagined there might be quizzes along the way.",
+      "word_count": 19,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0022",
+      "text": "But then we couldn't think of anything to put on the quizzes.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0023",
+      "text": "So we canceled those.",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0024",
+      "text": "But you do learn a lot, nevertheless.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0025",
+      "text": "And so I guess we base the grades on the homeworks.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0026",
+      "text": "So the homeworks will be partly linear algebra questions, and partly online, like recognizing handwriting, stitching, images together, many other things.",
+      "word_count": 21,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0027",
+      "text": "And I'll talk about those as we go.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0028",
+      "text": "Right, good.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0029",
+      "text": "Yeah, so that's the general picture.",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0030",
+      "text": "And I'll say more about it today.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0031",
+      "text": "And I could answer any question about it.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0032",
+      "text": "So we're getting videotaped.",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0033",
+      "text": "So if anybody's bash, we'll sit at the far back.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0034",
+      "text": "But it'll be fun, yeah.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0035",
+      "text": "You may know the videos for 1806.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0036",
+      "text": "So this is like the next step, 18065.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0037",
+      "text": "That's pretty exciting for me.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0038",
+      "text": "So any question, or shall I do a little math?",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0039",
+      "text": "Why not?",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0040",
+      "text": "And then I'll say a little more about the course, just so you have an idea of what's ahead.",
+      "word_count": 19,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0041",
+      "text": "Yeah, and it looks like this room is exactly the right size to me, so I'm pleased.",
+      "word_count": 17,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0042",
+      "text": "Okay, so what's the deal in linear algebra?",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0043",
+      "text": "Let me, I'll start, forgive me if I start with what I do the very first day in 1806, which is multiply a matrix by a vector.",
+      "word_count": 27,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0044",
+      "text": "And then I'll graduate to multiplying a matrix by a matrix.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0045",
+      "text": "So then you will say, I know that stuff.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0046",
+      "text": "But do you know it the right way?",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0047",
+      "text": "Do you think of the multiplication the right way?",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0048",
+      "text": "So let me tell you what I believe to be the right way.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0049",
+      "text": "So let me take a matrix, say, two, three, five, one, one, seven, and three, four, 12.",
+      "word_count": 17,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0050",
+      "text": "Okay, and I'll always call matrices A.",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0051",
+      "text": "Okay, so first step is just A times X, A times a vector.",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0052",
+      "text": "So I multiply A by, let's say, X1, X2, X3.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0053",
+      "text": "And how do I look at that answer?",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0054",
+      "text": "So the choice is think of the rows of the matrix or think of the columns.",
+      "word_count": 16,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0055",
+      "text": "And if you think of the rows, which is the standard way to multiply, you would take the dot product.",
+      "word_count": 20,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0056",
+      "text": "So the first way is the first way is dot product of row, row dotted with X.",
+      "word_count": 17,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0057",
+      "text": "Two X1 plus X2 plus three X3.",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0058",
+      "text": "It gives you the answer or component at a time.",
+      "word_count": 10,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0059",
+      "text": "That's the low level way.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0060",
+      "text": "The good way to see it is vector wise.",
+      "word_count": 9,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0061",
+      "text": "See this as X1 multiplies that first column, X2 times the second column, one, one, seven, and X3 times the third column, three, four, 12.",
+      "word_count": 25,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 4,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0062",
+      "text": "Good.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0063",
+      "text": "So it's a combination of vectors and of course it produces a vector.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0064",
+      "text": "And here we have a three by three matrix and our vectors are in R3.",
+      "word_count": 15,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0065",
+      "text": "And most vectors will be in R3 or RN for this course.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0066",
+      "text": "So that's the right answer.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0067",
+      "text": "And of course, the first component is two X1 and one X2 and three X3.",
+      "word_count": 15,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0068",
+      "text": "The same two, one, three, the same dot product comes out right.",
+      "word_count": 12,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0069",
+      "text": "But you see it like sort of all at once instead of piecemeal.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0070",
+      "text": "So that's, you know, part of the course, I guess part of what I hope to get across is thinking of a matrix as a whole thing, not just a bunch of nine or m times n numbers, but thinking of it as a thing, a matrix multiplies a vector to give another vector.",
+      "word_count": 54,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 5,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0071",
+      "text": "So when I say AX, that you immediately think that.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0072",
+      "text": "You immediately think, okay, AX has a clear meaning.",
+      "word_count": 9,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0073",
+      "text": "It's a combination of the columns of A.",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0074",
+      "text": "So now let me take that next step.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0075",
+      "text": "And the next step is, think about all combinations of the columns of A.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0076",
+      "text": "We take the matrix A and we take all Xs and we imagine all the outputs.",
+      "word_count": 16,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0077",
+      "text": "And what I wanna ask you is, what does that look like?",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0078",
+      "text": "If I just take one X, one vector X, I get a vector output.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0079",
+      "text": "Takes a vector to a vector.",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0080",
+      "text": "But now I take all Xs, the whole, all the vectors X in 3D, and I get all these answers and I think of them all together.",
+      "word_count": 27,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 5,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0081",
+      "text": "And so I've got a bunch of vectors, infinitely many vectors actually.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0082",
+      "text": "And the question is what, if I plot those infinitely many vectors, what do I have?",
+      "word_count": 16,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0083",
+      "text": "And the beauty of linear algebra is that questions like this, you can answer them and they intuitively see it.",
+      "word_count": 20,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 4,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0084",
+      "text": "You certainly see it in 3D and you kind of have the right idea in 10 dimensions, even though most of us don't see too well in 10D in R10.",
+      "word_count": 30,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0085",
+      "text": "But here we got three.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0086",
+      "text": "Okay, so do you see what I'm saying?",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0087",
+      "text": "I'm taking all Xs.",
+      "word_count": 4,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0088",
+      "text": "So now, so all AX gives us a big bunch of vectors.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0089",
+      "text": "And that collection of vectors is called the column space of A.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0090",
+      "text": "It's a space, in other words.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0091",
+      "text": "That's the key word there, the column space of A.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0092",
+      "text": "And I'll just write it as C of A when I need letters for it.",
+      "word_count": 15,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0093",
+      "text": "Okay, so I'm gonna ask you what does this column space look like?",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0094",
+      "text": "And that depends on the matrix.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0095",
+      "text": "Sometimes the column space would be the whole of R3.",
+      "word_count": 10,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0096",
+      "text": "Sometimes it's a smaller set in R3, a space.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0097",
+      "text": "Do you know what it is in this case?",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0098",
+      "text": "Do I get all of 3D out of these guys by choosing all X1 and X2 and X3?",
+      "word_count": 18,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0099",
+      "text": "It seemed like if it was a random matrix, the answer would be surely yes.",
+      "word_count": 15,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0100",
+      "text": "If a random three by three matrix is, its column space is gonna be all of R3.",
+      "word_count": 17,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 6,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0101",
+      "text": "Its columns are gonna be independent.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0102",
+      "text": "Its rows are gonna be independent.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0103",
+      "text": "It's gonna be invertible.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0104",
+      "text": "It's gonna be great.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0105",
+      "text": "But is this matrix, what's up with that matrix?",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0106",
+      "text": "No, it's not, right?",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0107",
+      "text": "So what do I get instead of all of R3?",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0108",
+      "text": "I get a plane.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0109",
+      "text": "Yeah, if you get that insight.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0110",
+      "text": "So by taking all Xs, everybody's with me, all Xs here.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0111",
+      "text": "So that means that like it fills in whatever and well because it's linear algebra, it's gonna be likely all of R3 or a plane or even a line, let me just bat over here for a moment.",
+      "word_count": 38,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 6,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0112",
+      "text": "Give me a matrix which would, whose column space would only be a line.",
+      "word_count": 14,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0113",
+      "text": "All ones.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0114",
+      "text": "Okay, wow, that's a, let me liven it up a little.",
+      "word_count": 11,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0115",
+      "text": "Three, three, three, eight, eight, eight.",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0116",
+      "text": "I think, okay.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0117",
+      "text": "So I think that the combinations of those columns are all on the same line.",
+      "word_count": 15,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0118",
+      "text": "That says that the column space is just a line.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0119",
+      "text": "And I would say then that the matrix, so column space of this A is a line.",
+      "word_count": 17,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0120",
+      "text": "Another way I could say this is that the rank of the matrix is one.",
+      "word_count": 15,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0121",
+      "text": "The rank is sort of the dimension of the column space.",
+      "word_count": 11,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0122",
+      "text": "Well, not sort of, that's what it is.",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0123",
+      "text": "The rank is the dimension of the column space.",
+      "word_count": 9,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0124",
+      "text": "Everybody sees that you get a line because any combination x one of that plus x two of that plus x three of that is gonna go in along that line.",
+      "word_count": 31,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 4,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0125",
+      "text": "Here's the first column, here's the second column, they're all on a line, so I'll never get off that line.",
+      "word_count": 20,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0126",
+      "text": "If I allow all x's, I'll get the whole line.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0127",
+      "text": "Now here you said not a line, right?",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0128",
+      "text": "What was the column space for this guy?",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0129",
+      "text": "Plane.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0130",
+      "text": "Now why isn't it all of our three?",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0131",
+      "text": "What do you see that's special there?",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0132",
+      "text": "Because it is special.",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0133",
+      "text": "That's making the column space sort of special.",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0134",
+      "text": "A plane instead of the whole thing.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0135",
+      "text": "Yeah, what's up with these three columns?",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0136",
+      "text": "The third column is the sum of these two.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0137",
+      "text": "So the first column is fine, two, three, five.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0138",
+      "text": "Second column is in a different direction.",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0139",
+      "text": "And when I take combinations of the first two columns, what will I get?",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0140",
+      "text": "Sorry to keep asking you questions, but that's, anyway, that's what I always do.",
+      "word_count": 14,
+      "flags": [
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0141",
+      "text": "So the combinations of those first two columns are a plane, because they're indifferent.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0142",
+      "text": "Everybody kind of sees that picture.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0143",
+      "text": "We've got one column one going that way and column two going that way.",
+      "word_count": 14,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0144",
+      "text": "And then if I take any multiple of column one, I've got a whole line, any multiple of column two.",
+      "word_count": 20,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0145",
+      "text": "And then when I put the two together, it fills in the plane.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0146",
+      "text": "Yeah, yeah, our ear intuition says that's right.",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0147",
+      "text": "So this is a matrix of rank, what's the rank of this matrix?",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0148",
+      "text": "Two, because it's got two independent columns, but the third column is dependent.",
+      "word_count": 13,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0149",
+      "text": "The third column is a combination of the others.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0150",
+      "text": "So this is, matrices like this are really the building blocks of linear algebra.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0151",
+      "text": "They're the building blocks of data science.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0152",
+      "text": "They're rank one matrices.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0153",
+      "text": "And let me show you a special way to write those rank one matrices.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0154",
+      "text": "I think of this matrix as the column vector 111 times the row vector 138.",
+      "word_count": 15,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 5,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0155",
+      "text": "So it's a column times a row.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0156",
+      "text": "That's a rank one matrix.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0157",
+      "text": "Do you see that?",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0158",
+      "text": "That's a true multiplication there.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0159",
+      "text": "It looks a little weird, but it's a three by one matrix times a one by three matrix.",
+      "word_count": 18,
+      "flags": [
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0160",
+      "text": "These numbers have to be the same and then the output is three by three.",
+      "word_count": 15,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0161",
+      "text": "And it's that.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0162",
+      "text": "And you see that it factors.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0163",
+      "text": "So I'm going to move on to that idea.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0164",
+      "text": "The next idea coming up will be that we can see, well, that's coming.",
+      "word_count": 14,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0165",
+      "text": "That we're going to see matrices with two factors.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0166",
+      "text": "Okay, let me move to that.",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0167",
+      "text": "But back for this original matrix.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0168",
+      "text": "Okay, so what's with this?",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0169",
+      "text": "The column space is a plane.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0170",
+      "text": "So if I think about now the key idea of independent columns, how many independent columns have I got here?",
+      "word_count": 20,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0171",
+      "text": "Two, correct, two.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0172",
+      "text": "The third column, if I want to especially pick on that one, so I'll often go left to right.",
+      "word_count": 19,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0173",
+      "text": "So say the first guy's good, second guy's good, the third guy is not independent of the others.",
+      "word_count": 18,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0174",
+      "text": "So I just have two independent columns.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0175",
+      "text": "And those two columns would be a basis for the column space.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0176",
+      "text": "So that's like the critical idea of linear algebra.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0177",
+      "text": "That's what you compute with you.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0178",
+      "text": "Find a basis and everything in the column space is a combination of these, including that is also, that's already a combination of those, but everything else in the column space is a combination of those two.",
+      "word_count": 37,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0179",
+      "text": "So they're a basis for it.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0180",
+      "text": "Okay, so you have the idea of a times x.",
+      "word_count": 10,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0181",
+      "text": "You have the idea of column space of a, which allows all x's.",
+      "word_count": 13,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0182",
+      "text": "Then now we're moving into the idea of independent columns and the number of independent columns is the rank.",
+      "word_count": 19,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0183",
+      "text": "So the rank, shall I write that somewhere?",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0184",
+      "text": "Maybe here the rank is the number of independent columns and right now what do I mean by independent columns?",
+      "word_count": 20,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0185",
+      "text": "Well, let's just see what that means by using it.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0186",
+      "text": "Are we good?",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0187",
+      "text": "I know I'm reviewing here, but allow me for this first class and part of next time also to review, but you'll see something new.",
+      "word_count": 25,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0188",
+      "text": "In fact, why don't we see something new right away?",
+      "word_count": 10,
+      "flags": [
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0189",
+      "text": "Let me follow up on the idea of independence in a systematic way.",
+      "word_count": 13,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0190",
+      "text": "So here's my matrix A.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0191",
+      "text": "Can I write that again?",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0192",
+      "text": "Two, three, five, one, one, seven, and this guy was the sum of those.",
+      "word_count": 14,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0193",
+      "text": "Okay, so that's my matrix A.",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0194",
+      "text": "Okay.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0195",
+      "text": "So let's start from scratch and find a basis for the column space in the most natural way.",
+      "word_count": 18,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0196",
+      "text": "So I'm gonna take a basis, I'm gonna, what's a basis?",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0197",
+      "text": "A basis is independent columns.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0198",
+      "text": "So all three together would not be a basis, but they have to be not just independent, but they have to fill the space.",
+      "word_count": 24,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0199",
+      "text": "Their combinations have to fill the space.",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0200",
+      "text": "So two, three, five, let's say, I'm gonna create a basis.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0201",
+      "text": "I'll call the matrix C, a basis for the column space.",
+      "word_count": 11,
+      "flags": [
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0202",
+      "text": "So here's a natural way to do it.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0203",
+      "text": "I look at the first column.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0204",
+      "text": "It's not zeros.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0205",
+      "text": "If it was all zeros, I wouldn't want that in a basis, but it's not, so I put it in.",
+      "word_count": 20,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0206",
+      "text": "So that's the first vector in my basis.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0207",
+      "text": "Then I go on to the second column.",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0208",
+      "text": "If that column was four, six, 10, what would I do?",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0209",
+      "text": "If that second column was four, six, 10, would I put it in the basis?",
+      "word_count": 15,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0210",
+      "text": "No, but one, one, seven is okay, right?",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0211",
+      "text": "One, one, seven is in a different direction.",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0212",
+      "text": "It's not a combination of what we've already got.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0213",
+      "text": "So I say, okay, that adds something new, put it in.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0214",
+      "text": "Then I move on to the third column.",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0215",
+      "text": "Do I put that into a basis?",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0216",
+      "text": "You know the answer by now?",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0217",
+      "text": "No, because I'm looking to see, is it a combination of these guys?",
+      "word_count": 13,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0218",
+      "text": "And it is.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0219",
+      "text": "It's one of that plus one of that, so it's not independent, so I've finished now.",
+      "word_count": 16,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0220",
+      "text": "I've got a matrix C, which was taken directly from A, and I kept only independent columns and I worked from left to right.",
+      "word_count": 24,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0221",
+      "text": "And I can see that right away now that the rank is two.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0222",
+      "text": "The column rank, I should say the column rank, the number of independent columns is two.",
+      "word_count": 16,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0223",
+      "text": "Good, now comes the key step.",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0224",
+      "text": "I'm gonna produce a third matrix R, which is gonna tell me how to get these columns from these columns.",
+      "word_count": 20,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 4,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0225",
+      "text": "And its shape is gonna be, well its shape, I don't have any choice.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0226",
+      "text": "This is three by two, so R has to be two by something.",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0227",
+      "text": "So I'm like so.",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0228",
+      "text": "I guess it has to be two by three because I wanna come out this way.",
+      "word_count": 16,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0229",
+      "text": "Two by three.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0230",
+      "text": "What am I gonna do here?",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0231",
+      "text": "I'm just gonna put in the numbers R that make this correct.",
+      "word_count": 12,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0232",
+      "text": "So this is a first matrix factorization.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0233",
+      "text": "It's not, well, it is a famous one actually.",
+      "word_count": 9,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0234",
+      "text": "When we see it, we'll recognize what it is.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0235",
+      "text": "It's famous in teaching linear algebra, but now actually C times R, columns times rows has become very, very important in large scale numerical linear algebra.",
+      "word_count": 26,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0236",
+      "text": "So let's figure out what goes into R.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0237",
+      "text": "Okay, so what's going, what am I thinking here?",
+      "word_count": 9,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0238",
+      "text": "I'm putting in R, so every one of these columns is a combination of these, that's the whole point.",
+      "word_count": 19,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0239",
+      "text": "And I'm just gonna put in the numbers that you need.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0240",
+      "text": "So what goes in the first column of R?",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0241",
+      "text": "What goes in the first column of R?",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0242",
+      "text": "So I wanna look, what combination of that column and that column gives me this one?",
+      "word_count": 16,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0243",
+      "text": "Yeah, one zero, one zero.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0244",
+      "text": "Because you remember how we multiply a matrix by a vector?",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0245",
+      "text": "When I multiply that matrix by that vector, I take one of this plus zero of that, I see it vector wise, and of course I get it right.",
+      "word_count": 29,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0246",
+      "text": "And what about the second column of R?",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0247",
+      "text": "So the second column should be the combination that produces the second column of A correctly.",
+      "word_count": 16,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0248",
+      "text": "What will that be?",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0249",
+      "text": "Zero one, thanks.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0250",
+      "text": "And finally, the third column, one one, yes, right.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0251",
+      "text": "Because one of this plus one of this produces the third column.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0252",
+      "text": "So all I did was put in the right numbers there, really.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0253",
+      "text": "This is correct now, A is C times R.",
+      "word_count": 9,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0254",
+      "text": "And so this is like, what I've done here is like the first two pages of section 1 .1 in these notes.",
+      "word_count": 22,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0255",
+      "text": "So 1 .1.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0256",
+      "text": "And actually, so I tell you literally what happened earlier this year.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0257",
+      "text": "I'd finished this, I wrote this down with a different example.",
+      "word_count": 11,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0258",
+      "text": "And then I realized something.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0259",
+      "text": "That sitting here in front of me was the first great theorem in linear algebra.",
+      "word_count": 15,
+      "flags": [
+        "continuation_candidate",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0260",
+      "text": "The fact that the column rank equals the row rank.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0261",
+      "text": "The fact that if I have a matrix where that column plus that column gives that one.",
+      "word_count": 17,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0262",
+      "text": "Oh, ooh.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0263",
+      "text": "So what am I gonna say here?",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0264",
+      "text": "I'm getting nervous about it.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0265",
+      "text": "I believe that a combination of the rows gives zero.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0266",
+      "text": "Do you believe that?",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0267",
+      "text": "I mean, you gotta believe it.",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0268",
+      "text": "This is like linear algebra.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0269",
+      "text": "The matrix is not invertible, it's square, but the columns are dependent.",
+      "word_count": 12,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0270",
+      "text": "So the rows have to be dependent.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0271",
+      "text": "And I don't exactly see.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0272",
+      "text": "There's some combination of that row and that row that gives that one.",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0273",
+      "text": "And of course, when I looked at the first column, I thought, okay, it's gonna be too easy.",
+      "word_count": 18,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0274",
+      "text": "One of that and one of that gives that.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0275",
+      "text": "But then my eye went over to the second column and I realized it's not easy at all.",
+      "word_count": 18,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0276",
+      "text": "So you're entitled to pull out your phone and figure this out.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0277",
+      "text": "But there is some damn combination of those two rows.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0278",
+      "text": "It gives the third row.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0279",
+      "text": "Otherwise, like the course is over, we stop.",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0280",
+      "text": "But maybe we're gonna find it somehow.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0281",
+      "text": "Yeah, yeah.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0282",
+      "text": "So this is the theorem.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0283",
+      "text": "So I have to tell you, I mean, I was really pleased.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0284",
+      "text": "So the first two pages got two more pages to follow up on that idea that here we were seeing something that, I sort of proved in 1806, but not in the first lecture, that's for sure.",
+      "word_count": 37,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0285",
+      "text": "And not maybe so clearly.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0286",
+      "text": "But now I can try to prove it.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0287",
+      "text": "So there won't be a lot of proofs in this class, but this is such an important fact.",
+      "word_count": 18,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0288",
+      "text": "A equals CR is important factorization.",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0289",
+      "text": "And out of it, we can connect them.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0290",
+      "text": "So what am I saying?",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0291",
+      "text": "I am saying that all, that the row, so what's the row rank?",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0292",
+      "text": "Yeah, I have to back up here.",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0293",
+      "text": "What's the row rank?",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0294",
+      "text": "What's the row space?",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0295",
+      "text": "So the row rank is gonna be the dimension of that space.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0296",
+      "text": "So I look at my matrix A, what's the row space of A?",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0297",
+      "text": "I'm gonna look at its rows.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0298",
+      "text": "Now, maybe just so we don't get a whole new letters for the row space.",
+      "word_count": 15,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0299",
+      "text": "For me, the row space of A of a matrix.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0300",
+      "text": "So first of all, tell me in words what it is.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0301",
+      "text": "What's the row space of the matrix?",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0302",
+      "text": "All combinations of the rows.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0303",
+      "text": "All combinations of the rows.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0304",
+      "text": "That's the space.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0305",
+      "text": "So I would take all combinations of those rows.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0306",
+      "text": "To get combinations of the rows, well, two ways I can get combinations of the rows.",
+      "word_count": 16,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0307",
+      "text": "And the way I'll do it is I'll just transpose the matrix so those rows become columns, and then I'm back to what I did.",
+      "word_count": 25,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0308",
+      "text": "So the row space of A is the column space of A transpose.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0309",
+      "text": "And this has the advantage that we don't introduce a new letter, so it'll be the column space of A transpose.",
+      "word_count": 21,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0310",
+      "text": "So we don't introduce a new letter, we keep the convention that vectors are column vectors, which would be the MATLAB and Julia and Python convention.",
+      "word_count": 26,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0311",
+      "text": "So is that okay?",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0312",
+      "text": "The row space is the combination of these rows, but I'll flip, I'll make them stand up, two, one, three, to be column vectors.",
+      "word_count": 24,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0313",
+      "text": "So it's a totally different space.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0314",
+      "text": "And actually I happen to take a three by three example so that the column space is part of R3 and the row space is also part of R3 because my matrix is three by three.",
+      "word_count": 36,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 5,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0315",
+      "text": "A better example, and the whole point of data, data doesn't come in square matrices.",
+      "word_count": 15,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0316",
+      "text": "Fortunately for us, data very, very often comes in matrices, but the two, the columns might be sample, might be patience, and the rows might be diseases or something.",
+      "word_count": 29,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0317",
+      "text": "I mean, they're different spaces.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0318",
+      "text": "So matrices are not likely to be square.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0319",
+      "text": "But anyway, we're good here, okay.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0320",
+      "text": "Okay, so the row space.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0321",
+      "text": "Now can I come back to the proof?",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0322",
+      "text": "Because what I want to say is that the proof of this, fundamental fact is staring at us, but we don't quite see it yet, and I want to see it.",
+      "word_count": 31,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0323",
+      "text": "So I claim that these rows are a basis for the row space.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0324",
+      "text": "And we already saw that these columns are a basis for the column space.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0325",
+      "text": "And two equals two, right?",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0326",
+      "text": "Two vectors here were a basis for the column space.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0327",
+      "text": "Now if I can see why this shows me that these two vectors are a basis for the row space, then my example is, right, both of these will give two.",
+      "word_count": 31,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0328",
+      "text": "The column rank is two, two columns.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0329",
+      "text": "The row rank is two, two rows.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0330",
+      "text": "So I have to explain why I believe that these two rows are a basis for the row space.",
+      "word_count": 19,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0331",
+      "text": "Right, are you with me?",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0332",
+      "text": "I have to prove, I have to see why.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0333",
+      "text": "First, so when I say basis, what do I have to check?",
+      "word_count": 12,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0334",
+      "text": "Basis is just, is the critical idea.",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0335",
+      "text": "I have to check that they're independent.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0336",
+      "text": "So I haven't got too many vectors.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0337",
+      "text": "I haven't got any extra vectors in there.",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0338",
+      "text": "And I also have to check that their combinations produce all the rows.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0339",
+      "text": "So I say that again, that's because that's what I'm going to check.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0340",
+      "text": "I'm going to check that those guys are independent.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0341",
+      "text": "Well, you can see that they're independent.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0342",
+      "text": "And I'm going to check that their combinations produce all three of these rows.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0343",
+      "text": "We didn't create those numbers for this purpose, but what I'm saying is they work.",
+      "word_count": 15,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0344",
+      "text": "So I claim that this is a basis because what combination of those two rows would produce this first row.",
+      "word_count": 20,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0345",
+      "text": "Yeah, let me just ask you that.",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0346",
+      "text": "What combination, what numbers should I multiply these two rows by to get the first row of A?",
+      "word_count": 18,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0347",
+      "text": "Two and one.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0348",
+      "text": "And where do you find two and one?",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0349",
+      "text": "It's sitting there in C.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0350",
+      "text": "And will it work again?",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0351",
+      "text": "Does three of this plus one of that give 3, 1, 4?",
+      "word_count": 12,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0352",
+      "text": "Yes, so far, so good.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0353",
+      "text": "Does five of this and seven of that, see, I'm multiplying, I guess I'm doing matrix multiplication a sort of backward way or a different way.",
+      "word_count": 26,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0354",
+      "text": "I'm taking combinations of the rows of the second guy.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0355",
+      "text": "It's another way.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0356",
+      "text": "The wonderful thing about matrix multiplication is you can do it a lot of ways.",
+      "word_count": 15,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0357",
+      "text": "It comes out the same every way, and each way tells you something.",
+      "word_count": 13,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0358",
+      "text": "So five of that row plus seven of that row, sure enough, is here.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0359",
+      "text": "Do you see that that is not like accident?",
+      "word_count": 9,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0360",
+      "text": "The proof is really to look at this multiplication C times R two ways.",
+      "word_count": 14,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0361",
+      "text": "Look at it first as combinations of columns of C to give the columns.",
+      "word_count": 14,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0362",
+      "text": "Look at it second to get as combinations of the rows of R, and that produces the rows.",
+      "word_count": 18,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0363",
+      "text": "So that factorization A equals CR was the key idea.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0364",
+      "text": "And actually, this R that we've come up with has a name.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0365",
+      "text": "Anybody remember or enough 1806?",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0366",
+      "text": "Like, have you all taken 1806?",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0367",
+      "text": "No.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0368",
+      "text": "How many have?",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0369",
+      "text": "Yes, OK.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0370",
+      "text": "Good.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0371",
+      "text": "For a while, 1806 was taught in a very abstract way.",
+      "word_count": 11,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0372",
+      "text": "I said, what's going on?",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0373",
+      "text": "But anyway, so if you took it that semester, you maybe never heard of the column space, I'm not sure.",
+      "word_count": 20,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0374",
+      "text": "Or by a different name.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0375",
+      "text": "It has another name.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0376",
+      "text": "What's its other name?",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0377",
+      "text": "The column space of a matrix.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0378",
+      "text": "Range, I think it's the range.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0379",
+      "text": "Yeah, right, right, yeah, yeah.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0380",
+      "text": "And of course, all this is fundamental in mathematics.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0381",
+      "text": "So of course, everything here has different languages and different emphasis.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 2
+    },
+    {
+      "sentence_id": "sentence_0382",
+      "text": "But you see what the emphasis is here.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0383",
+      "text": "OK, so you see the proof that A equals CR is just reveals everything.",
+      "word_count": 14,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 4,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0384",
+      "text": "So it's a first idea of a factorization of a matrix.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0385",
+      "text": "And we've multiplied C times R.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0386",
+      "text": "I could just say, so that's really, you've seen now the main point of section 1 .1 of the notes to come up with that factorization and that conclusion.",
+      "word_count": 29,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0387",
+      "text": "And you see why C has the same number of columns.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0388",
+      "text": "The number of columns of C equals the number of rows of R.",
+      "word_count": 13,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0389",
+      "text": "And those are the column rank and the row rank.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0390",
+      "text": "Yeah, it's just pretty neat.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0391",
+      "text": "And here was the special case where those column space, the column space is all multiples of U.",
+      "word_count": 18,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0392",
+      "text": "It's a line through U.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0393",
+      "text": "The row space is all multiples of V.",
+      "word_count": 8,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0394",
+      "text": "It's a line through V.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0395",
+      "text": "And that's the basic building block.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0396",
+      "text": "Yeah.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0397",
+      "text": "Can I just say another little word before I push on beyond CR?",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0398",
+      "text": "That this has become, if you have a giant matrix, like size 10 to the fifth, you can't put that into fast memory.",
+      "word_count": 23,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0399",
+      "text": "It's a mess.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0400",
+      "text": "How do you deal with a matrix of size 10 to the fifth?",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0401",
+      "text": "When you cannot deal with all the entries.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0402",
+      "text": "That's just not possible.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0403",
+      "text": "Well, you sample it.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0404",
+      "text": "So later in the course we'll be doing random sampling of a matrix.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0405",
+      "text": "So how could you sample a matrix?",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0406",
+      "text": "So you have a matrix, of course you're not looking at it, and you want to get some typical columns.",
+      "word_count": 20,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0407",
+      "text": "OK, here's the natural idea.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0408",
+      "text": "You just look at A times x, let x be a random vector.",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0409",
+      "text": "Random vector, so it's got m rows and one column.",
+      "word_count": 10,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0410",
+      "text": "It's a vector.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0411",
+      "text": "And what can I say about A x?",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0412",
+      "text": "It's in what space is it in?",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0413",
+      "text": "Column space, thanks.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0414",
+      "text": "That was the first idea in this lecture.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0415",
+      "text": "A x is in the column space.",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0416",
+      "text": "So if you want a random vector in the column space, I wouldn't suggest to just randomly pick one of the columns better to take a mixture of columns by taking a random vector x and looking at A x.",
+      "word_count": 40,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0417",
+      "text": "And if you wanted 100 random vectors, you would take 100 random x's.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0418",
+      "text": "And that would give you a pretty good idea in many cases of what the column space looks like.",
+      "word_count": 19,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0419",
+      "text": "That would be enough to work with often.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0420",
+      "text": "Yeah, OK.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0421",
+      "text": "Can I just throw in another question?",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0422",
+      "text": "So A x is in the column space of A.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0423",
+      "text": "Let me just ask you this question.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0424",
+      "text": "Is A, B, C, x?",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0425",
+      "text": "Is that in the column space of A?",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0426",
+      "text": "Suppose I have matrices A, B, and C and a vector x, and I take the product.",
+      "word_count": 17,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0427",
+      "text": "Does that give me something in the column space of A?",
+      "word_count": 11,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0428",
+      "text": "Yes, good for you.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0429",
+      "text": "Why?",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0430",
+      "text": "How do you know that?",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0431",
+      "text": "Yeah, it's A times something.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0432",
+      "text": "Putting parentheses in the right place is the key to linear algebra.",
+      "word_count": 12,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0433",
+      "text": "And there it is.",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0434",
+      "text": "OK, that was just a question just occurred to me.",
+      "word_count": 10,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0435",
+      "text": "And I thought, well, I wonder if you'd do it.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0436",
+      "text": "OK, so we have still time to multiply matrices.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0437",
+      "text": "Oh, I was going to say about C and R.",
+      "word_count": 10,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0438",
+      "text": "So these are real columns from A, but R is the rows are not taken directly from the rows of A.",
+      "word_count": 21,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0439",
+      "text": "Actually, there's a name for this.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0440",
+      "text": "It's called the row -reduced echelon form of the matrix.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0441",
+      "text": "And it's a big goal in 1806.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0442",
+      "text": "It has the identity there, and then the other columns are, I can tell you, the right combinations.",
+      "word_count": 18,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0443",
+      "text": "Yeah, yeah.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0444",
+      "text": "Another big factorization would be to take columns from A.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0445",
+      "text": "So this is another.",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0446",
+      "text": "So I'll put maybe OR, A equal, and we won't be doing this for a month.",
+      "word_count": 16,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0447",
+      "text": "We could start, take columns of A and put them into C if they were independent.",
+      "word_count": 16,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0448",
+      "text": "And suppose I took rows of A.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0449",
+      "text": "Now I'm going to take literally rows of A and put them into R.",
+      "word_count": 14,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0450",
+      "text": "Well, so I call it R twiddle or something, because it'll be a different R.",
+      "word_count": 15,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0451",
+      "text": "I'm not going to use those rows, but I'm going to take two actual rows of A, then what?",
+      "word_count": 19,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0452",
+      "text": "So that's an important factorization, but it's not correct.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0453",
+      "text": "If I took two other rows of R, it wouldn't work.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0454",
+      "text": "So you have to put in the middle some two by two matrix U that makes it correct.",
+      "word_count": 18,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 4,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0455",
+      "text": "You'll see in that section 1 .1 that I got excited and wrote a page about C, U, R.",
+      "word_count": 19,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0456",
+      "text": "So I'll just mention that.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0457",
+      "text": "OK.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0458",
+      "text": "So now I'm ready.",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0459",
+      "text": "Oh, I wanted to say something about the course.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0460",
+      "text": "The excited thing about math, but there is this course.",
+      "word_count": 10,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0461",
+      "text": "So what's up?",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0462",
+      "text": "So there'll be linear algebra problems.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0463",
+      "text": "But what makes this course special is the other homeworks which are online and you would use, let's see.",
+      "word_count": 19,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0464",
+      "text": "In principle, you could use any of the languages, Matlab, Python, which has become the biggest, most used for deep learning, or Julia, which is the hot new language.",
+      "word_count": 29,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0465",
+      "text": "And so last time, last year, the problems.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0466",
+      "text": "Oh, so what happened last year?",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0467",
+      "text": "Well, everything in this course is owed to a professor who visited from University of Michigan, Professor Rao, Raj Rao, who gave most of the lectures a year ago, brought these homework problems, online homework problems so that people brought laptops to class and we did things in class.",
+      "word_count": 49,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0468",
+      "text": "And so he had and has a very successful course in E .E.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0469",
+      "text": "in Michigan.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0470",
+      "text": "But he was a PhD from here and he came back on a sabbatical and he created this, got us started.",
+      "word_count": 21,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0471",
+      "text": "And we really owe a lot to him.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0472",
+      "text": "Also, Professor Edelman was involved with this course.",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0473",
+      "text": "And you maybe know that he created Julia.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0474",
+      "text": "How many know what Julia is?",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0475",
+      "text": "Oh, wonderful.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0476",
+      "text": "That will make his day.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0477",
+      "text": "He tells me every time I see him, Julia's good.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0478",
+      "text": "And I tell him, I believe it.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0479",
+      "text": "OK.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0480",
+      "text": "So anyway, and it's become Professor Johnson in 1806, has used Julia.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0481",
+      "text": "And every semester, Stephen Johnson gives in the first week a tutorial on Julia.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0482",
+      "text": "And so he's, that's arranged and I promise to tell you where and when that is.",
+      "word_count": 16,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 4,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0483",
+      "text": "So I think if you don't know anything about Julia, try to go, it's in Stata.",
+      "word_count": 16,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0484",
+      "text": "It's on Friday at five, five to seven.",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0485",
+      "text": "So Julia from Professor Johnson.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0486",
+      "text": "So he's done this multiple times.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0487",
+      "text": "He's good at it.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0488",
+      "text": "So that's, I don't think we know yet what, I guess I'm hoping that you'll have an option to use any of the three languages.",
+      "word_count": 25,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 4,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0489",
+      "text": "But the online thing that we give you was created in Julia.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0490",
+      "text": "So Professor Rao had to learn Julia last spring.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0491",
+      "text": "And the class did too.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0492",
+      "text": "And there was a certain amount of bitching about it.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0493",
+      "text": "I mean, but I think with maybe one exception, who still got an A, everybody was kind of OK.",
+      "word_count": 19,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0494",
+      "text": "And was glad to learn Julia.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0495",
+      "text": "And Professor Rao now uses Julia entirely.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0496",
+      "text": "So he's creating a new on -ramp with Julia.",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0497",
+      "text": "MATLAB, by the way, has just issued an on -ramp to deep learning that I'll tell you about and probably get a MATLAB, somebody from MathWorks, to say something about it.",
+      "word_count": 31,
+      "flags": [
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0498",
+      "text": "Yeah.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0499",
+      "text": "So that's what's coming, that we don't quite know exactly how we'll organize those homeworks.",
+      "word_count": 15,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0500",
+      "text": "We'll just take the first one and see what happens.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0501",
+      "text": "So I'll certainly say more about homeworks when maybe even Friday.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0502",
+      "text": "But are there other questions that I should answer?",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0503",
+      "text": "Because some people will be thinking, OK, am I going to do this?",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0504",
+      "text": "Or am I going to sit in 6 .036?",
+      "word_count": 9,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0505",
+      "text": "Or some other course in deep learning?",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0506",
+      "text": "Anything on your mind?",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0507",
+      "text": "And you can email me.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0508",
+      "text": "So we will have a stellar site and you'll see all the TAs are still to be named.",
+      "word_count": 18,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0509",
+      "text": "But the wonderful thing is that undergraduates who took this course last year are volunteering to be graders for you guys.",
+      "word_count": 21,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0510",
+      "text": "So they will know what those online homeworks were about.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0511",
+      "text": "OK, so that's a first word about what's coming and about the language.",
+      "word_count": 13,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0512",
+      "text": "OK, I'm going to finish by a very important topic.",
+      "word_count": 10,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0513",
+      "text": "Multiplying A times B.",
+      "word_count": 4,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0514",
+      "text": "Oh, look, a clean board.",
+      "word_count": 5,
+      "flags": [
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0515",
+      "text": "So now I want to multiply a matrix by a vector.",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0516",
+      "text": "OK, everybody knows how to do it.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0517",
+      "text": "You take a row of A.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0518",
+      "text": "So you take a row of A.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0519",
+      "text": "And you take a column of B.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0520",
+      "text": "And you take that dot product.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0521",
+      "text": "So you get dot product, row dot column.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0522",
+      "text": "Row dot column.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0523",
+      "text": "That's, again, low level.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0524",
+      "text": "Like, OK for beginners.",
+      "word_count": 4,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0525",
+      "text": "But we want to see that matrix multiplication A, B in a deeper way.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0526",
+      "text": "And the deeper way is columns times rows.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0527",
+      "text": "Columns of A, rows of B.",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0528",
+      "text": "Columns times a row.",
+      "word_count": 4,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0529",
+      "text": "Oh, we had a column times a row, right?",
+      "word_count": 9,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0530",
+      "text": "That was this rank one example.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0531",
+      "text": "We had a column times a row, and it produced a matrix.",
+      "word_count": 12,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0532",
+      "text": "And that's what it looked like.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0533",
+      "text": "And its rank was one.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0534",
+      "text": "So those are what we have.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0535",
+      "text": "So it's a combination of.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0536",
+      "text": "It's very like AX.",
+      "word_count": 4,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0537",
+      "text": "I'm really just extending the AX idea to AB.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0538",
+      "text": "So this is the old way.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0539",
+      "text": "A new way is column.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0540",
+      "text": "So there's column K.",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0541",
+      "text": "It will multiply.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0542",
+      "text": "Sure enough, it multiplies row K.",
+      "word_count": 6,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0543",
+      "text": "Everybody sees that it will happen that way.",
+      "word_count": 8,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0544",
+      "text": "If you do it the old way, when you do a dot product of something here, something here, you're doing these multiplications.",
+      "word_count": 22,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0545",
+      "text": "And when you hit column K here, you hit row K there.",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0546",
+      "text": "So these are connected.",
+      "word_count": 4,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0547",
+      "text": "So I get things like column K of A times row K of B.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0548",
+      "text": "And I don't know what notation to use, so I just wrote the words.",
+      "word_count": 14,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0549",
+      "text": "But now that's one piece of the final answer, AB.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0550",
+      "text": "That's a rank one piece.",
+      "word_count": 5,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0551",
+      "text": "That's like a building block.",
+      "word_count": 5,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0552",
+      "text": "So I add from K equal one, column one times row one, column one of A times row one of B plus, da, da, da, plus column K plus.",
+      "word_count": 29,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 4,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0553",
+      "text": "And of course, I stop at column N of A times row N of B.",
+      "word_count": 15,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0554",
+      "text": "So it's a sum of outer products.",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0555",
+      "text": "So everybody sees a sum because I have column one times row one, column K times row K, column N times row N.",
+      "word_count": 23,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 5,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0556",
+      "text": "And then I add those pieces.",
+      "word_count": 6,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0557",
+      "text": "It's just the generalization of AX to matrix B there.",
+      "word_count": 10,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0558",
+      "text": "So it's a sum of column K of A, row K of B.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 5,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0559",
+      "text": "And maybe we should check that that gives us the right answer, or maybe I won't do that here.",
+      "word_count": 19,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0560",
+      "text": "But it's all we're doing is the same multiplications in a different order.",
+      "word_count": 13,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0561",
+      "text": "Actually, let's just quit with one minute.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0562",
+      "text": "We can figure out how many multiplications there are there.",
+      "word_count": 10,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0563",
+      "text": "How many multiplications to do M by N matrix A times N by P matrix B?",
+      "word_count": 16,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0564",
+      "text": "So that's A times B.",
+      "word_count": 5,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0565",
+      "text": "How many individual numbers?",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0566",
+      "text": "Because this would determine the cost of it.",
+      "word_count": 8,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0567",
+      "text": "How many numbers would we need?",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0568",
+      "text": "Well, suppose we do it the old way by inner product, row times column.",
+      "word_count": 14,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0569",
+      "text": "So how many multiplications to do a row times a column and get one entry in the answer?",
+      "word_count": 18,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0570",
+      "text": "N, right?",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0571",
+      "text": "The row has length N, the column has length N, N multiplications.",
+      "word_count": 12,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0572",
+      "text": "So that's N.",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate",
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0573",
+      "text": "And now how many of those do I have to do?",
+      "word_count": 11,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0574",
+      "text": "M P.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0575",
+      "text": "Because what's the size of this answer?",
+      "word_count": 7,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0576",
+      "text": "The size of this answer is M by P.",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0577",
+      "text": "OK.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0578",
+      "text": "So if I do it in that old order, like N multiplications to do a dot product, and I've got this many dot products in the answer, so I've got M N P multiplies.",
+      "word_count": 34,
+      "flags": [
+        "continuation_candidate",
+        "long_sentence",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0579",
+      "text": "Now, suppose I do it this way.",
+      "word_count": 7,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0580",
+      "text": "How many multiplications to do one of those guys?",
+      "word_count": 9,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0581",
+      "text": "To multiply a column by a row.",
+      "word_count": 7,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0582",
+      "text": "To multiply a column by a row, this is a M by 1, and this is a 1 by P, one column, one row.",
+      "word_count": 24,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 3,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0583",
+      "text": "How many multiplications for that guy?",
+      "word_count": 6,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0584",
+      "text": "M P.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0585",
+      "text": "And how many of those rank ones do I have to do?",
+      "word_count": 12,
+      "flags": [
+        "continuation_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0586",
+      "text": "N.",
+      "word_count": 1,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0587",
+      "text": "You got it?",
+      "word_count": 3,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0588",
+      "text": "M P times N.",
+      "word_count": 4,
+      "flags": [
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 2,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0589",
+      "text": "Now, the other way was N times M P.",
+      "word_count": 9,
+      "flags": [
+        "low_confidence_words",
+        "missing_timestamps"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 1
+    },
+    {
+      "sentence_id": "sentence_0590",
+      "text": "So it gives the same answer, M N P multiplications.",
+      "word_count": 10,
+      "flags": [
+        "continuation_candidate",
+        "low_confidence_words"
+      ],
+      "low_confidence_count": 1,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0591",
+      "text": "In fact, they're exactly the same multiplications, just a different order.",
+      "word_count": 11,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0592",
+      "text": "OK, we're at 155.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0593",
+      "text": "Thanks for coming today.",
+      "word_count": 4,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0594",
+      "text": "I'll talk more about the class and about linear algebra on Friday.",
+      "word_count": 12,
+      "flags": [],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    },
+    {
+      "sentence_id": "sentence_0595",
+      "text": "Thank you.",
+      "word_count": 2,
+      "flags": [
+        "short_response_candidate"
+      ],
+      "low_confidence_count": 0,
+      "missing_timestamp_count": 0
+    }
+  ]
+}

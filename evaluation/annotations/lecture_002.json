@@ -1,0 +1,551 @@
+{
+    "video_id": "lecture_002",
+    "title": "Weighted Least Squares",
+    "instructor": "Chris Re",
+    "duration_ms": 3734000,
+    "language": "English",
+    "video_type": "educational_lecture",
+    "verification_status": "preliminary_unverified",
+    "teaching_units": [
+        {
+            "unit_id": 1,
+            "start_ms": 5000,
+            "end_ms": 185000,
+            "topic": "Introduction to Maximum Likelihood",
+            "description": "Introduction to the maximum likelihood framework and its role in machine learning.",
+            "importance": 0.85,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 2,
+            "start_ms": 185000,
+            "end_ms": 489000,
+            "topic": "Probabilistic Interpretation of Linear Regression",
+            "description": "Explains linear regression using a probabilistic model where observed labels contain prediction errors.",
+            "importance": 1.0,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 3,
+            "start_ms": 489000,
+            "end_ms": 676000,
+            "topic": "Error Assumptions",
+            "description": "Introduces zero-mean errors, independence, identical distribution, and variance assumptions.",
+            "importance": 1.0,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 4,
+            "start_ms": 676000,
+            "end_ms": 1047000,
+            "topic": "Gaussian Distribution",
+            "description": "Explains the Gaussian probability density function and its mean, variance, and properties.",
+            "importance": 0.95,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 5,
+            "start_ms": 1047000,
+            "end_ms": 1415000,
+            "topic": "Conditional Probability",
+            "description": "Explains the conditional distribution of labels given input features and model parameters.",
+            "importance": 0.85,
+            "action": "SHORTEN"
+        },
+        {
+            "unit_id": 6,
+            "start_ms": 1415000,
+            "end_ms": 1640000,
+            "topic": "Maximum Likelihood Estimation",
+            "description": "Introduces the likelihood function and explains how it measures how well parameters explain observed data.",
+            "importance": 1.0,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 7,
+            "start_ms": 1640000,
+            "end_ms": 2070000,
+            "topic": "Log Likelihood and Least Squares",
+            "description": "Derives the log likelihood and demonstrates its mathematical equivalence to minimizing squared errors under Gaussian noise.",
+            "importance": 1.0,
+            "action": "HIGHLIGHT"
+        },
+        {
+            "unit_id": 8,
+            "start_ms": 2070000,
+            "end_ms": 2264000,
+            "topic": "Classification and Limitations of Least Squares",
+            "description": "Explains why ordinary least squares is not always appropriate for classification tasks.",
+            "importance": 0.95,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 9,
+            "start_ms": 2264000,
+            "end_ms": 2513000,
+            "topic": "Logistic Regression and Sigmoid",
+            "description": "Introduces logistic regression and the sigmoid function to transform linear predictions into probabilities.",
+            "importance": 1.0,
+            "action": "HIGHLIGHT"
+        },
+        {
+            "unit_id": 10,
+            "start_ms": 2513000,
+            "end_ms": 2696000,
+            "topic": "Logistic Regression Likelihood",
+            "description": "Constructs the likelihood and log likelihood functions for binary classification.",
+            "importance": 0.95,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 11,
+            "start_ms": 2696000,
+            "end_ms": 2878000,
+            "topic": "Gradient Derivation",
+            "description": "Explains the gradient of logistic regression and its relationship to prediction error.",
+            "importance": 1.0,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 12,
+            "start_ms": 2878000,
+            "end_ms": 3060000,
+            "topic": "Introduction to Newton's Method",
+            "description": "Introduces Newton's method using a first order approximation and explains its update rule.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 13,
+            "start_ms": 3060000,
+            "end_ms": 3303000,
+            "topic": "Hessian Matrix and Multivariable Newton's Method",
+            "description": "Explains the Hessian matrix and extends Newton's method to multiple dimensions.",
+            "importance": 0.9,
+            "action": "KEEP"
+        },
+        {
+            "unit_id": 14,
+            "start_ms": 3303000,
+            "end_ms": 3425000,
+            "topic": "Newton's Method vs SGD",
+            "description": "Compares optimization methods based on computational cost and convergence behavior.",
+            "importance": 1.0,
+            "action": "HIGHLIGHT"
+        },
+        {
+            "unit_id": 15,
+            "start_ms": 3425000,
+            "end_ms": 3734000,
+            "topic": "Questions and Conclusion",
+            "description": "Answers questions about optimization methods and summarizes the lecture.",
+            "importance": 0.65,
+            "action": "SHORTEN"
+        }
+    ],
+    "important_concepts": [
+        {
+            "start_ms": 5000,
+            "end_ms": 185000,
+            "concept": "Maximum Likelihood Framework",
+            "description": "A method for selecting parameters that maximize the probability of observed data.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 185000,
+            "end_ms": 489000,
+            "concept": "Probabilistic Linear Regression",
+            "description": "Represents observed labels as model predictions plus an error term.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 489000,
+            "end_ms": 676000,
+            "concept": "IID Assumption",
+            "description": "Errors are assumed to be independent and identically distributed.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 489000,
+            "end_ms": 676000,
+            "concept": "Zero Mean and Variance",
+            "description": "Explains the assumptions about the expected value and variance of errors.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 676000,
+            "end_ms": 1047000,
+            "concept": "Gaussian Distribution",
+            "description": "A probability distribution described by its mean and variance.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 1047000,
+            "end_ms": 1415000,
+            "concept": "Conditional Probability",
+            "description": "Describes the probability distribution of a label given its input features.",
+            "importance": 0.85
+        },
+        {
+            "start_ms": 1415000,
+            "end_ms": 1640000,
+            "concept": "Likelihood Function",
+            "description": "Measures how likely observed data is under a given parameter setting.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 1640000,
+            "end_ms": 2070000,
+            "concept": "Log Likelihood",
+            "description": "Transforms a product of probabilities into a sum using logarithms.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 1640000,
+            "end_ms": 2070000,
+            "concept": "Maximum Likelihood and Least Squares",
+            "description": "Shows that maximizing Gaussian log likelihood is equivalent to minimizing squared error.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 2070000,
+            "end_ms": 2264000,
+            "concept": "Classification",
+            "description": "Predicting discrete labels rather than continuous numerical values.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 2264000,
+            "end_ms": 2513000,
+            "concept": "Sigmoid Function",
+            "description": "A smooth function that maps real-valued inputs into probabilities between zero and one.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 2513000,
+            "end_ms": 2696000,
+            "concept": "Logistic Regression Likelihood",
+            "description": "Defines the probability of binary labels using the logistic hypothesis.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 2696000,
+            "end_ms": 2878000,
+            "concept": "Logistic Regression Gradient",
+            "description": "Derives the gradient as the difference between the true label and predicted probability multiplied by the input.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 2878000,
+            "end_ms": 3060000,
+            "concept": "Newton's Method",
+            "description": "Uses derivatives to iteratively find an optimum of a function.",
+            "importance": 0.9
+        },
+        {
+            "start_ms": 3060000,
+            "end_ms": 3303000,
+            "concept": "Hessian Matrix",
+            "description": "Represents second order partial derivatives used in multidimensional optimization.",
+            "importance": 0.9
+        },
+        {
+            "start_ms": 3303000,
+            "end_ms": 3425000,
+            "concept": "Stochastic Gradient Descent",
+            "description": "An optimization method that updates parameters using individual samples or mini-batches.",
+            "importance": 1.0
+        }
+    ],
+    "must_keep_segments": [
+        {
+            "start_ms": 185000,
+            "end_ms": 676000,
+            "description": "Probabilistic interpretation and error assumptions.",
+            "reason": "Provides the theoretical foundation for maximum likelihood."
+        },
+        {
+            "start_ms": 676000,
+            "end_ms": 1047000,
+            "description": "Gaussian distribution explanation.",
+            "reason": "Necessary for understanding the least squares derivation."
+        },
+        {
+            "start_ms": 1415000,
+            "end_ms": 1640000,
+            "description": "Likelihood function construction.",
+            "reason": "Introduces the main optimization objective."
+        },
+        {
+            "start_ms": 1640000,
+            "end_ms": 2070000,
+            "description": "Log likelihood derivation.",
+            "reason": "Connects maximum likelihood estimation with least squares."
+        },
+        {
+            "start_ms": 2070000,
+            "end_ms": 2264000,
+            "description": "Limitations of least squares for classification.",
+            "reason": "Motivates the introduction of logistic regression."
+        },
+        {
+            "start_ms": 2264000,
+            "end_ms": 2513000,
+            "description": "Sigmoid function and logistic regression.",
+            "reason": "Fundamental concept for binary classification."
+        },
+        {
+            "start_ms": 2513000,
+            "end_ms": 2878000,
+            "description": "Likelihood and gradient derivation.",
+            "reason": "Explains how logistic regression learns its parameters."
+        },
+        {
+            "start_ms": 2878000,
+            "end_ms": 3303000,
+            "description": "Newton's method and Hessian matrix.",
+            "reason": "Introduces second order optimization."
+        },
+        {
+            "start_ms": 3303000,
+            "end_ms": 3425000,
+            "description": "Comparison between Newton's method and SGD.",
+            "reason": "Provides important practical optimization insights."
+        }
+    ],
+    "removable_segments": [
+        {
+            "start_ms": 0,
+            "end_ms": 5000,
+            "description": "Opening transition.",
+            "reason": "Does not contain educational information.",
+            "action": "REMOVE"
+        },
+        {
+            "start_ms": 489000,
+            "end_ms": 676000,
+            "description": "Extended discussion of error assumptions.",
+            "reason": "Can be condensed while preserving all three assumptions.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 1047000,
+            "end_ms": 1415000,
+            "description": "Extended conditional probability discussion.",
+            "reason": "Can be shortened while retaining the main distribution relationship.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 1710000,
+            "end_ms": 2070000,
+            "description": "Extended classroom questions and discussion.",
+            "reason": "Secondary explanations can be condensed without losing the main derivation.",
+            "action": "SHORTEN"
+        },
+        {
+            "start_ms": 3425000,
+            "end_ms": 3734000,
+            "description": "Extended questions and closing discussion.",
+            "reason": "Preserve useful explanations but shorten unrelated discussion.",
+            "action": "SHORTEN"
+        }
+    ],
+    "prerequisites": [
+        {
+            "topic": "Linear Regression",
+            "required_before": "Probabilistic Interpretation of Linear Regression",
+            "description": "Understanding the hypothesis function and prediction errors."
+        },
+        {
+            "topic": "Probability Basics",
+            "required_before": "Gaussian Distribution",
+            "description": "Understanding probability distributions and random variables."
+        },
+        {
+            "topic": "Independence",
+            "required_before": "Likelihood Function",
+            "description": "Understanding independent observations."
+        },
+        {
+            "topic": "Gaussian Distribution",
+            "required_before": "Maximum Likelihood Estimation",
+            "description": "Understanding the probability density function."
+        },
+        {
+            "topic": "Logarithms",
+            "required_before": "Log Likelihood",
+            "description": "Understanding logarithmic transformations."
+        },
+        {
+            "topic": "Classification Basics",
+            "required_before": "Logistic Regression",
+            "description": "Understanding binary labels and classification objectives."
+        },
+        {
+            "topic": "Derivatives",
+            "required_before": "Gradient Derivation",
+            "description": "Understanding partial derivatives and the chain rule."
+        },
+        {
+            "topic": "Gradient Descent",
+            "required_before": "Newton's Method",
+            "description": "Understanding iterative optimization."
+        },
+        {
+            "topic": "Matrix Operations",
+            "required_before": "Hessian Matrix",
+            "description": "Understanding vectors, matrices, and matrix inversion."
+        }
+    ],
+    "worked_examples": [
+        {
+            "start_ms": 676000,
+            "end_ms": 1047000,
+            "title": "Gaussian Distribution Interpretation",
+            "description": "Explains the Gaussian density, mean, variance, and standard deviation.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 1415000,
+            "end_ms": 1640000,
+            "title": "Likelihood Function Construction",
+            "description": "Constructs the likelihood by multiplying the probabilities of independent observations.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 1640000,
+            "end_ms": 1710000,
+            "title": "Log Likelihood Derivation",
+            "description": "Demonstrates how the logarithm transforms the likelihood product into a sum.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 2264000,
+            "end_ms": 2513000,
+            "title": "Sigmoid Function",
+            "description": "Explains how the sigmoid maps a linear score into a probability.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 2513000,
+            "end_ms": 2878000,
+            "title": "Logistic Regression Gradient",
+            "description": "Derives the gradient and explains the prediction error times input relationship.",
+            "importance": 1.0
+        },
+        {
+            "start_ms": 2878000,
+            "end_ms": 3060000,
+            "title": "Newton's Method Derivation",
+            "description": "Uses a tangent line approximation to derive the Newton update.",
+            "importance": 0.95
+        },
+        {
+            "start_ms": 3060000,
+            "end_ms": 3303000,
+            "title": "Hessian Matrix",
+            "description": "Extends Newton's method to multiple parameters using the Hessian matrix.",
+            "importance": 0.9
+        },
+        {
+            "start_ms": 3303000,
+            "end_ms": 3425000,
+            "title": "Optimization Complexity Comparison",
+            "description": "Compares Newton's method, gradient descent, and stochastic gradient descent.",
+            "importance": 1.0
+        }
+    ],
+    "slide_intervals": [
+        {
+            "start_ms": 185000,
+            "end_ms": 489000,
+            "description": "Probabilistic linear regression model.",
+            "visual_content": "Input features, model parameters, predictions, and error term.",
+            "verified": false
+        },
+        {
+            "start_ms": 489000,
+            "end_ms": 676000,
+            "description": "Error assumptions.",
+            "visual_content": "Zero mean, independence, identical distribution, and variance.",
+            "verified": false
+        },
+        {
+            "start_ms": 676000,
+            "end_ms": 1047000,
+            "description": "Gaussian distribution.",
+            "visual_content": "Normal distribution curve and probability density equation.",
+            "verified": false
+        },
+        {
+            "start_ms": 1047000,
+            "end_ms": 1415000,
+            "description": "Conditional probability.",
+            "visual_content": "Conditional distribution of labels given input features.",
+            "verified": false
+        },
+        {
+            "start_ms": 1415000,
+            "end_ms": 1640000,
+            "description": "Likelihood function.",
+            "visual_content": "Product of probabilities across observations.",
+            "verified": false
+        },
+        {
+            "start_ms": 1640000,
+            "end_ms": 2070000,
+            "description": "Log likelihood derivation.",
+            "visual_content": "Logarithmic transformation and least squares objective.",
+            "verified": false
+        },
+        {
+            "start_ms": 2070000,
+            "end_ms": 2264000,
+            "description": "Classification.",
+            "visual_content": "Binary classification examples and decision boundaries.",
+            "verified": false
+        },
+        {
+            "start_ms": 2264000,
+            "end_ms": 2513000,
+            "description": "Sigmoid function.",
+            "visual_content": "Sigmoid curve and probability range.",
+            "verified": false
+        },
+        {
+            "start_ms": 2513000,
+            "end_ms": 2696000,
+            "description": "Logistic regression likelihood.",
+            "visual_content": "Binary probability model and likelihood equations.",
+            "verified": false
+        },
+        {
+            "start_ms": 2696000,
+            "end_ms": 2878000,
+            "description": "Gradient derivation.",
+            "visual_content": "Partial derivatives and gradient update equations.",
+            "verified": false
+        },
+        {
+            "start_ms": 2878000,
+            "end_ms": 3060000,
+            "description": "Newton's method.",
+            "visual_content": "Tangent line approximation and Newton update equation.",
+            "verified": false
+        },
+        {
+            "start_ms": 3060000,
+            "end_ms": 3303000,
+            "description": "Hessian matrix.",
+            "visual_content": "Second order derivatives and multidimensional optimization.",
+            "verified": false
+        },
+        {
+            "start_ms": 3303000,
+            "end_ms": 3425000,
+            "description": "Optimization methods comparison.",
+            "visual_content": "Comparison of SGD, mini-batch SGD, gradient descent, and Newton's method.",
+            "verified": false
+        }
+    ]
+}

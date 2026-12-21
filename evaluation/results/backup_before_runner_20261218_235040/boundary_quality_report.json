@@ -1,0 +1,140 @@
+{
+  "status": "evaluated",
+  "plan_id": "lecture_001_annotation_based_v2",
+  "method": "teaching_unit_transition_alignment",
+  "tolerance_ms": 2000,
+  "evaluated_boundaries": 14,
+  "matched_boundaries": 14,
+  "unmatched_boundaries": 0,
+  "alignment_percent": 100.0,
+  "mean_boundary_error_ms": 0,
+  "unknown_units": [],
+  "details": [
+    {
+      "clip_id": "clip_002",
+      "unit_id": "unit_002",
+      "topic": "Matrix-Vector Multiplication (Row View)",
+      "predicted_ms": 280000,
+      "reference_ms": 280000,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_003",
+      "unit_id": "unit_003",
+      "topic": "Matrix-Vector Multiplication (Column View)",
+      "predicted_ms": 356710,
+      "reference_ms": 356710,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_004",
+      "unit_id": "unit_004",
+      "topic": "Column Space",
+      "predicted_ms": 553040,
+      "reference_ms": 553040,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_005",
+      "unit_id": "unit_005",
+      "topic": "Rank and Independent Columns",
+      "predicted_ms": 694280,
+      "reference_ms": 694280,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_006",
+      "unit_id": "unit_006",
+      "topic": "Finding a Basis for the Column Space",
+      "predicted_ms": 1082690,
+      "reference_ms": 1082690,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_007",
+      "unit_id": "unit_007",
+      "topic": "Matrix Factorization A = CR",
+      "predicted_ms": 1264140,
+      "reference_ms": 1264140,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_008",
+      "unit_id": "unit_008",
+      "topic": "Row Space and Equality of Row and Column Rank",
+      "predicted_ms": 1576400,
+      "reference_ms": 1576400,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_009",
+      "unit_id": "unit_009",
+      "topic": "Random Sampling of a Matrix",
+      "predicted_ms": 2143680,
+      "reference_ms": 2143680,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_010",
+      "unit_id": "unit_010",
+      "topic": "Column Space Applications",
+      "predicted_ms": 2260680,
+      "reference_ms": 2260680,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_011",
+      "unit_id": "unit_011",
+      "topic": "Clarification of the A = CR Factorization",
+      "predicted_ms": 2314130,
+      "reference_ms": 2314130,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_012",
+      "unit_id": "unit_012",
+      "topic": "Alternative Matrix Factorization (CUR)",
+      "predicted_ms": 2348490,
+      "reference_ms": 2348490,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_014",
+      "unit_id": "unit_014",
+      "topic": "Matrix Multiplication: Row by Column",
+      "predicted_ms": 2740620,
+      "reference_ms": 2740620,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_015",
+      "unit_id": "unit_015",
+      "topic": "Matrix Multiplication: Columns by Rows",
+      "predicted_ms": 2798130,
+      "reference_ms": 2798130,
+      "error_ms": 0,
+      "matched": true
+    },
+    {
+      "clip_id": "clip_016",
+      "unit_id": "unit_016",
+      "topic": "Computational Cost of Matrix Multiplication",
+      "predicted_ms": 2989300,
+      "reference_ms": 2989300,
+      "error_ms": 0,
+      "matched": true
+    }
+  ]
+}

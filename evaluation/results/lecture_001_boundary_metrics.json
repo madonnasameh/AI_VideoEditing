@@ -1,0 +1,130 @@
+{
+  "video_id": "lecture_001",
+  "metric": "boundary_alignment",
+  "status": "evaluated",
+  "tolerance_ms": 2000,
+  "predicted_boundaries": 15,
+  "reference_boundaries": 15,
+  "matched_boundaries": 13,
+  "unmatched_boundaries": 2,
+  "alignment_percent": 86.67,
+  "mean_nearest_boundary_error_ms": 16134.67,
+  "details": [
+    {
+      "predicted_boundary_ms": 43240,
+      "nearest_reference_ms": 280000,
+      "nearest_reference_unit": "Course Introduction",
+      "absolute_error_ms": 236760,
+      "matched_within_tolerance": false
+    },
+    {
+      "predicted_boundary_ms": 280000,
+      "nearest_reference_ms": 280000,
+      "nearest_reference_unit": "Course Introduction",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 356710,
+      "nearest_reference_ms": 356710,
+      "nearest_reference_unit": "Matrix-Vector Multiplication (Row View)",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 553040,
+      "nearest_reference_ms": 553040,
+      "nearest_reference_unit": "Matrix-Vector Multiplication (Column View)",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 694280,
+      "nearest_reference_ms": 694280,
+      "nearest_reference_unit": "Column Space",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 1082690,
+      "nearest_reference_ms": 1082690,
+      "nearest_reference_unit": "Rank and Independent Columns",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 1264140,
+      "nearest_reference_ms": 1264140,
+      "nearest_reference_unit": "Finding a Basis for the Column Space",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 1576400,
+      "nearest_reference_ms": 1576400,
+      "nearest_reference_unit": "Matrix Factorization A = CR",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 2143680,
+      "nearest_reference_ms": 2143680,
+      "nearest_reference_unit": "Row Space and Equality of Row and Column Rank",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 2255420,
+      "nearest_reference_ms": 2260680,
+      "nearest_reference_unit": "Random Sampling of a Matrix",
+      "absolute_error_ms": 5260,
+      "matched_within_tolerance": false
+    },
+    {
+      "predicted_boundary_ms": 2314130,
+      "nearest_reference_ms": 2314130,
+      "nearest_reference_unit": "Column Space Applications",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 2348490,
+      "nearest_reference_ms": 2348490,
+      "nearest_reference_unit": "Clarification of the A = CR Factorization",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 2433020,
+      "nearest_reference_ms": 2433020,
+      "nearest_reference_unit": "Alternative Matrix Factorization (CUR)",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 2798130,
+      "nearest_reference_ms": 2798130,
+      "nearest_reference_unit": "Matrix Multiplication: Row by Column",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    },
+    {
+      "predicted_boundary_ms": 2989300,
+      "nearest_reference_ms": 2989300,
+      "nearest_reference_unit": "Matrix Multiplication: Columns by Rows",
+      "absolute_error_ms": 0,
+      "matched_within_tolerance": true
+    }
+  ],
+  "unused_reference_boundaries": [
+    {
+      "time_ms": 2260680,
+      "after_unit": "Random Sampling of a Matrix"
+    },
+    {
+      "time_ms": 2740620,
+      "after_unit": "Course Information"
+    }
+  ],
+  "note": "Measures alignment of draft cuts with the nearest annotated teaching-unit boundary. Unused reference boundaries are not automatically errors because multiple teaching units may be merged into one clip."
+}

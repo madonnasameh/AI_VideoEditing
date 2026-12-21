@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_type": "probe_report",
+  "video_id": "lecture_001",
+  "created_at": "2026-12-09T01:41:22.280162+00:00",
+  "source": {
+    "original_filename": "video.mp4",
+    "stored_path": "evaluation/datasets/Lec01/video.mp4",
+    "file_size_bytes": 88741201,
+    "sha256": "57a5c38ca61733c7d33ac756af6b1cd576cbd615fa1422222cde53110b0d1de9",
+    "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+  },
+  "format": {
+    "duration_ms": 3134369,
+    "start_time_ms": 0,
+    "bit_rate": 226498,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "nb_streams": 2,
+    "is_vfr": null
+  },
+  "streams": [
+    {
+      "index": 0,
+      "codec_type": "video",
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "time_base": "1/30000",
+      "duration_ms": 3134365,
+      "bit_rate": 94318,
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "30000/1001",
+      "avg_frame_rate": "30000/1001",
+      "sample_rate": null,
+      "channels": null,
+      "channel_layout": null,
+      "language": "und",
+      "rotation_degrees": null
+    },
+    {
+      "index": 1,
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "time_base": "1/44100",
+      "duration_ms": 3134369,
+      "bit_rate": 127999,
+      "width": null,
+      "height": null,
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "sample_rate": 44100,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "language": "eng",
+      "rotation_degrees": null
+    }
+  ],
+  "has_video": true,
+  "has_audio": true,
+  "probe_status": "success",
+  "warnings": [
+    "VFR status was not determined during this probe normalization."
+  ],
+  "errors": [],
+  "tool": {
+    "name": "ffprobe",
+    "version": "ffprobe version 2026-12-07-git-8f9c584491-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  }
+}

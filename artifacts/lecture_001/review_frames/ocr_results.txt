@@ -1,0 +1,227 @@
+===========================================================================
+SLIDE 01
+Description: Row-based matrix-vector multiplication.
+Interval: 242540 - 356710 ms
+===========================================================================
+
+FRAME: slide_01_frame_1.jpg
+Timestamp: 244540 ms (244.54s)
+%!
+7
+
+FRAME: slide_01_frame_2.jpg
+Timestamp: 299625 ms (299.62s)
+ea a
+i = i Ie
+ii A
+
+FRAME: slide_01_frame_3.jpg
+Timestamp: 354710 ms (354.71s)
+2 4 |\t2\>
+inn ' A Odes produc, (Way
+Ss) a
+
+===========================================================================
+SLIDE 02
+Description: Column-based matrix-vector multiplication.
+Interval: 356710 - 553040 ms
+===========================================================================
+
+FRAME: slide_02_frame_1.jpg
+Timestamp: 358710 ms (358.71s)
+i 3
+
+FRAME: slide_02_frame_2.jpg
+Timestamp: 454875 ms (454.88s)
+4 1 ,
+5) TALE Hl
+ea aA
+~—> 3 t ase |
+; ~ , A v h
+> \ ~~ Time STE
+
+FRAME: slide_02_frame_3.jpg
+Timestamp: 551040 ms (551.04s)
+pA:
+*2\> 4%) |
+
+iH $7 tf ey
+
+4 Ochat produc,
+
+Bil a Ax -
+
+===========================================================================
+SLIDE 03
+Description: Column space.
+Interval: 553040 - 694280 ms
+===========================================================================
+
+FRAME: slide_03_frame_1.jpg
+Timestamp: 555040 ms (555.04s)
+‘ S| Xi |
+_—
+
+FRAME: slide_03_frame_2.jpg
+Timestamp: 623660 ms (623.66s)
+the \4
+p |! &
+2 7 Sale
+" oa see =C(A), |
+all AX ~ Ce Be =
+- — :
+
+FRAME: slide_03_frame_3.jpg
+Timestamp: 692280 ms (692.28s)
+ae
+ery av
+
+===========================================================================
+SLIDE 04
+Description: Rank, independent columns, and column-space basis.
+Interval: 694280 - 1264140 ms
+===========================================================================
+
+FRAME: slide_04_frame_1.jpg
+Timestamp: 696280 ms (696.28s)
+‘ | aa
+C(A)s Wee
+ea
+
+FRAME: slide_04_frame_2.jpg
+Timestamp: 979210 ms (979.21s)
+i)
+Wa
+jist | tara ss 2%,
+HH 27 nls E Wal
+cm AX Column Sere (7A)
+
+FRAME: slide_04_frame_3.jpg
+Timestamp: 1262140 ms (1262.14s)
+ae sj
+ar eo r2s oN |
+
+===========================================================================
+SLIDE 05
+Description: A = CR factorization.
+Interval: 1264140 - 1576400 ms
+===========================================================================
+
+FRAME: slide_05_frame_1.jpg
+Timestamp: 1266140 ms (1266.14s)
+\32 eee |
+E | ‘3 2 i \
+a et ss 7
+= Saaen ri28 a |
+
+FRAME: slide_05_frame_2.jpg
+Timestamp: 1420270 ms (1420.27s)
+| alles Vitis ay = oa ey
+rs qC | (U S|
+Sti \S 4
+NS
+| as re oo ni
+
+FRAME: slide_05_frame_3.jpg
+Timestamp: 1574400 ms (1574.40s)
+Sel 213 Cc iit oO 3
+} : e s 1 lz rs
+Golu
+
+===========================================================================
+SLIDE 06
+Description: Row space and equality of row rank and column rank.
+Interval: 1576400 - 2143680 ms
+===========================================================================
+
+FRAME: slide_06_frame_1.jpg
+Timestamp: 1578400 ms (1578.40s)
+bal —
+| | —_ —E= — rf
+Bul > | 2 2 {{{(O 4 |
+| 1 eaig) (ee
+Teen oa eae
+Pn a) A\
+a
+
+FRAME: slide_06_frame_2.jpg
+Timestamp: 1860040 ms (1860.04s)
+cin ts ag) al
+| i ON bbass
+LY ie : "aR = COVES
+an Wa re 7.
+d _ = E |
+
+FRAME: slide_06_frame_3.jpg
+Timestamp: 2141680 ms (2141.68s)
+- a ae ae i).
+= alaotsys ol pre C(A)s Lire fal
+
+===========================================================================
+SLIDE 07
+Description: CUR factorization.
+Interval: 2348490 - 2432120 ms
+===========================================================================
+
+FRAME: slide_07_frame_1.jpg
+Timestamp: 2350490 ms (2350.49s)
+ey ee NLT)
+s 112) \S F\\Oe)es
+
+FRAME: slide_07_frame_2.jpg
+Timestamp: 2390305 ms (2390.30s)
+UU! 0 | He 3 li 2p \
+7? |S 7\a/ 138) eeu’ Ax
+a
+"rang [80 Taka) hea “Wie
+
+FRAME: slide_07_frame_3.jpg
+Timestamp: 2430120 ms (2430.12s)
+——" A-CRERC IU
+1 Bigs WRC)
+
+===========================================================================
+SLIDE 08
+Description: Matrix multiplication using columns and rows.
+Interval: 2798130 - 2989300 ms
+===========================================================================
+
+FRAME: slide_08_frame_1.jpg
+Timestamp: 2800130 ms (2800.13s)
+a Cabal He
+
+FRAME: slide_08_frame_2.jpg
+Timestamp: 2893715 ms (2893.72s)
+_. ‘ob cum eb
+: @ les ‘oii
+
+FRAME: slide_08_frame_3.jpg
+Timestamp: 2987300 ms (2987.30s)
+{4 ae COG. ae
+l. I rs be (col a p)(own eae)
+
+===========================================================================
+SLIDE 09
+Description: Computational cost of matrix multiplication.
+Interval: 2989300 - 3123960 ms
+===========================================================================
+
+FRAME: slide_09_frame_1.jpg
+Timestamp: 2991300 ms (2991.30s)
+Cae Niall : Cea Says
+= [ [Lot products + Cbs k)
+_ xl ra (oat atp(own46) ATR |
+ns
+————— See
+
+FRAME: slide_09_frame_2.jpg
+Timestamp: 3056630 ms (3056.63s)
+2 rr FAL S-TE
+‘i): ae : Sali (qa, Foner
+foun) A ry) xan De (meg
+
+FRAME: slide_09_frame_3.jpg
+Timestamp: 3121960 ms (3121.96s)
+ad 5. —_
+Kea Says WFR ST
+A)(oun AR (SP toe mnP Muh

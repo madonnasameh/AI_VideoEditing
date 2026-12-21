@@ -1,0 +1,386 @@
+{
+  "report_title": "Phase 1 Evaluation Summary",
+  "video_id": "lecture_001",
+  "evaluation_stage": "preliminary_partial_evaluation",
+  "generated_at_utc": "2026-12-18T01:19:04.082269+00:00",
+  "source_duration_ms": 3134369,
+  "edit_plan_id": "lecture_001_annotation_based_v2",
+  "edit_plan_status": "draft",
+  "render_status": "not_rendered",
+  "metrics": {
+    "duration_error": {
+      "status": "evaluated",
+      "actual_duration_ms": 3134369,
+      "target_duration_ms": 3134369,
+      "absolute_error_ms": 0,
+      "relative_error_percent": 0.0
+    },
+    "decode_success": {
+      "status": "passed",
+      "return_code": 0,
+      "errors": []
+    },
+    "boundary_quality": {
+      "status": "evaluated",
+      "method": "teaching_unit_transition_alignment",
+      "evaluated_boundaries": 14,
+      "matched_boundaries": 14,
+      "unmatched_boundaries": 0,
+      "alignment_percent": 100.0,
+      "mean_boundary_error_ms": 0,
+      "unknown_units": []
+    },
+    "midword_cuts": {
+      "status": "evaluated",
+      "plan_id": "lecture_001_annotation_based_v2",
+      "total_clips": 16,
+      "total_cuts": 20,
+      "midword_cuts": 0,
+      "safe_cuts": 20,
+      "midword_cut_rate_percent": 0.0,
+      "details": []
+    },
+    "locked_content_retention": {
+      "status": "evaluated",
+      "plan_id": "lecture_001_annotation_based_v2",
+      "total_locked_segments": 7,
+      "total_locked_duration_ms": 2309070,
+      "preserved_duration_ms": 2309070,
+      "lost_duration_ms": 0,
+      "locked_content_retention_percent": 100.0,
+      "details": [
+        {
+          "segment": 1,
+          "locked_duration_ms": 337570,
+          "preserved_duration_ms": 337570,
+          "lost_duration_ms": 0,
+          "retention_percent": 100.0
+        },
+        {
+          "segment": 2,
+          "locked_duration_ms": 569860,
+          "preserved_duration_ms": 569860,
+          "lost_duration_ms": 0,
+          "retention_percent": 100.0
+        },
+        {
+          "segment": 3,
+          "locked_duration_ms": 879540,
+          "preserved_duration_ms": 879540,
+          "lost_duration_ms": 0,
+          "retention_percent": 100.0
+        },
+        {
+          "segment": 4,
+          "locked_duration_ms": 111740,
+          "preserved_duration_ms": 111740,
+          "lost_duration_ms": 0,
+          "retention_percent": 100.0
+        },
+        {
+          "segment": 5,
+          "locked_duration_ms": 84530,
+          "preserved_duration_ms": 84530,
+          "lost_duration_ms": 0,
+          "retention_percent": 100.0
+        },
+        {
+          "segment": 6,
+          "locked_duration_ms": 191170,
+          "preserved_duration_ms": 191170,
+          "lost_duration_ms": 0,
+          "retention_percent": 100.0
+        },
+        {
+          "segment": 7,
+          "locked_duration_ms": 134660,
+          "preserved_duration_ms": 134660,
+          "lost_duration_ms": 0,
+          "retention_percent": 100.0
+        }
+      ],
+      "note": "Temporal coverage estimate based on retained clip intervals; it does not verify semantic content."
+    },
+    "concept_recall": {
+      "status": "evaluated",
+      "total_concepts": 14,
+      "importance_weighted_confirmed_coverage_percent": 85.77,
+      "details": [
+        {
+          "concept": "Row-Based Matrix-Vector Multiplication",
+          "importance": 0.85,
+          "duration_ms": 114170,
+          "confirmed_keep_ms": 76710,
+          "shorten_uncertain_ms": 37460,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 67.19,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Column-Based Matrix-Vector Multiplication",
+          "importance": 1.0,
+          "duration_ms": 196330,
+          "confirmed_keep_ms": 196330,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Column Space",
+          "importance": 1.0,
+          "duration_ms": 141240,
+          "confirmed_keep_ms": 141240,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Rank and Linear Independence",
+          "importance": 1.0,
+          "duration_ms": 388410,
+          "confirmed_keep_ms": 388410,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Basis for the Column Space",
+          "importance": 1.0,
+          "duration_ms": 181450,
+          "confirmed_keep_ms": 181450,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "A = CR Factorization",
+          "importance": 1.0,
+          "duration_ms": 312260,
+          "confirmed_keep_ms": 312260,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Equality of Row Rank and Column Rank",
+          "importance": 1.0,
+          "duration_ms": 153890,
+          "confirmed_keep_ms": 153890,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Row Space and Transpose",
+          "importance": 1.0,
+          "duration_ms": 567280,
+          "confirmed_keep_ms": 567280,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Random Sampling Through Ax",
+          "importance": 0.8,
+          "duration_ms": 111740,
+          "confirmed_keep_ms": 0,
+          "shorten_uncertain_ms": 111740,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 0.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Column Space Under Matrix Products",
+          "importance": 0.75,
+          "duration_ms": 53450,
+          "confirmed_keep_ms": 0,
+          "shorten_uncertain_ms": 53450,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 0.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "CUR Factorization",
+          "importance": 0.85,
+          "duration_ms": 84530,
+          "confirmed_keep_ms": 84530,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Outer Products",
+          "importance": 1.0,
+          "duration_ms": 191170,
+          "confirmed_keep_ms": 191170,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Computational Complexity of Matrix Multiplication",
+          "importance": 0.8,
+          "duration_ms": 134660,
+          "confirmed_keep_ms": 134660,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        },
+        {
+          "concept": "Row-by-Column Matrix Multiplication",
+          "importance": 0.8,
+          "duration_ms": 57510,
+          "confirmed_keep_ms": 57510,
+          "shorten_uncertain_ms": 0,
+          "uncovered_ms": 0,
+          "confirmed_coverage_percent": 100.0,
+          "potential_coverage_percent": 100.0
+        }
+      ],
+      "note": "KEEP is treated as confirmed temporal coverage. SHORTEN is uncertain because retained subintervals are not specified. This is not semantic verification."
+    },
+    "prerequisite_violations": {
+      "video_id": "lecture_001",
+      "metric": "prerequisite_violations",
+      "status": "partially_evaluated",
+      "total_relationships": 8,
+      "evaluable_relationships": 3,
+      "not_evaluable_relationships": 5,
+      "violations": 0,
+      "potential_violations": 0,
+      "no_violations_detected": 3,
+      "details": [
+        {
+          "prerequisite": "Vectors",
+          "dependent": "Matrix-Vector Multiplication",
+          "prerequisite_status": "not_evaluable",
+          "dependent_status": "not_evaluable",
+          "result": "not_evaluable",
+          "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+        },
+        {
+          "prerequisite": "Matrices and Matrix Dimensions",
+          "dependent": "Matrix-Vector Multiplication",
+          "prerequisite_status": "not_evaluable",
+          "dependent_status": "not_evaluable",
+          "result": "not_evaluable",
+          "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+        },
+        {
+          "prerequisite": "Dot Products",
+          "dependent": "Matrix-Vector Multiplication (Row View)",
+          "prerequisite_status": "not_evaluable",
+          "dependent_status": "not_evaluable",
+          "result": "not_evaluable",
+          "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+        },
+        {
+          "prerequisite": "Linear Combinations",
+          "dependent": "Column Space",
+          "evidence_intervals": [
+            {
+              "start_ms": 384430,
+              "end_ms": 552540
+            }
+          ],
+          "dependent_interval": {
+            "start_ms": 553040,
+            "end_ms": 694280
+          },
+          "prerequisite_status": "confirmed_keep",
+          "dependent_status": "confirmed_keep",
+          "result": "no_violation_detected"
+        },
+        {
+          "prerequisite": "Linear Independence and Dependence",
+          "dependent": "Rank and Independent Columns",
+          "prerequisite_status": "not_evaluable",
+          "dependent_status": "not_evaluable",
+          "result": "not_evaluable",
+          "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+        },
+        {
+          "prerequisite": "Matrix Transpose",
+          "dependent": "Row Space",
+          "prerequisite_status": "not_evaluable",
+          "dependent_status": "not_evaluable",
+          "result": "not_evaluable",
+          "reason": "Missing verified prerequisite evidence interval or dependent concept interval."
+        },
+        {
+          "prerequisite": "Independent Columns and Column-Space Basis",
+          "dependent": "A = CR Factorization",
+          "evidence_intervals": [
+            {
+              "start_ms": 1082690,
+              "end_ms": 1264140
+            }
+          ],
+          "dependent_interval": {
+            "start_ms": 1264140,
+            "end_ms": 1576400
+          },
+          "prerequisite_status": "confirmed_keep",
+          "dependent_status": "confirmed_keep",
+          "result": "no_violation_detected"
+        },
+        {
+          "prerequisite": "Matrix Multiplication",
+          "dependent": "Outer Products",
+          "evidence_intervals": [
+            {
+              "start_ms": 2747100,
+              "end_ms": 2796770
+            }
+          ],
+          "dependent_interval": {
+            "start_ms": 2798130,
+            "end_ms": 2989300
+          },
+          "prerequisite_status": "confirmed_keep",
+          "dependent_status": "confirmed_keep",
+          "result": "no_violation_detected"
+        }
+      ],
+      "note": "Temporal preservation proxy only. Prerequisite evidence intervals are based on transcript review. SHORTEN intervals are uncertain because retained subintervals are not specified. This evaluator does not verify semantic preservation or actual learner knowledge."
+    }
+  },
+  "boundary_report_discrepancy": {
+    "canonical_report": "artifacts/lecture_001/boundary_quality_report.json",
+    "canonical_alignment_percent": 100.0,
+    "older_report": "evaluation/results/lecture_001_boundary_metrics.json",
+    "older_alignment_percent": 86.67,
+    "resolution": "The artifact report is used because it evaluates teaching-unit transition alignment for the current edit plan. The older results file is retained as a historical result and is not used as the current boundary score."
+  },
+  "limitations": [
+    "The target duration currently equals the original duration, so the 0% duration error does not demonstrate successful shortening.",
+    "Decode success was checked on the source video, not on a rendered output.",
+    "No final edited video has been rendered or evaluated.",
+    "SHORTEN clips do not yet specify exact retained subintervals, so their concept coverage remains uncertain.",
+    "Concept recall is based on temporal coverage and is not semantic verification.",
+    "Locked-content retention is a temporal coverage proxy, not semantic verification.",
+    "Prerequisite evaluation covers only relationships with sufficient timestamp evidence.",
+    "Five prerequisite relationships were not evaluable.",
+    "Boundary alignment measures temporal alignment with annotated teaching-unit transitions; it does not establish semantic boundary quality.",
+    "No inter-annotator agreement has been measured."
+  ],
+  "next_steps": [
+    "Specify retained subintervals for SHORTEN clips.",
+    "Define a realistic target duration for the edited video.",
+    "Render the edited video.",
+    "Evaluate the rendered output for duration, decoding, audio/video synchronization, and visual quality.",
+    "Perform semantic verification of concept retention and locked content.",
+    "Collect a second independent annotation to measure inter-annotator agreement.",
+    "Investigate the five prerequisite relationships that currently lack sufficient evidence."
+  ]
+}
