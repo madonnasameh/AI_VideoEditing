@@ -1,10 +1,4 @@
-"""Ingest a lecture video and generate its derived media (audio.wav, proxy.mp4, source_map.json).
 
-    python scripts/prepare_media.py lecture.mp4 --project demo
-    python scripts/prepare_media.py --project demo --video vid_<hex>      # reuse an already ingested video
-
-The result is cached: running it again prints the same paths without re-encoding.
-"""
 
 from __future__ import annotations
 

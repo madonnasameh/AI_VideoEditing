@@ -1,5 +1,268 @@
 {
   "$defs": {
+    "ASRSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "avg_logprob": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Avg Logprob"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chunk Id"
+        },
+        "compression_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compression Ratio"
+        },
+        "hallucination_suspected": {
+          "default": false,
+          "title": "Hallucination Suspected",
+          "type": "boolean"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "no_speech_prob": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "No Speech Prob"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/$defs/TimeRange"
+        },
+        "words": {
+          "items": {
+            "$ref": "#/$defs/ASRWord"
+          },
+          "title": "Words",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "time",
+        "text"
+      ],
+      "title": "ASRSegment",
+      "type": "object"
+    },
+    "ASRWord": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/$defs/TimeRange"
+        }
+      },
+      "required": [
+        "text",
+        "time"
+      ],
+      "title": "ASRWord",
+      "type": "object"
+    },
+    "AlignmentStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "aligned_word_count": {
+          "default": 0,
+          "title": "Aligned Word Count",
+          "type": "integer"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "aligned",
+            "partial",
+            "failed",
+            "skipped",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "suspicious_word_count": {
+          "default": 0,
+          "title": "Suspicious Word Count",
+          "type": "integer"
+        },
+        "total_word_count": {
+          "default": 0,
+          "title": "Total Word Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "AlignmentStatus",
+      "type": "object"
+    },
+    "FillerCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "detection_method": {
+          "title": "Detection Method",
+          "type": "string"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "non_lexical",
+            "repetition",
+            "discourse_marker"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "review_status": {
+          "default": "candidate",
+          "enum": [
+            "candidate",
+            "review_required",
+            "protected",
+            "rejected"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/$defs/TimeRange"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        }
+      },
+      "required": [
+        "id",
+        "time",
+        "kind",
+        "text",
+        "detection_method",
+        "explanation"
+      ],
+      "title": "FillerCandidate",
+      "type": "object"
+    },
     "ModelInfo": {
       "additionalProperties": false,
       "properties": {
@@ -17,6 +280,70 @@
         "version"
       ],
       "title": "ModelInfo",
+      "type": "object"
+    },
+    "ProcessingWarning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stage"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProcessingWarning",
+      "type": "object"
+    },
+    "ProtectedInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/$defs/TimeRange"
+        }
+      },
+      "required": [
+        "id",
+        "time",
+        "reason",
+        "source"
+      ],
+      "title": "ProtectedInterval",
       "type": "object"
     },
     "Segment": {
@@ -46,6 +373,17 @@
         "time": {
           "$ref": "#/$defs/TimeRange"
         },
+        "timestamp_source": {
+          "default": "unknown",
+          "enum": [
+            "asr",
+            "alignment",
+            "mixed",
+            "unknown"
+          ],
+          "title": "Timestamp Source",
+          "type": "string"
+        },
         "words": {
           "items": {
             "$ref": "#/$defs/Word"
@@ -63,6 +401,422 @@
         "words"
       ],
       "title": "Segment",
+      "type": "object"
+    },
+    "Sentence": {
+      "additionalProperties": false,
+      "properties": {
+        "boundary_reason": {
+          "title": "Boundary Reason",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "review_required": {
+          "default": false,
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/$defs/TimeRange"
+        },
+        "word_end_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Word End Index"
+        },
+        "word_start_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Word Start Index"
+        }
+      },
+      "required": [
+        "id",
+        "time",
+        "text",
+        "boundary_reason"
+      ],
+      "title": "Sentence",
+      "type": "object"
+    },
+    "SilenceCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "adjacent_word_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adjacent Word After"
+        },
+        "adjacent_word_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adjacent Word Before"
+        },
+        "alignment_quality": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alignment Quality"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "next_sentence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Sentence Id"
+        },
+        "original_time": {
+          "$ref": "#/$defs/TimeRange"
+        },
+        "previous_sentence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Sentence Id"
+        },
+        "proposed_time": {
+          "$ref": "#/$defs/TimeRange"
+        },
+        "protection_rules_triggered": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Protection Rules Triggered",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "review_status": {
+          "default": "candidate",
+          "enum": [
+            "candidate",
+            "review_required",
+            "protected"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        },
+        "vad_evidence": {
+          "title": "Vad Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "original_time",
+        "proposed_time",
+        "duration_ms",
+        "vad_evidence",
+        "reason"
+      ],
+      "title": "SilenceCandidate",
+      "type": "object"
+    },
+    "SpeechAudioMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "channels": {
+          "default": 1,
+          "title": "Channels",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "normalized_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Path"
+        },
+        "sample_format": {
+          "default": "pcm_s16le",
+          "title": "Sample Format",
+          "type": "string"
+        },
+        "sample_rate_hz": {
+          "default": 16000,
+          "title": "Sample Rate Hz",
+          "type": "integer"
+        },
+        "source_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Path"
+        }
+      },
+      "title": "SpeechAudioMetadata",
+      "type": "object"
+    },
+    "SpeechProcessingInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "alignment_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alignment Model"
+        },
+        "asr_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asr Model"
+        },
+        "config": {
+          "additionalProperties": true,
+          "title": "Config",
+          "type": "object"
+        },
+        "sentence_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sentence Model"
+        },
+        "timestamp_source_policy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp Source Policy"
+        },
+        "vad_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vad Model"
+        }
+      },
+      "title": "SpeechProcessingInfo",
+      "type": "object"
+    },
+    "SpeechStatistics": {
+      "additionalProperties": false,
+      "properties": {
+        "aligned_word_count": {
+          "default": 0,
+          "title": "Aligned Word Count",
+          "type": "integer"
+        },
+        "asr_segment_count": {
+          "default": 0,
+          "title": "Asr Segment Count",
+          "type": "integer"
+        },
+        "chunk_count": {
+          "default": 0,
+          "title": "Chunk Count",
+          "type": "integer"
+        },
+        "discourse_marker_count": {
+          "default": 0,
+          "title": "Discourse Marker Count",
+          "type": "integer"
+        },
+        "filler_candidate_count": {
+          "default": 0,
+          "title": "Filler Candidate Count",
+          "type": "integer"
+        },
+        "protected_candidate_count": {
+          "default": 0,
+          "title": "Protected Candidate Count",
+          "type": "integer"
+        },
+        "repetition_candidate_count": {
+          "default": 0,
+          "title": "Repetition Candidate Count",
+          "type": "integer"
+        },
+        "sentence_count": {
+          "default": 0,
+          "title": "Sentence Count",
+          "type": "integer"
+        },
+        "silence_candidate_count": {
+          "default": 0,
+          "title": "Silence Candidate Count",
+          "type": "integer"
+        },
+        "silence_duration_ms": {
+          "default": 0,
+          "title": "Silence Duration Ms",
+          "type": "integer"
+        },
+        "source_duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Duration Ms"
+        },
+        "speech_duration_ms": {
+          "default": 0,
+          "title": "Speech Duration Ms",
+          "type": "integer"
+        },
+        "word_count": {
+          "default": 0,
+          "title": "Word Count",
+          "type": "integer"
+        }
+      },
+      "title": "SpeechStatistics",
       "type": "object"
     },
     "TimeRange": {
@@ -120,12 +874,73 @@
       "title": "TimeRange",
       "type": "object"
     },
-    "Word": {
+    "VadInterval": {
       "additionalProperties": false,
       "properties": {
         "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "speech",
+            "silence"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "raw_time": {
+          "$ref": "#/$defs/TimeRange"
+        },
+        "time": {
+          "$ref": "#/$defs/TimeRange"
+        }
+      },
+      "required": [
+        "id",
+        "time",
+        "raw_time",
+        "label"
+      ],
+      "title": "VadInterval",
+      "type": "object"
+    },
+    "Word": {
+      "additionalProperties": false,
+      "properties": {
+        "alignment_status": {
+          "default": "aligned",
+          "enum": [
+            "aligned",
+            "approximate",
+            "missing",
+            "suspicious"
+          ],
+          "title": "Alignment Status",
+          "type": "string"
+        },
+        "confidence": {
           "title": "Confidence",
           "type": "number"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
         },
         "lang": {
           "enum": [
@@ -142,6 +957,17 @@
         },
         "time": {
           "$ref": "#/$defs/TimeRange"
+        },
+        "timestamp_source": {
+          "default": "unknown",
+          "enum": [
+            "asr",
+            "alignment",
+            "interpolated",
+            "unknown"
+          ],
+          "title": "Timestamp Source",
+          "type": "string"
         }
       },
       "required": [
@@ -156,6 +982,49 @@
   },
   "additionalProperties": false,
   "properties": {
+    "alignment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AlignmentStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "asr_segments": {
+      "items": {
+        "$ref": "#/$defs/ASRSegment"
+      },
+      "title": "Asr Segments",
+      "type": "array"
+    },
+    "audio": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SpeechAudioMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "discourse_marker_flags": {
+      "items": {
+        "$ref": "#/$defs/FillerCandidate"
+      },
+      "title": "Discourse Marker Flags",
+      "type": "array"
+    },
+    "filler_candidates": {
+      "items": {
+        "$ref": "#/$defs/FillerCandidate"
+      },
+      "title": "Filler Candidates",
+      "type": "array"
+    },
     "language": {
       "enum": [
         "ar",
@@ -169,11 +1038,104 @@
     "model": {
       "$ref": "#/$defs/ModelInfo"
     },
+    "processing": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SpeechProcessingInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "protected_intervals": {
+      "items": {
+        "$ref": "#/$defs/ProtectedInterval"
+      },
+      "title": "Protected Intervals",
+      "type": "array"
+    },
+    "repetition_candidates": {
+      "items": {
+        "$ref": "#/$defs/FillerCandidate"
+      },
+      "title": "Repetition Candidates",
+      "type": "array"
+    },
     "segments": {
       "items": {
         "$ref": "#/$defs/Segment"
       },
       "title": "Segments",
+      "type": "array"
+    },
+    "sentences": {
+      "items": {
+        "$ref": "#/$defs/Sentence"
+      },
+      "title": "Sentences",
+      "type": "array"
+    },
+    "silence_candidates": {
+      "items": {
+        "$ref": "#/$defs/SilenceCandidate"
+      },
+      "title": "Silence Candidates",
+      "type": "array"
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Id"
+    },
+    "statistics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SpeechStatistics"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "status": {
+      "default": "ok",
+      "enum": [
+        "ok",
+        "partial",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "vad_silence_intervals": {
+      "items": {
+        "$ref": "#/$defs/VadInterval"
+      },
+      "title": "Vad Silence Intervals",
+      "type": "array"
+    },
+    "vad_speech_intervals": {
+      "items": {
+        "$ref": "#/$defs/VadInterval"
+      },
+      "title": "Vad Speech Intervals",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/ProcessingWarning"
+      },
+      "title": "Warnings",
       "type": "array"
     }
   },

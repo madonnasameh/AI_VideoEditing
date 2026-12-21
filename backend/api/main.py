@@ -19,10 +19,12 @@ from backend.core.manifest import load_manifest
 from backend.database import db
 from backend.services.projects import create_project, get_project, load_project_config
 from backend.workers.dummy_stages import register_dummy_stages
-from backend.workers.runner import StageRunner
+from backend.workers.runner import StageRunner, register_stage
+from backend.workers.stages.speech import run as run_speech_stage
 
 PIPELINE_FILES = {
     "dummy": "dummy.yaml",
+    "speech": "speech.yaml",
     "lecture-edit": "lecture-edit.yaml",
 }
 
@@ -38,8 +40,13 @@ class ApproveRequest(BaseModel):
     by: str | None = None
 
 
-def create_app(data_dir: str | Path | None = None) -> FastAPI:
+def _register_stages() -> None:
     register_dummy_stages()
+    register_stage("speech", run_speech_stage, impl_version="speech-v1")
+
+
+def create_app(data_dir: str | Path | None = None) -> FastAPI:
+    _register_stages()
     app = FastAPI(title="AI Lecture Editor")
 
     def base_dir() -> Path:

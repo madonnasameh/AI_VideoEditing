@@ -7,10 +7,12 @@ from backend.core.manifest import load_manifest
 from backend.database import db
 from backend.services.projects import create_project, get_project
 from backend.workers.dummy_stages import register_dummy_stages
-from backend.workers.runner import StageRunner
+from backend.workers.runner import StageRunner, register_stage
+from backend.workers.stages.speech import run as run_speech_stage
 
 PIPELINE_FILES = {
     "dummy": "dummy.yaml",
+    "speech": "speech.yaml",
     "lecture-edit": "lecture-edit.yaml",
 }
 
@@ -37,8 +39,13 @@ def _open():
     return data_dir, db.initialize(db.connect(data_dir / "editor.db"))
 
 
-def _cmd_new(args) -> int:
+def _register_stages() -> None:
     register_dummy_stages()
+    register_stage("speech", run_speech_stage, impl_version="speech-v1")
+
+
+def _cmd_new(args) -> int:
+    _register_stages()
     data_dir, conn = _open()
     try:
         project = create_project(conn, data_dir, args.name, args.pipeline, {})
@@ -49,7 +56,7 @@ def _cmd_new(args) -> int:
 
 
 def _cmd_run(args) -> int:
-    register_dummy_stages()
+    _register_stages()
     data_dir, conn = _open()
     try:
         row = get_project(conn, args.project_id)
@@ -94,7 +101,7 @@ def _cmd_status(args) -> int:
 
 
 def _cmd_approve(args) -> int:
-    register_dummy_stages()
+    _register_stages()
     data_dir, conn = _open()
     try:
         row = get_project(conn, args.project_id)

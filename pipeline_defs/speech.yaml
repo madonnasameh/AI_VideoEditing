@@ -1,0 +1,12 @@
+name: speech
+stages:
+  - id: speech
+    description: Analyze lecture speech into a structured transcript (Phase 4).
+    inputs: []
+    outputs: [transcript]
+    tools: [ffmpeg, whisper]
+    validation: [language_allowed, segment_ids_unique, word_times_inside_segments]
+    requires_approval: false
+    max_revisions: 2
+    timeout_seconds: 1800
+    cache_key_fields: [model_version, language, silence_threshold_ms]

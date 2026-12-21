@@ -21,3 +21,9 @@ projects/*
 !projects/.gitkeep
 evaluation/datasets/*/*
 !evaluation/datasets/*/.gitkeep
+
+# Phase 4 local env/caches (project-local, do not commit)
+.venv312/
+.venv-speech*/
+.cache/
+.models/

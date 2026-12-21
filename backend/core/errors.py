@@ -34,6 +34,10 @@ class StageTimeout(EditorError):
     pass
 
 
+class StageInputError(EditorError):
+    """Raised when a stage is missing required inputs or configuration."""
+
+
 class StageNotImplemented(EditorError):
     pass
 
