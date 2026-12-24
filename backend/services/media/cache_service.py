@@ -212,9 +212,12 @@ class CachedMediaService:
         )
 
     def verify_original(
-        self, project_id: str, video_id: str, *, deep: bool = False
+        self, project_id: str, video_id: str, *, deep: bool = True
     ) -> VideoRecord:
-        """Check the immutable original against its record. ``deep`` re-hashes the whole file.
+        """Check the immutable original against its record by re-hashing the whole file.
+
+        ``deep=False`` compares only the file size. It is cheap but misses any change that keeps the size,
+        so never rely on it before rendering.
 
         Raises :class:`SourceModified`. A changed original is never "stale": it is corruption or tampering
         and must not silently lead to derived media for different content under the same video id."""

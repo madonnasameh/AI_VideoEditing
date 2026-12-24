@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import os
 import shutil
+import stat
 import subprocess
 from pathlib import Path
 
 import pytest
 
 from backend.services.media.consumer import MediaHandle, MediaWorkspace
-from backend.services.media.errors import IngestError, InvalidIdentifier
+from backend.services.media.errors import IngestError, InvalidIdentifier, SourceModified, VideoNotFound
 
 pytestmark = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
 
@@ -111,6 +114,81 @@ def test_original_is_untouched(workspace: MediaWorkspace, clip: Path) -> None:
     before = clip.read_bytes()
     workspace.media("demo", workspace.ingest_file("demo", clip))
     assert clip.read_bytes() == before
+
+
+# ---- the original, for rendering ----------------------------------------------------------------------
+def _ingest(workspace: MediaWorkspace, clip: Path) -> tuple[str, str, Path]:
+    """Returns ``(video_id, sha256, path of the stored original)``."""
+    video_id = workspace.ingest_file("demo", clip)
+    record = workspace.store.read_record("demo", video_id)
+    return video_id, record.sha256, workspace.cache.original_path(record)
+
+
+def _flip_one_bit(path: Path) -> None:
+    """Change one bit in the middle and restore the modification time and the read-only flag."""
+    before = path.stat()
+    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)
+    with path.open("r+b") as handle:
+        handle.seek(before.st_size // 2)
+        byte = handle.read(1)[0]
+        handle.seek(before.st_size // 2)
+        handle.write(bytes([byte ^ 1]))
+    os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
+    os.chmod(path, stat.S_IREAD)
+    after = path.stat()
+    assert (after.st_size, after.st_mtime_ns) == (before.st_size, before.st_mtime_ns)
+
+
+def test_media_gives_the_path_of_the_original(workspace: MediaWorkspace, clip: Path) -> None:
+    video_id, sha256, original = _ingest(workspace, clip)
+    media = workspace.media("demo", video_id)
+    assert media.original_path == original
+    assert hashlib.sha256(media.original_path.read_bytes()).hexdigest() == sha256
+
+
+def test_handles_built_without_original_path_still_work() -> None:
+    assert _handle().original_path is None
+
+
+def test_intact_original_is_returned_without_deriving(workspace: MediaWorkspace, clip: Path) -> None:
+    video_id, sha256, original = _ingest(workspace, clip)
+    assert workspace.verify_original_for_render("demo", video_id, expected_sha256=sha256) == original
+    assert not workspace.store.derived_dir("demo", video_id).exists()
+
+
+def test_one_flipped_bit_is_rejected_before_any_render_starts(workspace: MediaWorkspace, clip: Path) -> None:
+    video_id, sha256, original = _ingest(workspace, clip)
+    _flip_one_bit(original)
+    rendered: list[Path] = []
+    with pytest.raises(SourceModified):
+        # Stand-in for the renderer; the real one gets the same test in Phase 3.
+        rendered.append(workspace.verify_original_for_render("demo", video_id, expected_sha256=sha256))
+    assert rendered == []
+
+
+def test_verify_original_hashes_by_default(workspace: MediaWorkspace, clip: Path) -> None:
+    video_id, _, original = _ingest(workspace, clip)
+    workspace.cache.verify_original("demo", video_id)
+    _flip_one_bit(original)
+    workspace.cache.verify_original("demo", video_id, deep=False)  # size only: cannot see the change
+    with pytest.raises(SourceModified):
+        workspace.cache.verify_original("demo", video_id)
+
+
+def test_edit_plan_for_another_source_is_rejected(workspace: MediaWorkspace, clip: Path) -> None:
+    video_id, _, _ = _ingest(workspace, clip)
+    with pytest.raises(SourceModified):
+        workspace.verify_original_for_render("demo", video_id, expected_sha256="0" * 64)
+
+
+def test_missing_original_and_unknown_video_are_rejected(workspace: MediaWorkspace, clip: Path) -> None:
+    video_id, sha256, original = _ingest(workspace, clip)
+    os.chmod(original, stat.S_IRUSR | stat.S_IWUSR)
+    original.unlink()
+    with pytest.raises(SourceModified):
+        workspace.verify_original_for_render("demo", video_id, expected_sha256=sha256)
+    with pytest.raises(VideoNotFound):
+        workspace.verify_original_for_render("demo", "vid_" + "0" * 32, expected_sha256=sha256)
 
 
 def _handle(**overrides: float) -> MediaHandle:

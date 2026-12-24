@@ -21,7 +21,15 @@ media = ws.media("demo", video_id)               # blocking; use asyncio.to_thre
 ```
 `MediaHandle` fields: `audio_path`, `proxy_path`, `source_duration_ms`, `audio_offset_ms`,
 `proxy_video_offset_ms`, `proxy_width/height`, `scale_x/scale_y`, `frame_timing_preserved`,
-`cache_key_digest`, `reused`.
+`cache_key_digest`, `reused`, `original_path`.
+
+### Rendering from the original
+Having `original_path` does not mean the file was checked. Before every render, call:
+```python
+original = ws.verify_original_for_render("demo", video_id, expected_sha256=edit_plan.source_sha256)
+```
+It re-hashes the whole file and raises `SourceModified` if the file changed or the edit plan belongs to
+another source. It does not generate any media. Never write to the original or into its folder.
 
 ## 3. Timestamps (the part that is easy to get wrong)
 All application times are **integer milliseconds on the source (original video) timeline**.
@@ -49,7 +57,7 @@ so your results are invalidated automatically. See `docs/media-cache.md` section
 | other `IngestError` | rejected/corrupt media, tool timeout, storage | read `.code` and `.public_message` |
 
 ## 6. Rules
-- Get files only through `MediaWorkspace.media()`. Never read `derived/` or `metadata.json` directly.
+- Get files only through `MediaWorkspace.media()` or, to render, `verify_original_for_render()`. Never read `derived/` or `metadata.json` directly.
 - Never write into `derived/`. Never delete lock files. Never edit manifests by hand.
 - First call on a new lecture runs FFmpeg (CPU heavy). Limit concurrent first calls.
 - Known limits: single video stream; first selected audio stream only; tested on Linux/Python 3.13/FFmpeg 6.1.1,

@@ -24,7 +24,7 @@ from pathlib import Path
 from backend.services.media.cache_config import CacheConfig
 from backend.services.media.cache_service import CachedDerived, CachedMediaService
 from backend.services.media.config import DeriveConfig, IngestConfig
-from backend.services.media.errors import IngestError
+from backend.services.media.errors import IngestError, SourceModified
 from backend.services.media.models import VideoRecord
 from backend.services.media.safety import validate_project_id
 from backend.services.media.service import MediaIngestService
@@ -60,6 +60,9 @@ class MediaHandle:
     """Digest of the derive cache entry. Use as ``upstream={"derive": digest}`` in your own cache keys."""
     reused: bool
     """``True`` if the entry came from the cache, ``False`` if this call generated it."""
+    original_path: Path | None = None
+    """The immutable original. Read-only, and **not** verified by having this path: a renderer must call
+    :meth:`MediaWorkspace.verify_original_for_render` instead. ``None`` only in hand-built handles."""
 
     # ---- time conversion -------------------------------------------------------------------------------
     def wav_ms_to_source_ms(self, wav_ms: int) -> int:
@@ -91,7 +94,9 @@ def _check_ms(value: int) -> int:
     return value
 
 
-def handle_from_derived(project_id: str, video_id: str, derived: CachedDerived) -> MediaHandle:
+def handle_from_derived(
+    project_id: str, video_id: str, derived: CachedDerived, *, original_path: Path | None = None
+) -> MediaHandle:
     """Build a :class:`MediaHandle` from a service result."""
     sm = derived.source_map
     ft = sm.frame_timing
@@ -110,6 +115,7 @@ def handle_from_derived(project_id: str, video_id: str, derived: CachedDerived) 
         frame_timing_preserved=None if ft is None else ft.preserved,
         cache_key_digest=derived.key_digest,
         reused=derived.hit,
+        original_path=original_path,
     )
 
 
@@ -179,7 +185,25 @@ class MediaWorkspace:
         :class:`IngestError`.
         """
         derived = self.cache.derived(project_id, video_id, regenerate=regenerate)
-        return handle_from_derived(project_id, video_id, derived)
+        original = self.cache.original_path(self.store.read_record(project_id, video_id))
+        return handle_from_derived(project_id, video_id, derived, original_path=original)
+
+    # ---- original media --------------------------------------------------------------------------------------
+    def verify_original_for_render(
+        self, project_id: str, video_id: str, *, expected_sha256: str
+    ) -> Path:
+        """Path of the original, returned only after its content has been checked. Call before every render.
+
+        ``expected_sha256`` is the ``source_sha256`` of the edit plan. It must match the stored video, and the
+        whole file is re-hashed. Blocking: takes seconds for a file of several GB. Generates no derived media.
+
+        Raises ``SourceModified`` (fatal, do not render) or another :class:`IngestError`. The file could still
+        change after this returns, so a renderer should compare its size and modification time when it ends.
+        """
+        record = self.store.read_record(project_id, video_id)
+        if record.sha256 != expected_sha256:
+            raise SourceModified(detail="the edit plan was made for a different source file")
+        return self.cache.original_path(self.cache.verify_original(project_id, video_id, deep=True))
 
 
 __all__ = ["IngestError", "MediaHandle", "MediaWorkspace", "handle_from_derived"]
