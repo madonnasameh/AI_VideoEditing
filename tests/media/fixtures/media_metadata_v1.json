@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "source_id": "vid_589dce3486714c1aac11e99ddf2e7304",
+  "created_at": "2026-12-24T14:15:16.865884Z",
+  "source": {
+    "schema_version": 3,
+    "source_id": "vid_589dce3486714c1aac11e99ddf2e7304",
+    "file_name": "late_audio.mkv",
+    "sha256": "68e4dba3c55522fa77bdf5965c64ace45c5734df5e791dc419221d2a12040b00",
+    "size_bytes": 221138,
+    "format_size_bytes": 221138,
+    "duration_ms": 6000,
+    "container": "matroska,webm",
+    "container_class": "matroska",
+    "container_start_time_ms": 0,
+    "bit_rate": 294850,
+    "format_gaps": {
+      "unavailable": [],
+      "invalid": []
+    },
+    "video_streams": [
+      {
+        "index": 0,
+        "codec": "h264",
+        "profile": "High",
+        "width": 320,
+        "height": 180,
+        "pixel_format": "yuv420p",
+        "real_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/1000",
+        "start_presentation": 0,
+        "start_time_ms": 0,
+        "duration_presentation": null,
+        "duration_ms": 6000,
+        "duration_source": "CONTAINER_TAG",
+        "nb_frames": null,
+        "bit_rate": null,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "16:9",
+        "rotation": 0,
+        "is_vfr": false,
+        "vfr_basis": "PACKET_SAMPLE_REGULAR",
+        "packet_timing": {
+          "packets_read": 180,
+          "intervals": 179,
+          "median_interval_pts": 33,
+          "min_interval_pts": 33,
+          "max_interval_pts": 34,
+          "tolerance_pts": 4,
+          "irregular_intervals": 0,
+          "trimmed_tail_packets": 0
+        },
+        "gaps": {
+          "unavailable": [
+            "duration_ts",
+            "duration",
+            "nb_frames",
+            "bit_rate"
+          ],
+          "invalid": []
+        }
+      }
+    ],
+    "audio_streams": [
+      {
+        "index": 1,
+        "codec": "aac",
+        "profile": "LC",
+        "sample_rate": 48000,
+        "channels": 1,
+        "channel_layout": "mono",
+        "bit_rate": null,
+        "time_base": "1/1000",
+        "start_presentation": 1500,
+        "start_time_ms": 1500,
+        "duration_presentation": null,
+        "duration_ms": 5521,
+        "duration_source": "CONTAINER_TAG",
+        "language": null,
+        "is_default": false,
+        "is_auxiliary": false,
+        "gaps": {
+          "unavailable": [
+            "duration_ts",
+            "duration",
+            "bit_rate"
+          ],
+          "invalid": []
+        }
+      }
+    ],
+    "selected_video_index": 0,
+    "selected_audio_index": 1,
+    "audio_selection": {
+      "selected_index": 1,
+      "reason": "ONLY_AUDIO_STREAM",
+      "candidate_indices": [
+        1
+      ],
+      "considered_indices": [
+        1
+      ]
+    },
+    "ignored_streams": [],
+    "ffprobe_version": "9.1-full_build-www.gyan.dev",
+    "warnings": [
+      {
+        "code": "AUDIO_VIDEO_START_OFFSET",
+        "message": "audio starts 1500 ms after video"
+      }
+    ]
+  },
+  "processing": {
+    "ffmpeg_version": "9.1-full_build-www.gyan.dev",
+    "ffprobe_version": "9.1-full_build-www.gyan.dev",
+    "strict_decode": true,
+    "audio": {
+      "source_stream_index": 1,
+      "selection_reason": "ONLY_AUDIO_STREAM",
+      "codec": "pcm_s16le",
+      "sample_rate": 16000,
+      "channels": 1
+    },
+    "proxy": {
+      "source_stream_index": 0,
+      "source_display_width": 320,
+      "source_display_height": 180,
+      "rotation_applied": 0,
+      "video_codec": "libx264",
+      "preset": "veryfast",
+      "crf": 23,
+      "pixel_format": "yuv420p",
+      "max_height": 720,
+      "video_filter": "scale=320:180:flags=bicubic,setsar=1,format=yuv420p",
+      "frame_timing": "PASSTHROUGH",
+      "keyframe_interval_s": 2.0,
+      "faststart": true,
+      "audio_source_stream_index": 1,
+      "audio_codec": "aac",
+      "audio_channels": 1,
+      "audio_sample_rate": 48000,
+      "audio_bitrate_bps": 96000
+    }
+  },
+  "audio": {
+    "file_name": "audio.wav",
+    "size_bytes": 128078,
+    "sha256": "5c339aa61d64b0e9b495ceb30e80523d5a278874327f60d9f5363d480cc5a3a3",
+    "codec": "pcm_s16le",
+    "sample_format": "s16",
+    "sample_rate": 16000,
+    "channels": 1,
+    "duration_ms": 4000,
+    "duration_samples": 64000,
+    "time_base": "1/16000"
+  },
+  "proxy": {
+    "file_name": "proxy.mp4",
+    "size_bytes": 237352,
+    "sha256": "b703677fb281e665bf7ce7b1b651ee714ec23f9dd0291c0a64179e510a58c15d",
+    "video_codec": "h264",
+    "profile": "High",
+    "width": 320,
+    "height": 180,
+    "pixel_format": "yuv420p",
+    "sample_aspect_ratio": "1:1",
+    "display_aspect_ratio": "16:9",
+    "real_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "time_base": "1/15360",
+    "nb_frames": 180,
+    "start_presentation": 0,
+    "start_time_ms": 0,
+    "duration_ms": 6000,
+    "faststart": true,
+    "audio": {
+      "stream_index": 1,
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 1,
+      "start_time_ms": 1479,
+      "duration_ms": 4032
+    }
+  },
+  "warnings": []
+}

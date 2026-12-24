@@ -189,6 +189,17 @@
           "default": null,
           "title": "Language"
         },
+        "packet_scan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PacketScan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "profile": {
           "anyOf": [
             {
@@ -602,7 +613,8 @@
       "description": "Where a stream duration came from. Container tags are writer-supplied and weaker evidence.",
       "enum": [
         "STREAM",
-        "CONTAINER_TAG"
+        "CONTAINER_TAG",
+        "PACKET_SCAN"
       ],
       "title": "DurationSource",
       "type": "string"
@@ -728,6 +740,71 @@
       "title": "MetadataGaps",
       "type": "object"
     },
+    "PacketScan": {
+      "additionalProperties": false,
+      "description": "Facts measured from every packet of a stream, without decoding. PTS are in ``time_base`` units.\n\nPackets that the container marks as discarded (such as AAC priming in MP4) are counted in\n``packets_read`` and otherwise ignored.",
+      "properties": {
+        "end_pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Pts"
+        },
+        "end_time_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Time Ms"
+        },
+        "first_pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Pts"
+        },
+        "max_gap_pts": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Gap Pts"
+        },
+        "packets_read": {
+          "minimum": 0,
+          "title": "Packets Read",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "packets_read"
+      ],
+      "title": "PacketScan",
+      "type": "object"
+    },
     "PacketTimingSample": {
       "additionalProperties": false,
       "description": "Presentation-timestamp intervals measured on the first packets of a video stream.\n\nIntervals are in the stream's own ``time_base`` units (not milliseconds). Covers only the sampled\nwindow at the start of the file; it is evidence, not a full timeline (see the source map task).",
@@ -806,7 +883,7 @@
     },
     "ProbeReport": {
       "additionalProperties": false,
-      "description": "Complete technical inspection report for an uploaded media file (the ``probe_report`` artifact).\nVersion 3 adds profile, frame count, aspect ratio, channel layout, per-field gaps, VFR evidence,\nexplicit audio selection, ignored streams, and the ffprobe version. ``duration_ms`` and the other\n``*_ms`` fields are rounded half-up from the source timing, which is kept beside them.",
+      "description": "Complete technical inspection report for an uploaded media file (the ``probe_report`` artifact).\nVersion 3 adds profile, frame count, aspect ratio, channel layout, per-field gaps, VFR evidence,\nexplicit audio selection, ignored streams, and the ffprobe version. Version 4 adds ``packet_scan``\n(decision 0014); version 3 files can still be read. ``duration_ms`` and the other\n``*_ms`` fields are rounded half-up from the source timing, which is kept beside them.",
       "properties": {
         "audio_selection": {
           "anyOf": [
@@ -903,8 +980,11 @@
           "type": "array"
         },
         "schema_version": {
-          "const": 3,
-          "default": 3,
+          "default": 4,
+          "enum": [
+            3,
+            4
+          ],
           "title": "Schema Version",
           "type": "integer"
         },
@@ -1174,16 +1254,115 @@
       "type": "object"
     },
     "VfrBasis": {
-      "description": "What evidence backs ``VideoStreamInfo.is_vfr``. A ``False`` is never proof of constant frame rate.",
+      "description": "What evidence backs ``VideoStreamInfo.is_vfr``. A ``False`` proves a constant frame rate only with\n``PACKET_SCAN_REGULAR``.",
       "enum": [
         "RATE_MISMATCH",
         "PACKET_SAMPLE_IRREGULAR",
         "PACKET_SAMPLE_REGULAR",
+        "PACKET_SCAN_IRREGULAR",
+        "PACKET_SCAN_REGULAR",
         "RATE_METADATA_ONLY",
         "INSUFFICIENT_DATA"
       ],
       "title": "VfrBasis",
       "type": "string"
+    },
+    "VideoPacketScan": {
+      "additionalProperties": false,
+      "properties": {
+        "end_pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Pts"
+        },
+        "end_time_ms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Time Ms"
+        },
+        "first_pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Pts"
+        },
+        "is_vfr": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Vfr"
+        },
+        "keyframe_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Keyframe Count",
+          "type": "integer"
+        },
+        "keyframe_pts": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Keyframe Pts"
+        },
+        "max_gap_pts": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Gap Pts"
+        },
+        "packets_read": {
+          "minimum": 0,
+          "title": "Packets Read",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "packets_read"
+      ],
+      "title": "VideoPacketScan",
+      "type": "object"
     },
     "VideoStreamInfo": {
       "additionalProperties": false,
@@ -1305,6 +1484,17 @@
           ],
           "default": null,
           "title": "Nb Frames"
+        },
+        "packet_scan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VideoPacketScan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "packet_timing": {
           "anyOf": [
@@ -1432,7 +1622,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "``derived/metadata.json``: original media metadata, the processing used and what was produced.",
+  "description": "``derived/metadata.json``: original media metadata, the processing used and what was produced.\n\nVersion 2 embeds a version 4 probe report. Version 1 files can still be read.",
   "properties": {
     "audio": {
       "$ref": "#/$defs/DerivedAudio"
@@ -1449,8 +1639,11 @@
       "$ref": "#/$defs/DerivedProxy"
     },
     "schema_version": {
-      "const": 1,
-      "default": 1,
+      "default": 2,
+      "enum": [
+        1,
+        2
+      ],
       "title": "Schema Version",
       "type": "integer"
     },

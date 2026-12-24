@@ -15,6 +15,7 @@ from __future__ import annotations
 import math
 import re
 import statistics
+from array import array
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from decimal import ROUND_FLOOR, Decimal
@@ -30,8 +31,10 @@ from backend.services.media.models import (
     InvalidField,
     MediaWarning,
     MetadataGaps,
+    PacketScan,
     PacketTimingSample,
     VfrBasis,
+    VideoPacketScan,
     VideoStreamInfo,
 )
 
@@ -327,7 +330,7 @@ def assess_vfr(
 
     Conservative by design: either signal alone flags VFR, because a false alarm only costs extra
     care downstream while a missed VFR file breaks time mapping. ``False`` never proves the whole
-    file is constant frame rate (the sample covers only the start; the source map task scans all packets).
+    file is constant frame rate (the sample covers only the start; :func:`apply_video_scan` covers it all).
     A known false alarm: PAFF-interlaced content can report a base rate of twice the average.
     """
     if (
@@ -390,6 +393,129 @@ def analyze_packet_pts(
         irregular_intervals=irregular,
         trimmed_tail_packets=trimmed,
     )
+
+
+# ---- full packet scan -------------------------------------------------------------------
+@dataclass
+class PacketTally:
+    """What is collected for one stream while its packets stream by. PTS are in decode order."""
+
+    packets_read: int = 0
+    pts: array[int] = field(default_factory=lambda: array("q"))
+    keyframes: array[int] = field(default_factory=lambda: array("q"))
+    known_end: int | None = None  # largest PTS + duration over packets that state a duration
+    open_pts: int | None = None  # largest PTS over packets that state none
+
+
+def tally_packet_line(line: bytes, tallies: Mapping[int, PacketTally]) -> None:
+    """Add one line of ``ffprobe -print_format compact=p=0`` to the tally of its stream.
+
+    Fields are read by name. ffprobe appends fields and extra lines for packets with side data; anything
+    that is not a packet of a wanted stream is skipped.
+    """
+    fields = {}
+    for part in line.decode("ascii", "replace").strip().split("|"):
+        name, _, value = part.partition("=")
+        fields.setdefault(name, value)
+    index = fields.get("stream_index", "")
+    tally = tallies.get(int(index)) if index.isascii() and index.isdigit() else None
+    if tally is None:
+        return
+    tally.packets_read += 1
+    flags = fields.get("flags", "")
+    raw_pts, raw_duration = fields.get("pts", ""), fields.get("duration", "")
+    if "D" in flags or not _INT_RE.fullmatch(raw_pts):
+        return
+    pts = int(raw_pts)
+    tally.pts.append(pts)
+    if "K" in flags:
+        tally.keyframes.append(pts)
+    if _INT_RE.fullmatch(raw_duration) and int(raw_duration) > 0:
+        end = pts + int(raw_duration)
+        tally.known_end = end if tally.known_end is None else max(tally.known_end, end)
+    else:
+        tally.open_pts = pts if tally.open_pts is None else max(tally.open_pts, pts)
+
+
+def _steps(tally: PacketTally) -> list[int]:
+    ordered = sorted(tally.pts)
+    return [b - a for a, b in zip(ordered, ordered[1:], strict=False)]
+
+
+def _scan_facts(tally: PacketTally, time_base: str | None) -> dict[str, Any]:
+    if not tally.pts:
+        return {"packets_read": tally.packets_read}
+    steps = _steps(tally)
+    ends = [] if tally.known_end is None else [tally.known_end]
+    if tally.open_pts is not None:  # Matroska may state no duration for the last packet: assume a typical one
+        ends.append(tally.open_pts + (statistics.median_low(steps) if steps else 0))
+    end = max(ends)
+    return {
+        "packets_read": tally.packets_read,
+        "first_pts": min(tally.pts),
+        "end_pts": end,
+        "end_time_ms": pts_to_ms(end, time_base) if time_base else None,
+        "max_gap_pts": max(steps, default=None),
+    }
+
+
+def _measured_duration(
+    stream: VideoStreamInfo | AudioStreamInfo, end_time_ms: int | None
+) -> dict[str, Any]:
+    """Matroska's duration tag holds the end time. Replace it with a real duration when both ends are known."""
+    if (
+        stream.duration_source is not DurationSource.CONTAINER_TAG
+        or stream.start_time_ms is None
+        or end_time_ms is None
+        or end_time_ms <= stream.start_time_ms
+    ):
+        return {}
+    return {
+        "duration_ms": end_time_ms - stream.start_time_ms,
+        "duration_source": DurationSource.PACKET_SCAN,
+    }
+
+
+def apply_video_scan(
+    video: VideoStreamInfo, tally: PacketTally, max_keyframes: int
+) -> VideoStreamInfo:
+    """Return ``video`` with its full scan. The scan decides ``is_vfr``: it has seen the whole file."""
+    timing = analyze_packet_pts(tally.pts, len(tally.pts), len(tally.pts) + 1)
+    is_vfr = (
+        timing.irregular_intervals > 0 if timing.intervals >= MIN_SAMPLE_INTERVALS else None
+    )
+    keyframes = sorted(tally.keyframes)
+    scan = VideoPacketScan(
+        **_scan_facts(tally, video.time_base),
+        is_vfr=is_vfr,
+        keyframe_count=len(keyframes),
+        keyframe_pts=keyframes if len(keyframes) <= max_keyframes else None,
+    )
+    update: dict[str, Any] = {"packet_scan": scan, **_measured_duration(video, scan.end_time_ms)}
+    if is_vfr is not None:
+        update["is_vfr"] = is_vfr
+        update["vfr_basis"] = (
+            VfrBasis.PACKET_SCAN_IRREGULAR if is_vfr else VfrBasis.PACKET_SCAN_REGULAR
+        )
+    return video.model_copy(update=update)
+
+
+def apply_audio_scan(audio: AudioStreamInfo, tally: PacketTally) -> AudioStreamInfo:
+    scan = PacketScan(**_scan_facts(tally, audio.time_base))
+    return audio.model_copy(
+        update={"packet_scan": scan, **_measured_duration(audio, scan.end_time_ms)}
+    )
+
+
+def longest_dropout_ms(tally: PacketTally, time_base: str | None) -> int:
+    """Longest stretch of missing audio: the largest step between packets beyond a typical one.
+
+    Packet durations cannot be used: MP4 stretches the packet before a dropout to cover it.
+    """
+    steps = _steps(tally)
+    if not steps or not time_base:
+        return 0
+    return pts_to_ms(max(steps) - statistics.median_low(steps), time_base) or 0
 
 
 def _parse_video(
@@ -501,6 +627,7 @@ class ProbeFacts:
     warnings: list[MediaWarning]
     format_gaps: MetadataGaps = field(default_factory=MetadataGaps)
     ffprobe_version: str | None = None
+    audio_dropouts_ms: Mapping[int, int] = field(default_factory=dict)  # longest one per audio stream
 
 
 def parse_probe(raw: Any) -> ProbeFacts:

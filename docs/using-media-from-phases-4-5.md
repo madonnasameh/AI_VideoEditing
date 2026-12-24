@@ -44,6 +44,11 @@ Store converted times in your artifacts. Do not recompute offsets yourself; they
 `frame_timing_preserved is False` means proxy frame times drifted from the source: do not use proxy
 timestamps for frame-accurate cuts.
 
+### Missing audio
+If a recording has a dropout, `audio.wav` is silent there and all times stay correct. When more than
+500 ms is missing in one place, the video's probe report has an `AUDIO_DROPOUT` warning, also returned
+by the upload API: a silence in the transcript may then be lost speech, not a pause.
+
 ## 4. Your own cache entries
 Key them on `media.cache_key_digest` (`upstream={"derive": digest}`) plus your model name/version and
 parameters, via `backend/services/media/cache_key.py`. When the media is regenerated the digest changes,

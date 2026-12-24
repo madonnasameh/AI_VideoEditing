@@ -56,6 +56,13 @@ class IngestConfig(BaseModel):
     packet_sample_enabled: bool = True
     packet_sample_size: Annotated[int, Field(ge=32, le=5_000)] = 256
 
+    # Full packet scan (decision 0014): keyframes, true stream ends, VFR and dropouts over the whole file.
+    packet_scan_enabled: bool = True
+    packet_scan_timeout_s: Annotated[float, Field(gt=0)] = 600.0
+    max_stored_keyframes: Annotated[int, Field(ge=0)] = 20_000  # above this only their number is stored
+    # A warning when this much audio is missing in one place. Above the 400 ms Opus may pause in silence.
+    audio_dropout_warn_ms: Annotated[int, Field(ge=0)] = 500
+
     # Cheap early decode checks (head and tail). A full-file decode happens later, during derived-media generation.
     decode_check_enabled: bool = True
     decode_check_seconds: PosInt = 10

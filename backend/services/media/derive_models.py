@@ -116,9 +116,12 @@ class DerivedProxy(OutputFile):
 
 
 class MediaMetadata(_Strict):
-    """``derived/metadata.json``: original media metadata, the processing used and what was produced."""
+    """``derived/metadata.json``: original media metadata, the processing used and what was produced.
 
-    schema_version: Literal[1] = 1
+    Version 2 embeds a version 4 probe report. Version 1 files can still be read.
+    """
+
+    schema_version: Literal[1, 2] = 2
     source_id: str
     created_at: datetime
     source: ProbeReport

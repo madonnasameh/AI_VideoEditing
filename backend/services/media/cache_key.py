@@ -48,7 +48,7 @@ CACHE_FORMAT_VERSION = 1
 """Version of the key serialization and the manifest layout. Bump it when either changes: every
 existing entry then reports ``STALE`` and is regenerated."""
 
-PROBE_STAGE_VERSION = "1"
+PROBE_STAGE_VERSION = "2"
 """Bump when probing/validation logic changes in a way that can alter a ``ProbeReport``."""
 
 DERIVE_STAGE_VERSION = "2"
@@ -61,6 +61,7 @@ INGEST_NON_CONTENT_FIELDS = frozenset(
         "ffmpeg_path",
         "ffprobe_path",
         "probe_timeout_s",
+        "packet_scan_timeout_s",
         "decode_check_timeout_s",
         "multipart_overhead_bytes",
         "storage_reserve_bytes",

@@ -34,21 +34,27 @@ from backend.services.media.models import (
     PacketTimingSample,
 )
 from backend.services.media.probe_parse import (
+    PacketTally,
     ProbeFacts,
     analyze_packet_pts,
+    apply_audio_scan,
     apply_packet_timing,
+    apply_video_scan,
+    longest_dropout_ms,
     parse_probe,
     parse_rational,
     pts_to_ms,
     seconds_to_ms,
+    tally_packet_line,
 )
-from backend.services.media.proc import resolve_tool, run_tool
+from backend.services.media.proc import resolve_tool, run_tool, run_tool_lines
 from backend.services.media.signatures import FORCED_DEMUXER
 
 __all__ = [
     "ProbeFacts",
     "ProbeOutcome",
     "build_packet_sample_argv",
+    "build_packet_scan_argv",
     "build_probe_argv",
     "build_probe_argv_for",
     "read_packet_pts",
@@ -60,6 +66,7 @@ __all__ = [
     "pts_to_ms",
     "run_probe",
     "sample_packet_timing",
+    "scan_packets",
     "seconds_to_ms",
 ]
 
@@ -117,6 +124,18 @@ def build_packet_sample_argv(
         "-read_intervals", f"%+#{cfg.packet_sample_size}",
         "-show_entries", "packet=pts",
         "-print_format", "json",
+        "-i", f"file:{path.resolve()}",
+    ]  # fmt: skip
+
+
+def build_packet_scan_argv(
+    ffprobe: str, path: Path, container: ContainerClass, cfg: IngestConfig
+) -> list[str]:
+    """Argument list reading the timestamps of every packet of every stream. No decoding."""
+    return [
+        *_base_argv(ffprobe, FORCED_DEMUXER[container], cfg),
+        "-show_entries", "packet=stream_index,pts,duration,flags",
+        "-print_format", "compact=p=0",
         "-i", f"file:{path.resolve()}",
     ]  # fmt: skip
 
@@ -208,6 +227,65 @@ def sample_packet_timing(
     return analyze_packet_pts(pts_values, packets_read, cfg.packet_sample_size), None
 
 
+def scan_packets(
+    path: Path, container: ContainerClass, stream_indices: list[int], cfg: IngestConfig
+) -> tuple[dict[int, PacketTally] | None, str | None]:
+    """Read every packet of the given streams once. Returns ``(tallies, None)`` or ``(None, reason)``.
+
+    Never raises for scan-level problems: like the sample, the scan adds evidence to a file that the main
+    probe has already accepted.
+    """
+    tallies = {index: PacketTally() for index in stream_indices}
+    argv = build_packet_scan_argv(resolve_tool(cfg.ffprobe_path), path, container, cfg)
+    try:
+        result = run_tool_lines(
+            argv,
+            timeout_s=cfg.packet_scan_timeout_s,
+            on_line=lambda line: tally_packet_line(line, tallies),
+        )
+    except ToolTimeout:
+        return None, "packet scan timed out"
+    if result.returncode != 0:
+        return None, f"packet scan failed (exit {result.returncode})"
+    return tallies, None
+
+
+def _apply_samples(facts: ProbeFacts, path: Path, container: ContainerClass, cfg: IngestConfig) -> ProbeFacts:
+    videos = list(facts.videos)
+    warnings = list(facts.warnings)
+    for position, video in enumerate(videos[:MAX_SAMPLED_VIDEO_STREAMS]):
+        sample, problem = sample_packet_timing(path, container, video.index, cfg)
+        if problem is not None:
+            warnings.append(
+                MediaWarning(code="VFR_SAMPLE_UNAVAILABLE", message=problem)
+            )
+            continue
+        videos[position] = apply_packet_timing(video, sample)
+    return replace(facts, videos=videos, warnings=warnings)
+
+
+def _apply_scan(facts: ProbeFacts, path: Path, container: ContainerClass, cfg: IngestConfig) -> ProbeFacts:
+    scanned_videos = facts.videos[:MAX_SAMPLED_VIDEO_STREAMS]
+    indices = [stream.index for stream in (*scanned_videos, *facts.audios)]
+    tallies, problem = scan_packets(path, container, indices, cfg)
+    if tallies is None:
+        warning = MediaWarning(code="PACKET_SCAN_UNAVAILABLE", message=problem or "packet scan failed")
+        return replace(facts, warnings=[*facts.warnings, warning])
+    return replace(
+        facts,
+        videos=[
+            apply_video_scan(video, tallies[video.index], cfg.max_stored_keyframes)
+            if video.index in tallies
+            else video
+            for video in facts.videos
+        ],
+        audios=[apply_audio_scan(audio, tallies[audio.index]) for audio in facts.audios],
+        audio_dropouts_ms={
+            audio.index: longest_dropout_ms(tallies[audio.index], audio.time_base) for audio in facts.audios
+        },
+    )
+
+
 @dataclass(frozen=True)
 class ProbeOutcome:
     """Facts plus the raw ffprobe diagnostics (stderr), which the caller weighs."""
@@ -219,24 +297,16 @@ class ProbeOutcome:
 def probe_file(
     path: Path, container: ContainerClass, cfg: IngestConfig
 ) -> ProbeOutcome:
-    """Probe one file: main ffprobe run, defensive parsing, then a bounded packet sample per video stream.
+    """Probe one file: main ffprobe run, defensive parsing, a bounded packet sample per video stream,
+    then one scan of all packets.
 
     ``container`` must come from content sniffing (it selects the forced demuxer). Raises the
     errors listed in the module docstring.
     """
     raw, stderr = run_probe(path, container, cfg)
     facts = parse_probe(raw)
-    if not cfg.packet_sample_enabled:
-        return ProbeOutcome(facts, stderr)
-
-    videos = list(facts.videos)
-    warnings = list(facts.warnings)
-    for position, video in enumerate(videos[:MAX_SAMPLED_VIDEO_STREAMS]):
-        sample, problem = sample_packet_timing(path, container, video.index, cfg)
-        if problem is not None:
-            warnings.append(
-                MediaWarning(code="VFR_SAMPLE_UNAVAILABLE", message=problem)
-            )
-            continue
-        videos[position] = apply_packet_timing(video, sample)
-    return ProbeOutcome(replace(facts, videos=videos, warnings=warnings), stderr)
+    if cfg.packet_sample_enabled:
+        facts = _apply_samples(facts, path, container, cfg)
+    if cfg.packet_scan_enabled:
+        facts = _apply_scan(facts, path, container, cfg)
+    return ProbeOutcome(facts, stderr)

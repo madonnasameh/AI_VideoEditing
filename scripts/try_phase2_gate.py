@@ -127,12 +127,12 @@ def main(input_video: Path | None = None) -> None:
         video_id: str = upload_resp.json()["video_id"]
         print(f"         Upload accepted -> video_id={video_id}")
 
-        # --- Step 2: Inspect ProbeReport v3 ---
-        print("[Step 2] Reading ProbeReport v3...")
+        # --- Step 2: Inspect ProbeReport v4 ---
+        print("[Step 2] Reading ProbeReport v4...")
         report = store.read_metadata(project_id, video_id)
-        assert report.schema_version == 3
+        assert report.schema_version == 4
         print(
-            f"         ProbeReport v3 valid: duration={report.duration_ms} ms, "
+            f"         ProbeReport v4 valid: duration={report.duration_ms} ms, "
             f"video_stream={report.selected_video_index}, audio_stream={report.selected_audio_index}"
         )
 
@@ -165,7 +165,7 @@ def main(input_video: Path | None = None) -> None:
 
         persisted_meta = store.read_derived_metadata(project_id, video_id)
         persisted_map = store.read_source_map(project_id, video_id)
-        assert persisted_meta.schema_version == 1
+        assert persisted_meta.schema_version == 2
         assert persisted_map.schema_version == 1
         assert persisted_map.source_sha256 == sha_before
 

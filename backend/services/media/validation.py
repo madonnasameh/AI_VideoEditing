@@ -235,6 +235,15 @@ def validate_facts(
                     message=f"audio starts {offset} ms after video",
                 )
             )
+    dropout_ms = facts.audio_dropouts_ms.get(audio.index, 0)
+    if dropout_ms > cfg.audio_dropout_warn_ms:
+        warnings.append(
+            MediaWarning(
+                code="AUDIO_DROPOUT",
+                message=f"audio stream {audio.index}: about {dropout_ms} ms of audio is missing in one "
+                "place; the derived files are silent there",
+            )
+        )
     if facts.size_bytes is not None and facts.size_bytes != size_bytes:
         warnings.append(
             MediaWarning(

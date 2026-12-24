@@ -43,10 +43,13 @@ Rational = Annotated[str, Field(pattern=r"^[0-9]{1,12}/[1-9][0-9]{0,11}$")]
 
 
 class VfrBasis(StrEnum):
-    """What evidence backs ``VideoStreamInfo.is_vfr``. A ``False`` is never proof of constant frame rate."""
+    """What evidence backs ``VideoStreamInfo.is_vfr``. A ``False`` proves a constant frame rate only with
+    ``PACKET_SCAN_REGULAR``."""
     RATE_MISMATCH = "RATE_MISMATCH"  # container's average and base frame rates disagree by more than 1%
     PACKET_SAMPLE_IRREGULAR = "PACKET_SAMPLE_IRREGULAR"  # sampled packet timestamps are off a regular grid
     PACKET_SAMPLE_REGULAR = "PACKET_SAMPLE_REGULAR"  # regular within the sampled window only
+    PACKET_SCAN_IRREGULAR = "PACKET_SCAN_IRREGULAR"  # all packets read; at least one interval is off the grid
+    PACKET_SCAN_REGULAR = "PACKET_SCAN_REGULAR"  # all packets read; every interval is regular
     RATE_METADATA_ONLY = "RATE_METADATA_ONLY"  # rates agree, but no packet sample was available
     INSUFFICIENT_DATA = "INSUFFICIENT_DATA"  # nothing usable to decide
 
@@ -54,7 +57,8 @@ class VfrBasis(StrEnum):
 class DurationSource(StrEnum):
     """Where a stream duration came from. Container tags are writer-supplied and weaker evidence."""
     STREAM = "STREAM"  # ffprobe duration / duration_ts (demuxer-derived)
-    CONTAINER_TAG = "CONTAINER_TAG"  # e.g. Matroska ``DURATION`` tag
+    CONTAINER_TAG = "CONTAINER_TAG"  # e.g. Matroska ``DURATION`` tag, which is really the end time
+    PACKET_SCAN = "PACKET_SCAN"  # measured: end of the last packet minus the stream's start
 
 
 class AudioSelectionReason(StrEnum):
@@ -100,6 +104,25 @@ class PacketTimingSample(_Strict):
     trimmed_tail_packets: NonNegInt = 0  # newest packets dropped because of B-frame reordering
 
 
+class PacketScan(_Strict):
+    """Facts measured from every packet of a stream, without decoding. PTS are in ``time_base`` units.
+
+    Packets that the container marks as discarded (such as AAC priming in MP4) are counted in
+    ``packets_read`` and otherwise ignored.
+    """
+    packets_read: NonNegInt
+    first_pts: int | None = None
+    end_pts: int | None = None  # end of the last packet, not its start
+    end_time_ms: int | None = None
+    max_gap_pts: NonNegInt | None = None  # largest step between the starts of two consecutive packets
+
+
+class VideoPacketScan(PacketScan):
+    is_vfr: bool | None = None  # None: too few packets to decide
+    keyframe_count: NonNegInt = 0
+    keyframe_pts: list[int] | None = None  # None: more than ``max_stored_keyframes``
+
+
 class VideoStreamInfo(_Strict):
     """Technical metadata extracted from a single video track via ffprobe.
     ``width``/``height`` are the coded size; ``rotation`` is the counter-clockwise rotation (0/90/180/270)
@@ -129,6 +152,7 @@ class VideoStreamInfo(_Strict):
     is_vfr: bool | None = None  # None: undecidable
     vfr_basis: VfrBasis = VfrBasis.INSUFFICIENT_DATA
     packet_timing: PacketTimingSample | None = None
+    packet_scan: VideoPacketScan | None = None  # None: version 3 report, or the scan failed (see warnings)
     gaps: MetadataGaps = Field(default_factory=MetadataGaps)
 
 
@@ -150,6 +174,7 @@ class AudioStreamInfo(_Strict):
     language: str | None = None
     is_default: bool = False
     is_auxiliary: bool = False  # commentary / audio-description track
+    packet_scan: PacketScan | None = None  # None: version 3 report, or the scan failed (see warnings)
     gaps: MetadataGaps = Field(default_factory=MetadataGaps)
 
 
@@ -172,10 +197,11 @@ class IgnoredStream(_Strict):
 class ProbeReport(_Strict):
     """Complete technical inspection report for an uploaded media file (the ``probe_report`` artifact).
     Version 3 adds profile, frame count, aspect ratio, channel layout, per-field gaps, VFR evidence,
-    explicit audio selection, ignored streams, and the ffprobe version. ``duration_ms`` and the other
+    explicit audio selection, ignored streams, and the ffprobe version. Version 4 adds ``packet_scan``
+    (decision 0014); version 3 files can still be read. ``duration_ms`` and the other
     ``*_ms`` fields are rounded half-up from the source timing, which is kept beside them.
     """
-    schema_version: Literal[3] = 3
+    schema_version: Literal[3, 4] = 4
     source_id: str
     file_name: str  # sanitized display name only; never used to build a path
     sha256: str
