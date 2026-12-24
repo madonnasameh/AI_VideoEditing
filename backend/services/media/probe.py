@@ -64,14 +64,17 @@ __all__ = [
 ]
 
 MAX_SAMPLED_VIDEO_STREAMS = 4  # more than one video stream is rejected by policy anyway
-_WINDOWS_CRASH_FLOOR = 0xC0000000  # NTSTATUS error range (access violation, stack overflow, ...)
+# NTSTATUS error codes (access violation, stack overflow, ...). FFmpeg's own errors are negative numbers that
+# Windows reports as unsigned, e.g. -22 as 0xFFFFFFEA, so the range needs an upper end too.
+_WINDOWS_CRASH_CODES = range(0xC0000000, 0xD0000000)
 
 
 def is_crash(returncode: int, *, windows: bool | None = None) -> bool:
     """True when the process died abnormally: a negative code on POSIX (killed by a signal), an
-    NTSTATUS value such as 0xC0000005 on Windows. ffprobe itself only exits with small positive codes."""
+    NTSTATUS value such as 0xC0000005 on Windows. Other non-zero codes are ordinary errors
+    reported by the tool itself."""
     on_windows = (os.name == "nt") if windows is None else windows
-    return returncode < 0 or (on_windows and returncode >= _WINDOWS_CRASH_FLOOR)
+    return returncode < 0 or (on_windows and returncode in _WINDOWS_CRASH_CODES)
 
 
 def _base_argv(ffprobe: str, demuxer: str, cfg: IngestConfig) -> list[str]:
