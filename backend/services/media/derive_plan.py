@@ -25,6 +25,13 @@ AAC_MAX_SAMPLE_RATE = (
 )
 
 
+# Places decoded audio by its timestamps: missing time becomes silence and overlaps are trimmed, so one
+# offset stays valid for the whole file. Used for the WAV and the proxy's audio. ``async=1`` alone ignores
+# errors below 100 ms, which add up over many short dropouts; ``min_hard_comp`` (seconds) lowers that to
+# 10 ms. See decision 0013.
+AUDIO_TIMELINE_FILTER = "aresample=async=1:min_hard_comp=0.01"
+
+
 @dataclass(frozen=True)
 class ProxyPlan:
     """Everything the proxy encode needs, derived from the probe report."""
@@ -122,7 +129,8 @@ def build_audio_argv(
     output: Path,
     cfg: DeriveConfig,
 ) -> list[str]:
-    """``audio.wav``: the selected stream only, mono, 16 kHz, 16-bit little-endian PCM."""
+    """``audio.wav``: the selected stream only, mono, 16 kHz, 16-bit little-endian PCM, with dropouts
+    filled by silence so that WAV time follows source time."""
     head, inp = _common(ffmpeg, demuxer, source)
     return [
         *head,
@@ -131,6 +139,7 @@ def build_audio_argv(
         "-map", f"0:{audio_index}",
         "-map_metadata", "-1",
         "-map_chapters", "-1",
+        "-af", AUDIO_TIMELINE_FILTER,
         "-ac", str(cfg.audio_channels),
         "-ar", str(cfg.audio_sample_rate),
         "-c:a", "pcm_s16le",
@@ -148,7 +157,8 @@ def build_proxy_argv(
     cfg: DeriveConfig,
 ) -> list[str]:
     """``proxy.mp4``: H.264 yuv420p, upright, square pixels, source frame timestamps kept
-    (``-fps_mode passthrough``), regular keyframes, optional AAC audio, ``+faststart`` for browsers."""
+    (``-fps_mode passthrough``), regular keyframes, optional AAC audio with dropouts filled by silence,
+    ``+faststart`` for browsers."""
     head, inp = _common(ffmpeg, demuxer, source)
     argv = [
         *head,
@@ -172,6 +182,7 @@ def build_proxy_argv(
     ]  # fmt: skip
     if plan.audio_index is not None:
         argv += [
+            "-af", AUDIO_TIMELINE_FILTER,
             "-c:a", "aac",
             "-b:a", str(cfg.proxy_audio_bitrate_bps),
             "-ac", str(plan.audio_channels),

@@ -6,6 +6,7 @@ source within tolerance, and FFmpeg can decode the whole file without a single e
 """
 from __future__ import annotations
 import hashlib
+import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -13,13 +14,14 @@ from typing import Any
 
 from backend.services.media.config import DeriveConfig, IngestConfig
 from backend.services.media.derive_plan import ProxyPlan
-from backend.services.media.errors import CorruptMedia, OutputInvalid
-from backend.services.media.models import AudioStreamInfo, VideoStreamInfo
+from backend.services.media.errors import CorruptMedia, OutputInvalid, ToolTimeout
+from backend.services.media.models import AudioStreamInfo, MediaWarning, VideoStreamInfo
 from backend.services.media.probe import run_probe_demuxer
-from backend.services.media.probe_parse import ProbeFacts, parse_probe
+from backend.services.media.probe_parse import ProbeFacts, parse_probe, seconds_to_ms
 from backend.services.media.proc import resolve_tool, run_tool
 
 _BOX_HEADER = 8
+_AUDIO_TAIL_MS = 30_000  # how much of the end of the source is read to find its last audio packet
 
 
 @dataclass(frozen=True)
@@ -77,6 +79,75 @@ def duration_within(
         cfg.duration_tolerance_ms, round(expected_ms * cfg.duration_tolerance_fraction)
     )
     return abs(actual_ms - expected_ms) <= allowed
+
+
+def _last_packet_end_ms(
+    path: Path, demuxer: str, stream_index: int, ingest_cfg: IngestConfig, *, from_ms: int | None
+) -> int | None:
+    argv = [
+        resolve_tool(ingest_cfg.ffprobe_path), "-v", "error", "-hide_banner",
+        "-protocol_whitelist", "file", "-f", demuxer,
+        "-select_streams", str(stream_index),
+    ]  # fmt: skip
+    if from_ms is not None:
+        argv += ["-read_intervals", f"{from_ms / 1000:.3f}%"]
+    argv += [
+        "-show_entries", "packet=pts_time,duration_time",
+        "-print_format", "json",
+        "-i", f"file:{path.resolve()}",
+    ]  # fmt: skip
+    result = run_tool(argv, timeout_s=ingest_cfg.probe_timeout_s)
+    if result.returncode != 0:
+        return None
+    try:
+        packets = json.loads(result.stdout).get("packets", [])
+    except (ValueError, AttributeError):
+        return None
+    ends = []
+    for packet in packets:
+        start = seconds_to_ms(packet.get("pts_time"))
+        if start is not None:
+            ends.append(start + (seconds_to_ms(packet.get("duration_time")) or 0))
+    return max(ends, default=None)
+
+
+def measure_audio_end_ms(
+    path: Path, demuxer: str, stream_index: int, *, duration_ms: int, ingest_cfg: IngestConfig
+) -> int | None:
+    """Source time at which the last packet of an audio stream ends, or ``None`` if it cannot be measured.
+
+    Measured from packets because containers disagree on what a stream's duration means. Only the end of
+    the file is read; if no audio is found there, all packets of the stream are read.
+    """
+    try:
+        if duration_ms > _AUDIO_TAIL_MS:
+            tail = _last_packet_end_ms(
+                path, demuxer, stream_index, ingest_cfg, from_ms=duration_ms - _AUDIO_TAIL_MS
+            )
+            if tail is not None:
+                return tail
+        return _last_packet_end_ms(path, demuxer, stream_index, ingest_cfg, from_ms=None)
+    except ToolTimeout:
+        return None
+
+
+def check_audio_end(
+    source_end_ms: int | None, wav_end_ms: int, cfg: DeriveConfig
+) -> MediaWarning | None:
+    """Compare where the source audio and ``audio.wav`` end, both on the source timeline."""
+    if source_end_ms is None:
+        return MediaWarning(
+            code="AUDIO_TIMELINE_UNVERIFIED",
+            message="the end of the source audio could not be measured",
+        )
+    difference = wav_end_ms - source_end_ms
+    if abs(difference) <= cfg.audio_end_tolerance_ms:
+        return None
+    return MediaWarning(
+        code="AUDIO_TIMELINE_MISMATCH",
+        message=f"audio.wav ends {abs(difference)} ms {'after' if difference > 0 else 'before'} the source "
+        "audio; timestamps taken from it may be shifted",
+    )
 
 
 def probe_output(

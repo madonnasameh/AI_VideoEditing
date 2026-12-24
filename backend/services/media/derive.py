@@ -62,6 +62,8 @@ from backend.services.media.timing import build_source_map, check_frame_timing
 from backend.services.media.verify import (
     VerifiedAudio,
     VerifiedProxy,
+    check_audio_end,
+    measure_audio_end_ms,
     sha256_file,
     verify_audio,
     verify_proxy,
@@ -340,6 +342,14 @@ def derive_media(
             ),
             ingest_cfg=ingest_cfg, cfg=cfg, timeout_s=verify_timeout,
         )  # fmt: skip
+        source_end_ms = measure_audio_end_ms(
+            source_path, demuxer, source_audio.index, duration_ms=report.duration_ms, ingest_cfg=ingest_cfg
+        )
+        # The WAV starts at 0, so its offset is the source start (0 if unknown), as in the source map.
+        wav_end_ms = audio_ok.duration_ms + (source_audio.start_time_ms or 0)
+        end_warning = check_audio_end(source_end_ms, wav_end_ms, cfg)
+        if end_warning is not None:
+            warnings.append(end_warning)
         os.replace(audio_tmp, staging / AUDIO_FILE)
 
         # proxy.mp4

@@ -103,6 +103,9 @@ class DeriveConfig(BaseModel):
     duration_tolerance_ms: Annotated[int, Field(ge=0)] = 100
     duration_tolerance_fraction: Annotated[float, Field(ge=0, le=0.5)] = 0.01
     frame_time_tolerance_ms: Annotated[int, Field(ge=0)] = 2
+    # audio.wav must end where the source audio ends, or the artifacts carry a warning. Absolute on purpose:
+    # duration_tolerance_fraction grows with the lecture and once hid a 2 s shift (decision 0013).
+    audio_end_tolerance_ms: Annotated[int, Field(ge=0)] = 50
     min_audio_bytes: PosInt = 1_000
     min_proxy_bytes: PosInt = 1_000
 

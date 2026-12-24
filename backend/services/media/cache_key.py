@@ -51,7 +51,7 @@ existing entry then reports ``STALE`` and is regenerated."""
 PROBE_STAGE_VERSION = "1"
 """Bump when probing/validation logic changes in a way that can alter a ``ProbeReport``."""
 
-DERIVE_STAGE_VERSION = "1"
+DERIVE_STAGE_VERSION = "2"
 """Bump when derive logic changes in a way that can alter any derived artifact (filter graph, codec
 settings, verification rules, timing rules). There is no automatic detection: see docs/media-cache.md."""
 
