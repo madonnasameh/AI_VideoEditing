@@ -58,7 +58,7 @@ from backend.services.media.store import (
     MediaStore,
     atomic_write_json,
 )
-from backend.services.media.timing import build_source_map, check_frame_timing
+from backend.services.media.timing import build_source_map, check_frame_timing, shown_frames
 from backend.services.media.verify import (
     VerifiedAudio,
     VerifiedProxy,
@@ -362,7 +362,7 @@ def derive_media(
             proxy_tmp,
             plan=plan,
             expected_duration_ms=source_video.duration_ms or report.duration_ms,
-            expected_frames=source_video.nb_frames,
+            expected_frames=shown_frames(source_video),
             ingest_cfg=ingest_cfg, cfg=cfg, timeout_s=verify_timeout,
         )  # fmt: skip
         proxy_final = staging / PROXY_FILE

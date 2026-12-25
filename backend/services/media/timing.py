@@ -30,6 +30,18 @@ from backend.services.media.probe_parse import REORDER_MARGIN_PACKETS, parse_rat
 _MIN_FRAMES_TO_COMPARE = 2
 
 
+def shown_frames(video: VideoStreamInfo) -> int | None:
+    """Frames a player shows, or ``None`` if the container states no frame count.
+
+    An MP4 frame count includes frames that its edit list hides (decision 0015). FFmpeg does not decode those
+    into the proxy, so they must not be expected there.
+    """
+    if video.nb_frames is None:
+        return None
+    hidden = video.packet_scan.discarded_packets if video.packet_scan is not None else 0
+    return video.nb_frames - hidden
+
+
 def source_video_timing(video: VideoStreamInfo) -> SourceStreamTiming:
     return SourceStreamTiming(
         index=video.index,
@@ -140,10 +152,9 @@ def check_frame_timing(
         return None, f"only {count} frame times available to compare"
     worst = max(abs(prx[i] + offset_ms - src[i]) for i in range(count))
     max_error = math.ceil(worst)
+    expected_frames = shown_frames(source_video)
     frame_count_equal = (
-        proxy_video.nb_frames == source_video.nb_frames
-        if source_video.nb_frames is not None
-        else None
+        proxy_video.nb_frames == expected_frames if expected_frames is not None else None
     )
     return (
         FrameTimingCheck(

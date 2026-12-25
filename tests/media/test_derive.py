@@ -3,6 +3,7 @@ import hashlib
 import os
 import re
 import stat
+import struct
 import subprocess
 import wave
 
@@ -12,6 +13,7 @@ from backend.services.media import cache_key, derive, derive_plan, verify
 from backend.services.media.cache_service import CachedMediaService
 from backend.services.media.config import DeriveConfig
 from backend.services.media.derive import generate_derived_media
+from backend.services.media.errors import OutputInvalid
 from tests.media.conftest import make_video, needs_ffmpeg, run_ffmpeg, upload
 
 pytestmark = needs_ffmpeg
@@ -266,6 +268,60 @@ def test_unmeasurable_audio_end_is_reported_not_hidden(env, sample_mp4, monkeypa
     monkeypatch.setattr(derive, "measure_audio_end_ms", lambda *args, **kwargs: None)
     _, out = _derive(env, sample_mp4)
     assert warning_codes(out) == ["AUDIO_TIMELINE_UNVERIFIED"]
+
+
+# ---- frames hidden by the container (decision 0015) -----------------------------------------------------
+def hide_last_frame(path):
+    """Shorten the video's MP4 edit list by 1.5 frames of 30 fps, as OBS Studio does when a recording ends."""
+    data = bytearray(path.read_bytes())
+    at = data.index(b"elst")  # the video track comes first
+    version, entries = data[at + 4], struct.unpack(">I", data[at + 8:at + 12])[0]
+    assert (version, entries) == (0, 1)
+    movie = data.index(b"mvhd")
+    assert data[movie + 4] == 0
+    ticks_per_second = struct.unpack(">I", data[movie + 16:movie + 20])[0]  # differs between FFmpeg versions
+    length = struct.unpack(">I", data[at + 12:at + 16])[0]
+    data[at + 12:at + 16] = struct.pack(">I", length - ticks_per_second // 20)
+    path.write_bytes(data)
+    return path
+
+
+def probed_video(env, video_id):
+    return env.store.read_metadata("p1", video_id).video_streams[0]
+
+
+def test_recording_with_a_hidden_last_frame_is_accepted(env, tmp_path):
+    clip = hide_last_frame(make_video(tmp_path / "obs.mp4", seconds=6))
+    video_id, out = _derive(env, clip)
+    video = probed_video(env, video_id)
+    assert (video.nb_frames, video.packet_scan.discarded_packets) == (180, 1)
+    assert out.metadata.proxy.nb_frames == 179
+    assert out.source_map.frame_timing.preserved and out.source_map.frame_timing.frame_count_equal
+
+
+def test_mp4_trimmed_at_the_start_is_accepted_and_lines_up(env, tmp_path):
+    full = make_click_video(tmp_path / "full.mp4")
+    clip = tmp_path / "trimmed.mp4"
+    run_ffmpeg("-ss", "3.2", "-i", str(full), "-c", "copy", str(clip))
+    video_id, out = _derive(env, clip)
+    assert probed_video(env, video_id).packet_scan.discarded_packets > 0
+    assert out.source_map.frame_timing.preserved
+    assert max(map(abs, click_errors_ms(clip, out, 3))) <= TOLERANCE_MS
+
+
+def test_proxy_that_really_lost_a_frame_is_still_rejected(env, tmp_path, monkeypatch):
+    build = derive.build_proxy_argv
+
+    def losing_one_frame(*args):
+        argv = build(*args)
+        at = argv.index("-vf") + 1
+        argv[at] += ",select='not(eq(n,50))'"
+        return argv
+
+    monkeypatch.setattr(derive, "build_proxy_argv", losing_one_frame)
+    clip = hide_last_frame(make_video(tmp_path / "obs.mp4", seconds=6))
+    with pytest.raises(OutputInvalid, match="178 frames"):
+        _derive(env, clip)
 
 
 def test_entries_from_the_old_derive_version_are_rebuilt(env, sample_mp4, monkeypatch):

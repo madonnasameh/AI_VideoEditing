@@ -107,10 +107,11 @@ class PacketTimingSample(_Strict):
 class PacketScan(_Strict):
     """Facts measured from every packet of a stream, without decoding. PTS are in ``time_base`` units.
 
-    Packets that the container marks as discarded (such as AAC priming in MP4) are counted in
-    ``packets_read`` and otherwise ignored.
+    Packets that the container marks as discarded (AAC priming, or frames that an MP4 edit list hides) are
+    counted in ``packets_read`` and ``discarded_packets`` and otherwise ignored.
     """
     packets_read: NonNegInt
+    discarded_packets: NonNegInt = 0  # read by players but never shown or heard
     first_pts: int | None = None
     end_pts: int | None = None  # end of the last packet, not its start
     end_time_ms: int | None = None

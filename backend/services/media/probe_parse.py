@@ -401,6 +401,7 @@ class PacketTally:
     """What is collected for one stream while its packets stream by. PTS are in decode order."""
 
     packets_read: int = 0
+    discarded: int = 0
     pts: array[int] = field(default_factory=lambda: array("q"))
     keyframes: array[int] = field(default_factory=lambda: array("q"))
     known_end: int | None = None  # largest PTS + duration over packets that state a duration
@@ -423,8 +424,11 @@ def tally_packet_line(line: bytes, tallies: Mapping[int, PacketTally]) -> None:
         return
     tally.packets_read += 1
     flags = fields.get("flags", "")
+    if "D" in flags:
+        tally.discarded += 1
+        return
     raw_pts, raw_duration = fields.get("pts", ""), fields.get("duration", "")
-    if "D" in flags or not _INT_RE.fullmatch(raw_pts):
+    if not _INT_RE.fullmatch(raw_pts):
         return
     pts = int(raw_pts)
     tally.pts.append(pts)
@@ -443,15 +447,16 @@ def _steps(tally: PacketTally) -> list[int]:
 
 
 def _scan_facts(tally: PacketTally, time_base: str | None) -> dict[str, Any]:
+    counts = {"packets_read": tally.packets_read, "discarded_packets": tally.discarded}
     if not tally.pts:
-        return {"packets_read": tally.packets_read}
+        return counts
     steps = _steps(tally)
     ends = [] if tally.known_end is None else [tally.known_end]
     if tally.open_pts is not None:  # Matroska may state no duration for the last packet: assume a typical one
         ends.append(tally.open_pts + (statistics.median_low(steps) if steps else 0))
     end = max(ends)
     return {
-        "packets_read": tally.packets_read,
+        **counts,
         "first_pts": min(tally.pts),
         "end_pts": end,
         "end_time_ms": pts_to_ms(end, time_base) if time_base else None,

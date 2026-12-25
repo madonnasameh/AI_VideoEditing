@@ -40,6 +40,7 @@ dropout in the source (decision 0013). `*_ms` fields are integer milliseconds. `
 | Variable frame rate | `is_vfr`, `vfr_basis` | From all packets when the basis is `PACKET_SCAN_*` |
 | Keyframes | `packet_scan.keyframe_pts` | Null above 20,000; `keyframe_count` is always set |
 | Largest step | `packet_scan.max_gap_pts` | Between the starts of two packets, so it includes one normal packet |
+| Frames shown | `nb_frames` minus `packet_scan.discarded_packets` | An MP4 frame count includes hidden frames (decision 0015) |
 | Rotation | `rotation` | 0, 90, 180 or 270 degrees counter-clockwise |
 | Frame size | `width`, `height`, `sample_aspect_ratio`, `display_aspect_ratio` | Before rotation. Upright size: `proxy_geometry.source_display_width` and `_height` in the source map |
 | Audio choice | `selected_audio_index`, `audio_selection.reason` | A guess when the reason is `LOWEST_INDEX_FALLBACK` |
@@ -54,6 +55,7 @@ Null in version 3 reports, or if the scan failed (`PACKET_SCAN_UNAVAILABLE` warn
 | Field | Type | Streams |
 |---|---|---|
 | `packets_read` | int | video, audio |
+| `discarded_packets` | int | video, audio |
 | `first_pts`, `end_pts` | int or null, ticks | video, audio |
 | `end_time_ms` | int or null, ms | video, audio |
 | `max_gap_pts` | int or null, ticks | video, audio |
@@ -90,7 +92,7 @@ not verified. See `docs/using-media-from-phases-4-5.md`.
 ## 7. Cache
 
 The key covers the source hash and size, the FFmpeg and ffprobe versions, the configuration, and
-`PROBE_STAGE_VERSION` (2) or `DERIVE_STAGE_VERSION` (2). Any change, or a missing or altered file,
+`PROBE_STAGE_VERSION` (3) or `DERIVE_STAGE_VERSION` (2). Any change, or a missing or altered file,
 causes a rebuild. Timeouts and tool paths are not part of the key.
 
 ## 8. Known limitations

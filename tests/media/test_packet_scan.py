@@ -54,7 +54,7 @@ def test_scan_covers_every_packet_and_keyframe(env, tmp_path, suffix, acodec):
     report = probe_clip(env, make_clip(tmp_path / f"a{suffix}", acodec=acodec))
     video, audio = report.video_streams[0], report.audio_streams[0]
     assert report.schema_version == 4
-    assert video.packet_scan.packets_read == 180
+    assert (video.packet_scan.packets_read, video.packet_scan.discarded_packets) == (180, 0)
     assert video.packet_scan.first_pts == video.start_presentation
     assert video.packet_scan.end_time_ms == pytest.approx(6000, abs=30)
     assert video.packet_scan.keyframe_count == 6
@@ -142,7 +142,7 @@ def test_packet_lines_are_read_by_name():
         b"\xff\xfe garbage | = |\n",
     ):
         tally_packet_line(line, {0: tally})
-    assert tally.packets_read == 4
+    assert (tally.packets_read, tally.discarded) == (4, 1)
     assert list(tally.pts) == [0, 512] and list(tally.keyframes) == [0]
     assert (tally.known_end, tally.open_pts) == (512, 512)
 

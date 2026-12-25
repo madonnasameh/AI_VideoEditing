@@ -122,7 +122,7 @@ def build_packet_sample_argv(
         *_base_argv(ffprobe, FORCED_DEMUXER[container], cfg),
         "-select_streams", str(stream_index),
         "-read_intervals", f"%+#{cfg.packet_sample_size}",
-        "-show_entries", "packet=pts",
+        "-show_entries", "packet=pts,flags",
         "-print_format", "json",
         "-i", f"file:{path.resolve()}",
     ]  # fmt: skip
@@ -172,8 +172,8 @@ def run_probe_demuxer(path: Path, demuxer: str, cfg: IngestConfig) -> tuple[dict
 def read_packet_pts(
     path: Path, container: ContainerClass, stream_index: int, cfg: IngestConfig
 ) -> tuple[list[int] | None, int, str | None]:
-    """First packet PTS (decode order) of one stream. Returns ``(pts, packets_read, None)`` or
-    ``(None, 0, reason)``. Never raises for sample-level problems."""
+    """First packet PTS (decode order) of one stream, without packets the container marks as discarded.
+    Returns ``(pts, packets_read, None)`` or ``(None, 0, reason)``. Never raises for sample-level problems."""
     ffprobe = resolve_tool(cfg.ffprobe_path)
     try:
         result = run_tool(
@@ -204,7 +204,9 @@ def read_packet_pts(
         )
     pts_values: list[int] = []
     for packet in packets:
-        value = packet.get("pts") if isinstance(packet, dict) else None
+        if not isinstance(packet, dict) or "D" in str(packet.get("flags", "")):
+            continue
+        value = packet.get("pts")
         if isinstance(value, int) and not isinstance(value, bool):
             pts_values.append(value)
     return pts_values, len(packets), None

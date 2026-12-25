@@ -370,8 +370,14 @@
     },
     "PacketScan": {
       "additionalProperties": false,
-      "description": "Facts measured from every packet of a stream, without decoding. PTS are in ``time_base`` units.\n\nPackets that the container marks as discarded (such as AAC priming in MP4) are counted in\n``packets_read`` and otherwise ignored.",
+      "description": "Facts measured from every packet of a stream, without decoding. PTS are in ``time_base`` units.\n\nPackets that the container marks as discarded (AAC priming, or frames that an MP4 edit list hides) are\ncounted in ``packets_read`` and ``discarded_packets`` and otherwise ignored.",
       "properties": {
+        "discarded_packets": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Discarded Packets",
+          "type": "integer"
+        },
         "end_pts": {
           "anyOf": [
             {
@@ -526,6 +532,12 @@
     "VideoPacketScan": {
       "additionalProperties": false,
       "properties": {
+        "discarded_packets": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Discarded Packets",
+          "type": "integer"
+        },
         "end_pts": {
           "anyOf": [
             {

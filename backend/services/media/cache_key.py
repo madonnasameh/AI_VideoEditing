@@ -48,7 +48,7 @@ CACHE_FORMAT_VERSION = 1
 """Version of the key serialization and the manifest layout. Bump it when either changes: every
 existing entry then reports ``STALE`` and is regenerated."""
 
-PROBE_STAGE_VERSION = "2"
+PROBE_STAGE_VERSION = "3"
 """Bump when probing/validation logic changes in a way that can alter a ``ProbeReport``."""
 
 DERIVE_STAGE_VERSION = "2"
