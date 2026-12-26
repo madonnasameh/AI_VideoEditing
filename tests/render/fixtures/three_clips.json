@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "plan_id": "gate1_three_clips",
+  "parent_plan_id": null,
+  "version": 1,
+  "created_by": "human",
+  "source_id": "vid_0123456789abcdef0123456789abcdef",
+  "source_sha256": "3da4f1d63e8e2932bbee2af87abdf9610297b3ff48250e10caf005b0165cbfa8",
+  "status": "draft",
+  "target_duration_ms": 105000,
+  "clips": [
+    {
+      "id": "c1",
+      "operation": "keep",
+      "source": {
+        "start_ms": 0,
+        "end_ms": 30000
+      },
+      "fade_in_ms": 0,
+      "fade_out_ms": 0,
+      "teaching_unit_id": "unit_001",
+      "reason": "Introduces the topic"
+    },
+    {
+      "id": "c2",
+      "operation": "keep",
+      "source": {
+        "start_ms": 45000,
+        "end_ms": 90000
+      },
+      "fade_in_ms": 0,
+      "fade_out_ms": 0,
+      "teaching_unit_id": "unit_002",
+      "reason": "يعرّف دالة الخسارة"
+    },
+    {
+      "id": "c3",
+      "operation": "keep",
+      "source": {
+        "start_ms": 120000,
+        "end_ms": 150000
+      },
+      "fade_in_ms": 0,
+      "fade_out_ms": 0,
+      "teaching_unit_id": "unit_003",
+      "reason": "Worked example with its conclusion"
+    }
+  ],
+  "locked_clip_ids": [
+    "c2"
+  ],
+  "captions": null,
+  "overlays": null,
+  "audio": null
+}
