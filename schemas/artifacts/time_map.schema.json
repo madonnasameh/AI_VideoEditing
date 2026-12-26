@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "RenderCheck": {
+      "additionalProperties": false,
+      "description": "Proof that the rendered file has the timing in the map. Written only when every check passed.",
+      "properties": {
+        "audio_end_ms": {
+          "description": "End of the output audio stream, in ms. AAC can end slightly after the video.",
+          "title": "Audio End Ms",
+          "type": "integer"
+        },
+        "audio_start_ms": {
+          "description": "Start of the output audio stream, in ms.",
+          "title": "Audio Start Ms",
+          "type": "integer"
+        },
+        "frame_time_tolerance_ms": {
+          "description": "Largest frame time difference that was allowed, in ms.",
+          "minimum": 0,
+          "title": "Frame Time Tolerance Ms",
+          "type": "integer"
+        },
+        "frames_measured": {
+          "description": "Video frames found in the rendered file. Equal to the last ``output_end_frame``.",
+          "minimum": 0,
+          "title": "Frames Measured",
+          "type": "integer"
+        },
+        "max_frame_error_ms": {
+          "description": "Largest difference between a frame's real and expected time, in ms, rounded up.",
+          "minimum": 0,
+          "title": "Max Frame Error Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "frames_measured",
+        "max_frame_error_ms",
+        "frame_time_tolerance_ms",
+        "audio_start_ms",
+        "audio_end_ms"
+      ],
+      "title": "RenderCheck",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "description": "One continuous piece of the source in the output. All ranges are half-open.",
+      "properties": {
+        "clip_ids": {
+          "description": "Edit plan clips in this segment. More than one when clips touch.",
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Clip Ids",
+          "type": "array"
+        },
+        "output_end_frame": {
+          "description": "First output frame after the segment. Exact, unlike the ms value.",
+          "minimum": 0,
+          "title": "Output End Frame",
+          "type": "integer"
+        },
+        "output_end_ms": {
+          "description": "End in the output, in ms, rounded from ``output_end_frame``.",
+          "minimum": 0,
+          "title": "Output End Ms",
+          "type": "integer"
+        },
+        "output_start_frame": {
+          "description": "First output frame. Exact, unlike the ms value.",
+          "minimum": 0,
+          "title": "Output Start Frame",
+          "type": "integer"
+        },
+        "output_start_ms": {
+          "description": "Start in the output, in ms, rounded from ``output_start_frame``.",
+          "minimum": 0,
+          "title": "Output Start Ms",
+          "type": "integer"
+        },
+        "planned_source_end_ms": {
+          "description": "End in the plan, in ms. Material after it was removed, even where the last frame runs past it.",
+          "title": "Planned Source End Ms",
+          "type": "integer"
+        },
+        "source_end_ms": {
+          "description": "Source time reached by the last frame, in ms. Up to one frame before or after the plan's end.",
+          "title": "Source End Ms",
+          "type": "integer"
+        },
+        "source_start_ms": {
+          "description": "Source time shown at ``output_start_ms``, in ms. Exactly the start in the plan.",
+          "title": "Source Start Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "output_start_ms",
+        "output_end_ms",
+        "source_start_ms",
+        "source_end_ms",
+        "planned_source_end_ms",
+        "output_start_frame",
+        "output_end_frame",
+        "clip_ids"
+      ],
+      "title": "Segment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The ``time_map`` artifact: the mapping, the files it belongs to, and proof that it was checked.",
+  "properties": {
+    "edit_plan_sha256": {
+      "description": "Content hash of the edit plan, the same value that an approval records (decision 0010).",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Edit Plan Sha256",
+      "type": "string"
+    },
+    "frame_rate": {
+      "description": "Constant output frame rate, in frames per second, such as ``\"30000/1001\"``.",
+      "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+      "title": "Frame Rate",
+      "type": "string"
+    },
+    "output_duration_ms": {
+      "description": "Length of the output video, in ms.",
+      "exclusiveMinimum": 0,
+      "title": "Output Duration Ms",
+      "type": "integer"
+    },
+    "output_sha256": {
+      "description": "SHA-256 of the rendered video that this map describes.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Output Sha256",
+      "type": "string"
+    },
+    "render_check": {
+      "$ref": "#/$defs/RenderCheck",
+      "description": "Comparison of this map with the timestamps of the rendered video."
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "description": "Version of this format.",
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "segments": {
+      "description": "Segments in output order. They start at 0 and leave no gap.",
+      "items": {
+        "$ref": "#/$defs/Segment"
+      },
+      "minItems": 1,
+      "title": "Segments",
+      "type": "array"
+    },
+    "source_id": {
+      "description": "Phase 2 video ID of the source.",
+      "pattern": "^vid_[0-9a-f]{32}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_sha256": {
+      "description": "SHA-256 of the original file.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "frame_rate",
+    "output_duration_ms",
+    "segments",
+    "source_id",
+    "source_sha256",
+    "edit_plan_sha256",
+    "output_sha256",
+    "render_check"
+  ],
+  "title": "TimeMap",
+  "type": "object"
+}
