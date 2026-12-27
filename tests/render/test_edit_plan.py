@@ -4,15 +4,16 @@ from __future__ import annotations
 
 import copy
 import json
-import sys
-import types
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import pytest
+from pydantic import BaseModel, ValidationError
 
+from backend.core.artifact_registry import get_model
 from backend.core.artifact_store import ArtifactStore
+from backend.core.errors import ArtifactValidationError
 from backend.services.media.models import (
     ContainerClass,
     ProbeReport,
@@ -21,8 +22,8 @@ from backend.services.media.models import (
 )
 from backend.services.render.config import EditPlanConfig
 from backend.services.render.errors import EditPlanInvalid
-from backend.services.render.models import EditPlan
-from backend.services.render.validate import check_against_source, parse_edit_plan
+from backend.services.render.models import Clip, EditPlan, TimeRange
+from backend.services.render.validate import check_against_source, parse_edit_plan, validate_edl
 
 FIXTURES = Path(__file__).parent / "fixtures"
 SCHEMA = Path(__file__).resolve().parents[2] / "schemas" / "artifacts" / "edit_plan.schema.json"
@@ -123,7 +124,9 @@ def test_one_ms_of_overlap_is_rejected():
 
 
 def test_reordered_clips_are_rejected():
-    assert parse_codes(changed(lambda p: p["clips"].reverse())) == ["CLIPS_NOT_CHRONOLOGICAL"]
+    # Both pairs are in the wrong order.
+    codes = parse_codes(changed(lambda p: p["clips"].reverse()))
+    assert codes == ["CLIPS_NOT_CHRONOLOGICAL"] * 2
 
 
 # ---- rules that need only the plan -------------------------------------------------------------
@@ -135,7 +138,7 @@ def test_reordered_clips_are_rejected():
         (lambda p: p["clips"][0]["source"].update(end_ms=0), "CLIP_RANGE_EMPTY"),
         (lambda p: p["clips"][0].update(speed=1.5), "SPEED_NOT_SUPPORTED"),
         (lambda p: p["clips"][0].update(fade_in_ms=20_000, fade_out_ms=10_001), "FADES_TOO_LONG"),
-        (lambda p: p["clips"][1].update(id="c1"), "DUPLICATE_CLIP_ID"),
+        (lambda p: p["clips"][2].update(id="c1"), "DUPLICATE_CLIP_ID"),
         (lambda p: p.update(locked_clip_ids=["c9"]), "UNKNOWN_LOCKED_CLIP"),
         (lambda p: p.update(captions=[]), "RESERVED_FIELD_USED"),
         (lambda p: p.update(overlays={"slide": 1}), "RESERVED_FIELD_USED"),
@@ -236,17 +239,117 @@ def test_pts_must_agree_with_ms(pts: int, time_base: str, codes: list[str]):
         check_against_source(parse_edit_plan(data), report, EditPlanConfig())
 
 
+# ---- every problem at once (decision 0018) -----------------------------------------------------
+
+
+def set_times(plan: Plan, *times: tuple[int, int]) -> None:
+    for clip, (start, end) in zip(plan["clips"], times, strict=True):
+        clip["source"].update(start_ms=start, end_ms=end)
+
+
+def found(plan: Plan) -> list[tuple[str, int | None]]:
+    issues = validate_edl(plan, make_report(load("three_clips")))
+    return [(issue.code, issue.clip_index) for issue in issues]
+
+
+def test_valid_plan_has_no_issues():
+    assert found(load("three_clips")) == []
+    assert (
+        validate_edl(parse_edit_plan(load("three_clips")), make_report(load("three_clips"))) == []
+    )
+
+
+def test_plan_clip_and_source_problems_are_listed_together():
+    def break_everything(plan: Plan) -> None:
+        set_times(plan, (0, 46_000), (45_000, 45_100), (120_000, VIDEO_END_MS + 1))
+        plan["clips"][0].update(speed=1.5, fade_in_ms=50_000)
+        plan["clips"][2]["id"] = "c1"
+        plan.update(version=2, locked_clip_ids=["c9"])
+
+    expected = [
+        ("PARENT_MISMATCH", None),
+        ("UNKNOWN_LOCKED_CLIP", None),
+        ("SPEED_NOT_SUPPORTED", 0),
+        ("FADES_TOO_LONG", 0),
+        ("CLIPS_OVERLAP", 1),
+        ("CLIP_TOO_SHORT", 1),
+        ("DUPLICATE_CLIP_ID", 2),
+        ("CLIP_PAST_SOURCE_END", 2),
+    ]
+    assert found(changed(break_everything)) == expected
+    assert found(changed(break_everything)) == expected
+
+
+def test_clip_inside_a_long_earlier_clip_is_found():
+    times = (0, 100_000), (10_000, 20_000), (50_000, 60_000)
+    plan = changed(lambda p: set_times(p, *times))
+    assert found(plan) == [("CLIPS_OVERLAP", 1), ("CLIPS_OVERLAP", 2)]
+
+
+def test_misplaced_clip_does_not_hide_or_invent_an_overlap():
+    hidden = changed(lambda p: set_times(p, (120_000, 150_000), (0, 30_000), (10_000, 20_000)))
+    assert found(hidden) == [("CLIPS_NOT_CHRONOLOGICAL", 1), ("CLIPS_OVERLAP", 2)]
+    no_overlap = changed(lambda p: set_times(p, (120_000, 150_000), (0, 30_000), (45_000, 90_000)))
+    assert found(no_overlap) == [("CLIPS_NOT_CHRONOLOGICAL", 1)]
+
+
+def test_empty_clip_is_reported_once():
+    plan = changed(lambda p: set_times(p, (0, 30_000), (20_000, 20_000), (120_000, 150_000)))
+    plan["clips"][1]["fade_in_ms"] = 10
+    assert found(plan) == [("CLIP_RANGE_EMPTY", 1)]
+
+
+def test_wrong_types_are_all_reported_but_hide_the_rules():
+    def change(plan: Plan) -> None:
+        plan.pop("plan_id")
+        plan["clips"][0]["speed"] = 1.5
+        plan["clips"][1]["source"]["end_ms"] = "90000"
+        plan["clips"][2]["fade_in_ms"] = -1
+
+    assert found(changed(change)) == [
+        ("SCHEMA_INVALID", None),
+        ("SCHEMA_INVALID", 1),
+        ("SCHEMA_INVALID", 2),
+    ]
+
+
+def test_another_source_still_reports_plan_rules():
+    plan = load("invalid_overlap") | {"source_sha256": "0" * 64}
+    plan["clips"][2]["source"]["end_ms"] = VIDEO_END_MS + 1
+    assert found(plan) == [("SOURCE_FINGERPRINT_MISMATCH", None), ("CLIPS_OVERLAP", 1)]
+
+
+def test_plan_changed_without_validation_is_still_checked():
+    plan = parse_edit_plan(load("three_clips"))
+    broken = plan.model_copy(update={"clips": plan.clips[::-1]})
+    codes = [issue.code for issue in validate_edl(broken, make_report(load("three_clips")))]
+    assert codes == ["CLIPS_NOT_CHRONOLOGICAL"] * 2
+
+
+def test_model_itself_refuses_a_broken_rule_and_names_them_all():
+    data = changed(lambda p: (p["clips"].reverse(), p.update(version=2)))
+    with pytest.raises(ValidationError, match="PARENT_MISMATCH.*CLIPS_NOT_CHRONOLOGICAL"):
+        EditPlan.model_validate(data)
+
+
+def test_version_1_plan_is_rejected():
+    data = load("three_clips")
+    for name in ("schema_version", "plan_id", "created_by"):
+        del data[name]
+    assert parse_codes(data) == ["SCHEMA_INVALID", "SCHEMA_INVALID"]
+
+
 # ---- the artifact ------------------------------------------------------------------------------
 
 
-def test_store_round_trip_keeps_the_plan(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    module = types.ModuleType("backend.core.artifact_models")
-    module.ARTIFACT_MODELS = {"edit_plan": EditPlan}  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "backend.core.artifact_models", module)
+def test_store_uses_the_registered_model(tmp_path: Path):
+    assert get_model("edit_plan") is EditPlan
     store = ArtifactStore(tmp_path)
     store.write("p1", "planning", "edit_plan", load("three_clips"))
     record = store.read("p1", "planning", "edit_plan")
     assert record.data == parse_edit_plan(load("three_clips"))
+    with pytest.raises(ArtifactValidationError, match="CLIPS_OVERLAP"):
+        store.write("p1", "planning", "edit_plan", load("invalid_overlap"))
 
 
 def test_every_field_is_described():
@@ -256,21 +359,25 @@ def test_every_field_is_described():
             assert field.get("description"), f"{model['title']}.{name}"
 
 
-def test_official_fields_are_kept_and_additions_are_known():
-    """Version 2 only adds to the format on ``main``. Holds before and after the schema is regenerated."""
-    official = json.loads(SCHEMA.read_text("utf-8"))
-    ours = EditPlan.model_json_schema()
-    added = {"schema_version", "plan_id", "parent_plan_id", "created_by"}
-    added |= {"captions", "overlays", "audio"}
-    cases = [
-        (official, ours, added, {"plan_id", "created_by"}),
-        (official["$defs"]["Clip"], ours["$defs"]["Clip"], {"teaching_unit_id", "reason"}, set()),
-        (official["$defs"]["TimeRange"], ours["$defs"]["TimeRange"], set(), set()),
-    ]
-    for old, new, may_add, may_require in cases:
-        assert new["properties"].keys() - old["properties"].keys() <= may_add
-        assert set(new["required"]) - set(old["required"]) <= may_require
-        assert set(old["required"]) <= set(new["required"])
-        for name, field in old["properties"].items():
-            for key in ("type", "enum", "const", "default"):
-                assert new["properties"][name].get(key) == field.get(key), f"{name}.{key}"
+def test_committed_schema_matches_the_model():
+    assert json.loads(SCHEMA.read_text("utf-8")) == EditPlan.model_json_schema()
+
+
+@pytest.mark.parametrize(
+    ("model", "required", "optional"),
+    [
+        (
+            EditPlan,
+            {"source_id", "source_sha256", "version", "status", "target_duration_ms", "clips"},
+            {"locked_clip_ids"},
+        ),
+        (Clip, {"id", "source", "operation"}, {"fade_in_ms", "fade_out_ms", "speed"}),
+        (TimeRange, {"start_ms", "end_ms"}, {"start_pts", "end_pts", "time_base"}),
+    ],
+)
+def test_version_1_fields_are_kept(model: type[BaseModel], required: set[str], optional: set[str]):
+    """Version 2 only added fields, so names that other phases already use must stay."""
+    fields = model.model_fields
+    assert required | optional <= fields.keys()
+    assert all(fields[name].is_required() for name in required)
+    assert not any(fields[name].is_required() for name in optional)

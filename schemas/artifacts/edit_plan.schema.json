@@ -2,35 +2,71 @@
   "$defs": {
     "Clip": {
       "additionalProperties": false,
+      "description": "One interval of the source that stays in the output.",
       "properties": {
         "fade_in_ms": {
           "default": 0,
+          "description": "Audio fade at the start, in ms, inside the clip. 0 means none. Does not change the clip length.",
           "minimum": 0,
           "title": "Fade In Ms",
           "type": "integer"
         },
         "fade_out_ms": {
           "default": 0,
+          "description": "Audio fade at the end, in ms, inside the clip. 0 means none. Does not change the clip length.",
           "minimum": 0,
           "title": "Fade Out Ms",
           "type": "integer"
         },
         "id": {
+          "description": "Unique in the plan. Keep it the same across plan versions, because locks refer to it.",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
           "title": "Id",
           "type": "string"
         },
         "operation": {
           "const": "keep",
+          "description": "What to do with the interval. Slide bridges (Phase 14) will add a value.",
           "title": "Operation",
           "type": "string"
         },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why the clip is kept, for the reviewer, in any language. Never used by the renderer.",
+          "title": "Reason"
+        },
         "source": {
-          "$ref": "#/$defs/TimeRange"
+          "$ref": "#/$defs/TimeRange",
+          "description": "The interval to keep, in ms on the source timeline."
         },
         "speed": {
           "default": 1.0,
+          "description": "Reserved. Playback rate with no unit (2.0 is twice as fast). Must be 1.0.",
           "title": "Speed",
           "type": "number"
+        },
+        "teaching_unit_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Knowledge graph teaching unit this clip comes from. Never used by the renderer.",
+          "title": "Teaching Unit Id"
         }
       },
       "required": [
@@ -41,10 +77,24 @@
       "title": "Clip",
       "type": "object"
     },
+    "CreatedBy": {
+      "description": "What produced this version of the plan.",
+      "enum": [
+        "human",
+        "greedy",
+        "cp_sat",
+        "repair",
+        "cut_safety"
+      ],
+      "title": "CreatedBy",
+      "type": "string"
+    },
     "TimeRange": {
       "additionalProperties": false,
+      "description": "Half-open interval ``[start_ms, end_ms)`` on the source timeline.",
       "properties": {
         "end_ms": {
+          "description": "First instant not kept, in ms.",
           "title": "End Ms",
           "type": "integer"
         },
@@ -58,9 +108,11 @@
             }
           ],
           "default": null,
+          "description": "``end_ms`` as a PTS of the source video stream, in ``time_base`` ticks. Evidence only: cuts use ms.",
           "title": "End Pts"
         },
         "start_ms": {
+          "description": "First instant kept, in ms. Can be negative if the source video stream starts before 0.",
           "title": "Start Ms",
           "type": "integer"
         },
@@ -74,11 +126,13 @@
             }
           ],
           "default": null,
+          "description": "``start_ms`` as a PTS of the source video stream, in ``time_base`` ticks. Evidence only: cuts use ms.",
           "title": "Start Pts"
         },
         "time_base": {
           "anyOf": [
             {
+              "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
               "type": "string"
             },
             {
@@ -86,6 +140,7 @@
             }
           ],
           "default": null,
+          "description": "Seconds per tick, such as ``\"1/90000\"``. Required when a PTS is given.",
           "title": "Time Base"
         }
       },
@@ -98,18 +153,38 @@
     }
   },
   "additionalProperties": false,
+  "description": "The ``edit_plan`` artifact: which parts of one source video are kept, in output order.\n\n``schema_version`` 1 is the original format, which carried no number. Version 2 adds the number itself,\n``plan_id``, ``parent_plan_id``, ``created_by``, two notes on each clip and three reserved fields.\nVersion 1 is not read, because its missing IDs could only be invented (decision 0018).",
   "properties": {
+    "audio": {
+      "default": null,
+      "description": "Reserved for audio treatment beyond fades, such as loudness. Must be null.",
+      "title": "Audio",
+      "type": "null"
+    },
+    "captions": {
+      "default": null,
+      "description": "Reserved for captions. Must be null.",
+      "title": "Captions",
+      "type": "null"
+    },
     "clips": {
+      "description": "Kept intervals. The list order is the output order. Chronological and not overlapping.",
       "items": {
         "$ref": "#/$defs/Clip"
       },
+      "minItems": 1,
       "title": "Clips",
       "type": "array"
+    },
+    "created_by": {
+      "$ref": "#/$defs/CreatedBy",
+      "description": "What produced this version."
     },
     "locked_clip_ids": {
       "anyOf": [
         {
           "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
             "type": "string"
           },
           "type": "array"
@@ -119,17 +194,56 @@
         }
       ],
       "default": null,
+      "description": "IDs of clips that later automatic versions must not shorten or remove.",
       "title": "Locked Clip Ids"
     },
+    "overlays": {
+      "default": null,
+      "description": "Reserved for the overlay tracks of Phase 14. Must be null.",
+      "title": "Overlays",
+      "type": "null"
+    },
+    "parent_plan_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "``plan_id`` of the version this one was made from. Null only for version 1.",
+      "title": "Parent Plan Id"
+    },
+    "plan_id": {
+      "description": "Identifies this version of the plan. Every new version gets a new ID.",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 2,
+      "default": 2,
+      "description": "Version of this format. Not the plan revision, which is ``version``.",
+      "title": "Schema Version",
+      "type": "integer"
+    },
     "source_id": {
+      "description": "Phase 2 video ID of the source.",
+      "pattern": "^vid_[0-9a-f]{32}$",
       "title": "Source Id",
       "type": "string"
     },
     "source_sha256": {
+      "description": "SHA-256 of the whole original file, as lowercase hex, copied from the probe report.",
+      "pattern": "^[0-9a-f]{64}$",
       "title": "Source Sha256",
       "type": "string"
     },
     "status": {
+      "description": "Information only. Approval is the backend's record of this plan's hash (decision 0010), and changing\nthis field changes that hash.",
       "enum": [
         "draft",
         "approved"
@@ -138,18 +252,24 @@
       "type": "string"
     },
     "target_duration_ms": {
+      "description": "Output length the user asked for, in ms. The real planned length is ``planned_duration_ms``.",
+      "exclusiveMinimum": 0,
       "title": "Target Duration Ms",
       "type": "integer"
     },
     "version": {
+      "description": "Plan revision, counted from 1.",
+      "minimum": 1,
       "title": "Version",
       "type": "integer"
     }
   },
   "required": [
+    "plan_id",
+    "version",
+    "created_by",
     "source_id",
     "source_sha256",
-    "version",
     "status",
     "target_duration_ms",
     "clips"

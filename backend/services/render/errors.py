@@ -10,11 +10,17 @@ from backend.core.errors import EditorError
 
 @dataclass(frozen=True, slots=True)
 class PlanIssue:
-    """One broken rule. ``clip_id`` is ``None`` when the rule is about the whole plan."""
+    """One broken rule.
+
+    ``clip_index`` is the position in ``clips``, from 0. It is ``None`` when the problem is about the whole
+    plan. When two clips disagree, it is the one later in the list. ``clip_id`` can also name a locked clip
+    that is missing from the plan, and is ``None`` when a clip is too malformed to be read.
+    """
 
     code: str
     message: str
     clip_id: str | None = None
+    clip_index: int | None = None
 
 
 class RenderError(EditorError):

@@ -1,7 +1,7 @@
 """Export the Phase 3 JSON Schemas from the Pydantic models (ADR 0003).
 
-Standalone for the same reason as ``export_derived_schemas.py``: ``scripts/export_schemas.py`` needs
-``ARTIFACT_MODELS``. Once ``time_map`` is registered there, this script can be deleted.
+``scripts/export_schemas.py`` writes the same ``edit_plan`` file, because that model is in
+``ARTIFACT_MODELS``. Once ``time_map`` is registered there too, this script can be deleted.
 """
 
 import json
@@ -11,10 +11,11 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+from backend.services.render.models import EditPlan
 from backend.services.render.time_map import TimeMap
 
 SCHEMA_DIR = REPO_ROOT / "schemas" / "artifacts"
-MODELS = {"time_map": TimeMap}
+MODELS = {"edit_plan": EditPlan, "time_map": TimeMap}
 
 
 def schema_text(name: str) -> str:

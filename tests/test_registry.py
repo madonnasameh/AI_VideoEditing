@@ -4,6 +4,7 @@ import types
 import pytest
 from pydantic import BaseModel
 
+from backend.core import artifact_registry
 from backend.core.artifact_registry import ARTIFACT_TYPE_NAMES, get_model
 from backend.core.errors import SchemaNotAvailable, UnknownArtifactType
 from backend.workers.dummy_stages import DummyDraft, DummyResult, DummySource
@@ -15,8 +16,15 @@ def test_dummy_types_resolve():
     assert get_model("dummy_result") is DummyResult
 
 
-def test_real_type_without_model_raises_schema_not_available(monkeypatch):
-    monkeypatch.delitem(sys.modules, "backend.core.artifact_models", raising=False)
+def test_missing_model_module_falls_back_to_schema_not_available(monkeypatch):
+    real_import_module = artifact_registry.importlib.import_module
+
+    def fake_import_module(name, package=None):
+        if name == "backend.core.artifact_models":
+            raise ModuleNotFoundError(name)
+        return real_import_module(name, package)
+
+    monkeypatch.setattr(artifact_registry.importlib, "import_module", fake_import_module)
     for name in ARTIFACT_TYPE_NAMES:
         with pytest.raises(SchemaNotAvailable):
             get_model(name)
