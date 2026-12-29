@@ -37,6 +37,7 @@ def test_both_pipelines_load():
     dummy = load_manifest(REPO_ROOT / "pipeline_defs" / "dummy.yaml")
     assert [s.id for s in lecture.ordered_stages()] == [
         "ingest",
+        "derive_media",
         "speech",
         "visual",
         "understanding",
