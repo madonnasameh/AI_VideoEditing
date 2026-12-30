@@ -56,7 +56,8 @@ class MediaFixtureConfig(BaseModel):
 
     # Limits every generated clip must respect.
     max_bytes: PosInt = 1_000_000
-    max_build_s: Annotated[float, Field(gt=0)] = 2.0
+    # Generous, because the time depends on what else the computer is doing. Only catches a clip that is far too slow.
+    max_build_s: Annotated[float, Field(gt=0)] = 10.0
     max_duration_ms: PosInt = 60_000
 
     # Encoding. testsrc2 is hard to compress: for 20 s of 640x360 this pair stays below both limits above.
