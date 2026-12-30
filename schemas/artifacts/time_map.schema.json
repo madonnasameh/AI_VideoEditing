@@ -5,14 +5,28 @@
       "description": "Proof that the rendered file has the timing in the map. Written only when every check passed.",
       "properties": {
         "audio_end_ms": {
-          "description": "End of the output audio stream, in ms. AAC can end slightly after the video.",
-          "title": "Audio End Ms",
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "End of the output audio stream, in ms. AAC can end slightly after the video. Null without audio.",
+          "title": "Audio End Ms"
         },
         "audio_start_ms": {
-          "description": "Start of the output audio stream, in ms.",
-          "title": "Audio Start Ms",
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Start of the output audio stream, in ms. Null if the video has no audio.",
+          "title": "Audio Start Ms"
         },
         "frame_time_tolerance_ms": {
           "description": "Largest frame time difference that was allowed, in ms.",

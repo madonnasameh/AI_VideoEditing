@@ -40,12 +40,15 @@ class OutputInterval:
 
 @dataclass(frozen=True, slots=True)
 class MeasuredOutput:
-    """Timestamps read from the rendered file. ``frame_pts`` are in ``time_base`` ticks, in display order."""
+    """Timestamps read from the rendered file. ``frame_pts`` are in ``time_base`` ticks, in display order.
+
+    Both audio times are ``None`` when the file has no audio (decision 0021).
+    """
 
     frame_pts: Sequence[int]
     time_base: Fraction
-    audio_start_ms: int
-    audio_end_ms: int
+    audio_start_ms: int | None
+    audio_end_ms: int | None
 
 
 class Segment(_Strict):
@@ -192,10 +195,10 @@ class RenderCheck(_Strict):
     """Largest difference between a frame's real and expected time, in ms, rounded up."""
     frame_time_tolerance_ms: OutputMs
     """Largest frame time difference that was allowed, in ms."""
-    audio_start_ms: Ms
-    """Start of the output audio stream, in ms."""
-    audio_end_ms: Ms
-    """End of the output audio stream, in ms. AAC can end slightly after the video."""
+    audio_start_ms: Ms | None
+    """Start of the output audio stream, in ms. Null if the video has no audio."""
+    audio_end_ms: Ms | None
+    """End of the output audio stream, in ms. AAC can end slightly after the video. Null without audio."""
 
 
 class TimeMap(TimeMapping):
@@ -277,11 +280,7 @@ def check_render(mapping: TimeMapping, measured: MeasuredOutput, cfg: TimeMapCon
         problems.append(f"the output has {found} frames, expected {expected}")
     if worst_ms > cfg.frame_time_tolerance_ms:
         problems.append(f"a frame is {worst_ms} ms from its expected time")
-    if abs(measured.audio_start_ms) > cfg.av_tolerance_ms:
-        problems.append(f"audio starts at {measured.audio_start_ms} ms, expected 0 ms")
-    if abs(measured.audio_end_ms - mapping.output_duration_ms) > cfg.av_tolerance_ms:
-        end = mapping.output_duration_ms
-        problems.append(f"audio ends at {measured.audio_end_ms} ms, expected {end} ms")
+    problems.extend(_audio_problems(mapping, measured, cfg))
     if problems:
         raise TimeMapMismatch(problems)
     return RenderCheck(
@@ -307,6 +306,23 @@ def build_time_map(
         output_sha256=output_sha256,
         render_check=check,
     )
+
+
+def _audio_problems(
+    mapping: TimeMapping, measured: MeasuredOutput, cfg: TimeMapConfig
+) -> list[str]:
+    start, end = measured.audio_start_ms, measured.audio_end_ms
+    if start is None and end is None:
+        return []  # whether the file should have audio is checked by output_check.py
+    if start is None or end is None:
+        return ["the length of the audio could not be measured"]
+    problems = []
+    if abs(start) > cfg.av_tolerance_ms:
+        problems.append(f"audio starts at {start} ms, expected 0 ms")
+    expected = mapping.output_duration_ms
+    if abs(end - expected) > cfg.av_tolerance_ms:
+        problems.append(f"audio ends at {end} ms, expected {expected} ms")
+    return problems
 
 
 def _check_segment_rounding(segment: Segment, rate: Fraction) -> None:
