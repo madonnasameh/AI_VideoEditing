@@ -52,3 +52,49 @@ class TimeMapMismatch(RenderError):
     def __init__(self, problems: Sequence[str]) -> None:
         self.problems = tuple(problems)
         super().__init__("; ".join(self.problems))
+
+
+class OutputExists(RenderError):
+    """Raised when a file would have to be replaced. A new render needs a new output path."""
+
+    code = "OUTPUT_EXISTS"
+    category = "input"
+    http_status = 409
+
+
+class RenderToolFailed(RenderError):
+    """Raised when FFmpeg reports a failure. ``str()`` holds local paths: log it, never send it to a client.
+
+    Attributes:
+        argv: The call that failed.
+        returncode: Its exit code.
+        stderr_tail: The last lines it wrote to stderr.
+    """
+
+    code = "RENDER_TOOL_FAILED"
+    category = "tool"
+
+    def __init__(self, argv: Sequence[str], returncode: int, stderr_tail: str) -> None:
+        self.argv = tuple(argv)
+        self.returncode = returncode
+        self.stderr_tail = stderr_tail
+        super().__init__(f"FFmpeg failed (exit {returncode})\n{list(argv)}\n{stderr_tail}")
+
+
+class RenderTimeout(RenderError):
+    """Raised when FFmpeg or ffprobe was stopped because it took too long."""
+
+    code = "RENDER_TIMEOUT"
+    category = "tool"
+    http_status = 504
+
+
+class RenderOutputInvalid(RenderError):
+    """Raised when the rendered file is not what was asked for, although FFmpeg reported success."""
+
+    code = "RENDER_OUTPUT_INVALID"
+    category = "verification"
+
+    def __init__(self, problems: Sequence[str]) -> None:
+        self.problems = tuple(problems)
+        super().__init__("; ".join(self.problems))

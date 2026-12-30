@@ -1,4 +1,4 @@
-"""The one place where Phase 3 converts between milliseconds, output frames and audio samples.
+"""The one place where Phase 3 converts between milliseconds, output frames, audio samples and FFmpeg times.
 
 Everything is an exact fraction until the last step, then rounded half-up like Phase 2
 (``floor(x + 1/2)``). Boundaries are always computed from the start of the output, never added up clip by
@@ -41,6 +41,17 @@ def frame_to_ms(frame: int, rate: Fraction) -> int:
 def frame_to_sample(frame: int, rate: Fraction, sample_rate: int) -> int:
     """Audio sample at which a frame starts. Audio is cut or padded to this at every join."""
     return round_half_up(frame * sample_rate / rate)
+
+
+def ms_to_sample(ms: int, sample_rate: int) -> int:
+    """Audio sample nearest to a time. Exact for whole milliseconds at 48 kHz."""
+    return round_half_up(Fraction(ms * sample_rate, 1000))
+
+
+def ms_to_ffmpeg_s(ms: int) -> str:
+    """Write a time for an FFmpeg option, such as ``"-0.040"``. Exact, because no float is involved."""
+    seconds, rest = divmod(abs(ms), 1000)
+    return f"{'-' if ms < 0 else ''}{seconds}.{rest:03d}"
 
 
 def merge_touching_clips(plan: EditPlan) -> list[Run]:

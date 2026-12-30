@@ -10,10 +10,12 @@ from pydantic import BaseModel
 from backend.services.media.derive_models import MediaMetadata, SourceMap
 from backend.services.media.models import ProbeReport
 from backend.services.render.models import EditPlan
+from backend.services.render.report import RenderReport
 
 ARTIFACT_MODELS: dict[str, type[BaseModel]] = {
     "probe_report": ProbeReport,
     "media_metadata": MediaMetadata,
     "source_map": SourceMap,
     "edit_plan": EditPlan,
+    "render_report": RenderReport,
 }
