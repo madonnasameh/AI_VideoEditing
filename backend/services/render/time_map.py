@@ -2,26 +2,29 @@
 
 Within a segment, ``source_ms - output_ms`` is constant, so every lookup is one integer addition. Points and
 intervals behave differently at a cut, because ranges are half-open (decision 0016): convert a range with
-:meth:`TimeMapping.map_interval`, never by converting its two ends.
+:meth:`TimeMapping.map_interval`, or many ranges with :meth:`TimeMapping.remap_intervals`, never by converting
+its two ends.
 """
 
 from __future__ import annotations
 
 from bisect import bisect_right
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from enum import StrEnum
 from fractions import Fraction
 from itertools import pairwise
-from math import ceil
+from math import ceil, floor
+from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, ValidationError, model_validator
 
 from backend.core.cache import content_sha256
 from backend.services.media.derive_models import Sha256
 from backend.services.media.models import Rational
 from backend.services.render.config import TimeMapConfig
-from backend.services.render.errors import TimeMapMismatch
+from backend.services.render.errors import SegmentDrift, TimeMapInvalid, TimeMapMismatch
 from backend.services.render.models import EditPlan, Ms, SafeId, VideoId, _fail, _Strict
 from backend.services.render.timing import frame_to_ms, merge_touching_clips, ms_to_frame
 
@@ -36,6 +39,24 @@ class OutputInterval:
     start_ms: int
     end_ms: int
     segment_index: int
+
+
+class RangeStatus(StrEnum):
+    """What the edit plan did to a source range."""
+
+    KEPT = "kept"  # the plan keeps all of it; rounding to a frame can still trim under one frame
+    CUT = "cut"  # the plan removes a part of it
+    REMOVED = "removed"  # nothing of it is in the output
+
+
+@dataclass(frozen=True, slots=True)
+class RemappedInterval:
+    """One source range and where it went. ``pieces`` is empty exactly when it was removed."""
+
+    source_start_ms: int
+    source_end_ms: int
+    pieces: tuple[OutputInterval, ...]
+    status: RangeStatus
 
 
 @dataclass(frozen=True, slots=True)
@@ -166,6 +187,44 @@ class TimeMapping(_Strict):
                 pieces.append(OutputInterval(start - offset, end - offset, index))
         return pieces
 
+    def remap_intervals(self, intervals: Iterable[tuple[int, int]]) -> list[RemappedInterval]:
+        """Convert many half-open source ranges, such as the words of a transcript.
+
+        Times measured in ``audio.wav`` or the proxy are not source times. Convert them first, with
+        ``MediaHandle.wav_ms_to_source_ms`` or ``MediaHandle.proxy_ms_to_source_ms``.
+
+        Args:
+            intervals: ``(start_ms, end_ms)`` pairs, in any order. They may overlap.
+        Returns:
+            One result for each input, in the same order, including the ranges that were removed.
+        Raises:
+            TypeError: If a time is not an integer. The message gives the position in ``intervals``, from 0.
+            ValueError: If a range is empty or reversed, with the same position.
+        """
+        results = []
+        for position, interval in enumerate(intervals):
+            try:
+                start_ms, end_ms = interval
+                pieces = tuple(self.map_interval(start_ms, end_ms))
+            except (TypeError, ValueError) as exc:
+                raise type(exc)(f"intervals[{position}]: {exc}") from exc
+            status = self._range_status(start_ms, end_ms, pieces)
+            results.append(RemappedInterval(start_ms, end_ms, pieces, status))
+        return results
+
+    def _range_status(
+        self, start_ms: int, end_ms: int, pieces: Sequence[OutputInterval]
+    ) -> RangeStatus:
+        if not pieces:
+            return RangeStatus.REMOVED
+        # Compared with the plan, not with the length of the pieces: the last word before a cut can lose a
+        # few ms because the output ends on a whole frame, although nobody cut it.
+        planned_ms = sum(
+            max(0, min(end_ms, s.planned_source_end_ms) - max(start_ms, s.source_start_ms))
+            for s in self.segments
+        )
+        return RangeStatus.KEPT if planned_ms == end_ms - start_ms else RangeStatus.CUT
+
     @model_validator(mode="after")
     def _output_is_contiguous(self) -> TimeMapping:
         rate = Fraction(self.frame_rate)
@@ -258,8 +317,31 @@ def plan_time_mapping(plan: EditPlan, frame_rate: str) -> TimeMapping:
     )
 
 
+def measure_drift(mapping: TimeMapping, measured: MeasuredOutput) -> list[SegmentDrift]:
+    """Measure how far the first and last frame of each segment are from their planned time.
+
+    Args:
+        mapping: The mapping that the renderer was given.
+        measured: Timestamps read from the rendered file.
+    Returns:
+        One entry per segment, in output order.
+    """
+    rate = Fraction(mapping.frame_rate)
+    return [
+        SegmentDrift(
+            segment_index=index,
+            first_frame_ms=_drift_ms(measured, segment.output_start_frame, rate),
+            last_frame_ms=_drift_ms(measured, segment.output_end_frame - 1, rate),
+        )
+        for index, segment in enumerate(mapping.segments)
+    ]
+
+
 def check_render(mapping: TimeMapping, measured: MeasuredOutput, cfg: TimeMapConfig) -> RenderCheck:
     """Compare a planned mapping with the timestamps of the rendered file.
+
+    Timestamps cannot show which source material a frame holds. That the right material is cut is proved by
+    ``tests/render/test_render.py``, which reads frame numbers and beeps from real renders (decision 0023).
 
     Args:
         mapping: The mapping that the renderer was given.
@@ -268,23 +350,18 @@ def check_render(mapping: TimeMapping, measured: MeasuredOutput, cfg: TimeMapCon
     Returns:
         The evidence to store in the artifact.
     Raises:
-        TimeMapMismatch: If the file differs from the plan. The map is never adjusted to fit the file.
+        TimeMapMismatch: If the file differs from the plan, with the drift of each segment. The map is never
+            adjusted to fit the file.
     """
     rate = Fraction(mapping.frame_rate)
-    expected = mapping.segments[-1].output_end_frame
-    found = len(measured.frame_pts)
-    errors = [abs(pts * measured.time_base - n / rate) for n, pts in enumerate(measured.frame_pts)]
-    worst_ms = ceil(max(errors, default=Fraction(0)) * 1000)
-    problems = []
-    if found != expected:
-        problems.append(f"the output has {found} frames, expected {expected}")
-    if worst_ms > cfg.frame_time_tolerance_ms:
-        problems.append(f"a frame is {worst_ms} ms from its expected time")
-    problems.extend(_audio_problems(mapping, measured, cfg))
+    frames = range(len(measured.frame_pts))
+    errors = [ceil(abs(_frame_error_ms(measured, frame, rate))) for frame in frames]
+    worst_ms = max(errors, default=0)
+    problems = _frame_problems(mapping, errors, cfg) + _audio_problems(mapping, measured, cfg)
     if problems:
-        raise TimeMapMismatch(problems)
+        raise TimeMapMismatch(problems, measure_drift(mapping, measured))
     return RenderCheck(
-        frames_measured=found,
+        frames_measured=len(errors),
         max_frame_error_ms=worst_ms,
         frame_time_tolerance_ms=cfg.frame_time_tolerance_ms,
         audio_start_ms=measured.audio_start_ms,
@@ -306,6 +383,58 @@ def build_time_map(
         output_sha256=output_sha256,
         render_check=check,
     )
+
+
+def load_time_map(path: Path, *, output_sha256: str) -> TimeMap:
+    """Read a stored time map and check that it belongs to a video.
+
+    Args:
+        path: The ``<name>.time_map.json`` file beside the video.
+        output_sha256: SHA-256 of the video, as recorded in its ``render_report``.
+    Returns:
+        The validated time map.
+    Raises:
+        FileNotFoundError: If there is no such file.
+        TimeMapInvalid: If the file is not valid JSON or breaks the schema.
+        TimeMapMismatch: If the map describes a different video.
+    """
+    try:
+        time_map = TimeMap.model_validate_json(path.read_bytes())
+    except ValidationError as exc:
+        raise TimeMapInvalid(f"{path.name} is not a valid time map: {exc}") from exc
+    time_map.require_output(output_sha256)
+    return time_map
+
+
+def _frame_error_ms(measured: MeasuredOutput, frame: int, rate: Fraction) -> Fraction:
+    """Real time minus planned time of one output frame. Exact."""
+    return (measured.frame_pts[frame] * measured.time_base - frame / rate) * 1000
+
+
+def _drift_ms(measured: MeasuredOutput, frame: int, rate: Fraction) -> int | None:
+    if frame >= len(measured.frame_pts):
+        return None
+    error = _frame_error_ms(measured, frame, rate)
+    # Away from 0, so that a small drift is never reported as none.
+    return ceil(error) if error > 0 else floor(error)
+
+
+def _frame_problems(
+    mapping: TimeMapping, errors_ms: Sequence[int], cfg: TimeMapConfig
+) -> list[str]:
+    expected = mapping.segments[-1].output_end_frame
+    problems = []
+    if len(errors_ms) != expected:
+        problems.append(f"the output has {len(errors_ms)} frames, expected {expected}")
+    late = [n for n, error in enumerate(errors_ms) if error > cfg.frame_time_tolerance_ms]
+    if late:
+        index = bisect_right(mapping.segments, late[0], key=lambda s: s.output_end_frame)
+        where = f"segment {index}" if index < len(mapping.segments) else "no planned segment"
+        problems.append(
+            f"a frame is {max(errors_ms)} ms from its expected time; "
+            f"the first wrong one is frame {late[0]}, in {where}"
+        )
+    return problems
 
 
 def _audio_problems(

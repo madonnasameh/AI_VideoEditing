@@ -23,6 +23,19 @@ class PlanIssue:
     clip_index: int | None = None
 
 
+@dataclass(frozen=True, slots=True)
+class SegmentDrift:
+    """How far one segment of a rendered file is from its planned time.
+
+    Each value is the real time minus the planned time, in ms, rounded away from 0. It is ``None`` when the
+    file has no such frame.
+    """
+
+    segment_index: int
+    first_frame_ms: int | None
+    last_frame_ms: int | None
+
+
 class RenderError(EditorError):
     """Base class for all Phase 3 failures."""
 
@@ -44,14 +57,27 @@ class EditPlanInvalid(RenderError):
 
 
 class TimeMapMismatch(RenderError):
-    """Raised when a rendered file does not have the timing its plan predicts. Do not publish it."""
+    """Raised when a rendered file does not have the timing its plan predicts. Do not publish it.
+
+    Attributes:
+        problems: Every difference found, in plain words.
+        drift: Drift of each segment. Empty if the timing of the file was not measured.
+    """
 
     code = "TIME_MAP_MISMATCH"
     category = "verification"
 
-    def __init__(self, problems: Sequence[str]) -> None:
+    def __init__(self, problems: Sequence[str], drift: Sequence[SegmentDrift] = ()) -> None:
         self.problems = tuple(problems)
+        self.drift = tuple(drift)
         super().__init__("; ".join(self.problems))
+
+
+class TimeMapInvalid(RenderError):
+    """Raised when a stored time map is not valid JSON or breaks its schema."""
+
+    code = "TIME_MAP_INVALID"
+    category = "validation"
 
 
 class OutputExists(RenderError):
