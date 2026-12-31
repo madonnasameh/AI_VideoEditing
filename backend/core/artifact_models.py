@@ -11,6 +11,7 @@ from backend.services.media.derive_models import MediaMetadata, SourceMap
 from backend.services.media.models import ProbeReport
 from backend.services.render.models import EditPlan
 from backend.services.render.report import RenderReport
+from backend.services.render.time_map import TimeMap
 
 ARTIFACT_MODELS: dict[str, type[BaseModel]] = {
     "probe_report": ProbeReport,
@@ -18,4 +19,5 @@ ARTIFACT_MODELS: dict[str, type[BaseModel]] = {
     "source_map": SourceMap,
     "edit_plan": EditPlan,
     "render_report": RenderReport,
+    "time_map": TimeMap,
 }

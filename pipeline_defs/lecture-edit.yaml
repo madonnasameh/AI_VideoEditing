@@ -69,13 +69,19 @@ stages:
   - id: render
     description: Render the edit decision list and verify the output.
     inputs: [edit_plan]
-    outputs: [render_report]
+    outputs: [render_report, time_map]
     tools: [ffmpeg, ffprobe]
-    validation: [decode_ok, duration_within_tolerance, output_sha256_recorded]
+    validation:
+      - source_fingerprint_matches
+      - decode_ok
+      - streams_as_expected
+      - duration_within_tolerance
+      - time_map_matches_output
+      - output_sha256_recorded
     requires_approval: false
-    max_revisions: 2
-    timeout_seconds: 3600
-    cache_key_fields: [encoder, output_format]
+    max_revisions: 3
+    timeout_seconds: 21600
+    cache_key_fields: [source_sha256, probe_report_sha256, render_config, ffmpeg_version, ffprobe_version]
 
   - id: qa
     description: Run technical and educational checks on the render.

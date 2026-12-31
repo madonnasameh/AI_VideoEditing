@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import subprocess
 import sys
+import time
+from pathlib import Path
 
 import pytest
 
 from backend.services.media.errors import ToolNotFound
 from backend.services.render.errors import RenderTimeout, RenderToolFailed
-from backend.services.render.ffmpeg import run_ffmpeg
+from backend.services.render.ffmpeg import Deadline, run_ffmpeg
 
 NOISY = "import sys\nfor n in range(5000): print('line', n, file=sys.stderr)\nsys.exit({code})"
 
@@ -44,3 +47,58 @@ def test_missing_program_and_string_command():
         run_ffmpeg(["no-such-ffmpeg"], timeout_s=5, stderr_tail_lines=50)
     with pytest.raises(TypeError):
         run_ffmpeg("ffmpeg -version", timeout_s=5, stderr_tail_lines=50)
+
+
+# A launcher that starts the program doing the work, as ffmpeg.exe can be on Windows.
+LAUNCHER = """
+import subprocess, sys
+worker = '''
+import sys, time
+while True:
+    with open(sys.argv[1], "a") as beat:
+        beat.write("x")
+    time.sleep(0.05)
+'''
+subprocess.run([sys.executable, "-c", worker, sys.argv[1]])
+"""
+
+
+def assert_worker_has_stopped(beat: Path) -> None:
+    size = beat.stat().st_size
+    assert size > 0
+    time.sleep(0.5)
+    assert beat.stat().st_size == size
+
+
+def test_timeout_also_stops_the_processes_it_started(tmp_path: Path):
+    beat = tmp_path / "beat"
+    with pytest.raises(RenderTimeout) as caught:
+        run_ffmpeg([*python(LAUNCHER), str(beat)], timeout_s=3, stderr_tail_lines=5)
+    assert caught.value.argv[-1] == str(beat)
+    assert_worker_has_stopped(beat)
+
+
+def test_ctrl_c_also_stops_the_processes_it_started(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    beat = tmp_path / "beat"
+    real = subprocess.Popen.wait
+
+    def interrupted(self: subprocess.Popen[bytes], timeout: float | None = None) -> int:
+        if timeout != 77:
+            return real(self, timeout)
+        while not (beat.exists() and beat.stat().st_size):
+            time.sleep(0.05)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(subprocess.Popen, "wait", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        run_ffmpeg([*python(LAUNCHER), str(beat)], timeout_s=77, stderr_tail_lines=5)
+    assert_worker_has_stopped(beat)
+
+
+def test_deadline_shortens_a_timeout_and_then_refuses():
+    assert Deadline(100).limit(5) == 5
+    assert 0 < Deadline(100).limit(500) <= 100
+    with pytest.raises(RenderTimeout, match="did not finish"):
+        Deadline(0).limit(5)

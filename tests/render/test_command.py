@@ -298,11 +298,11 @@ def test_notes_in_the_plan_never_reach_the_command():
 def test_ffmpeg_is_started_without_a_shell(monkeypatch: pytest.MonkeyPatch):
     calls: list[tuple[Any, dict[str, Any]]] = []
 
-    def fake_run(argv: Any, **options: Any) -> SimpleNamespace:
+    def fake_popen(argv: Any, **options: Any) -> SimpleNamespace:
         calls.append((argv, options))
-        return SimpleNamespace(returncode=0)
+        return SimpleNamespace(wait=lambda timeout: 0)
 
-    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(subprocess, "Popen", fake_popen)
     argv = ["ffmpeg", *SHELL_NAMES]
     run_ffmpeg(argv, timeout_s=1, stderr_tail_lines=1)
     ((started, options),) = calls
@@ -338,8 +338,13 @@ def test_ffmpeg_only_ever_writes_to_a_temporary_file(
     monkeypatch.setattr(render_module, "run_ffmpeg", write_then_fail)
     for _ in range(2):
         with pytest.raises(RenderToolFailed):
-            render_module.render(plan, source, final, CFG, probe_report=report)
-        assert list(final.parent.iterdir()) == []  # the half-written file is gone too
+            render_module.render(
+                plan, source, final, CFG, probe_report=report, output_root=final.parent
+            )
+        # The half-written file is gone too. Only the reason is left, and it does not block a new attempt.
+        assert [path.name for path in final.parent.iterdir()] == [
+            f"{final.stem}.render_report.json"
+        ]
 
     first, second = written
     assert first.parent != second.parent  # two renders never share a file

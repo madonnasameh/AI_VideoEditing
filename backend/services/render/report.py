@@ -1,14 +1,28 @@
-"""Pydantic v2 model of the ``render_report`` artifact: what was rendered, how, and what was measured."""
+"""Pydantic v2 models of a render's result: the ``render_report`` artifact, and the report of a failure.
+
+Both are saved as ``<name>.render_report.json`` and differ in ``status``. Only a success is an artifact type, so
+a failure cannot be stored, cached or read by a later stage (decision 0024).
+"""
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from typing import Annotated, Literal
 
 from pydantic import Field
 
 from backend.services.media.derive_models import Sha256
+from backend.services.media.errors import IngestError
 from backend.services.media.models import Rational
 from backend.services.render.config import RenderConfig
+from backend.services.render.errors import (
+    EditPlanInvalid,
+    RenderError,
+    RenderOutputInvalid,
+    RenderTimeout,
+    RenderToolFailed,
+    TimeMapMismatch,
+)
 from backend.services.render.models import SafeId, VideoId, _Strict
 
 NonNegMs = Annotated[int, Field(strict=True, ge=0)]
@@ -20,8 +34,12 @@ class RenderReport(_Strict):
     ``argv`` and ``filter_graph`` can hold local paths. Do not send them to a client.
     """
 
-    schema_version: Literal[2] = 2
-    """Version of this format. Version 1 was the Phase 0 draft, which had no number."""
+    schema_version: Literal[3] = 3
+    """Version of this format. Version 3 added ``status`` and ``output_file``."""
+    status: Literal["succeeded"] = "succeeded"
+    """Tells this file apart from a :class:`FailedRenderReport`."""
+    output_file: Annotated[str, Field(min_length=1)]
+    """Path of the rendered video inside the output folder, with ``/`` between its parts."""
     plan_id: SafeId
     """``plan_id`` of the edit plan."""
     plan_version: Annotated[int, Field(strict=True, ge=1)]
@@ -70,3 +88,76 @@ class RenderReport(_Strict):
     """The configuration of the render."""
     warnings: list[str]
     """Things a reviewer should know, each as ``CODE: message``."""
+
+
+class RenderFailure(_Strict):
+    """Why a render failed. ``message``, ``problems``, ``argv`` and ``stderr_tail`` can hold local paths."""
+
+    code: str
+    """Stable name of the error, such as ``RENDER_TIMEOUT``."""
+    category: str
+    """Kind of error, such as ``tool`` or ``verification``."""
+    message: str
+    """What went wrong, in one line."""
+    problems: list[str]
+    """Every problem found, if a check can find several. Otherwise empty."""
+    argv: list[str] | None
+    """The FFmpeg call that failed. Null if no call failed."""
+    returncode: int | None
+    """Exit code of that call. Null if it was stopped or no call failed."""
+    stderr_tail: str | None
+    """Last lines that the call wrote to stderr. Null if no call failed."""
+
+
+class FailedRenderReport(_Strict):
+    """Saved instead of a :class:`RenderReport` when a render fails. There is no video beside it."""
+
+    schema_version: Literal[3] = 3
+    """Version of this format, shared with :class:`RenderReport`."""
+    status: Literal["failed"] = "failed"
+    """Tells this file apart from a :class:`RenderReport`."""
+    plan_id: SafeId
+    """``plan_id`` of the edit plan."""
+    plan_version: Annotated[int, Field(strict=True, ge=1)]
+    """``version`` of the edit plan."""
+    edit_plan_sha256: Sha256
+    """Content hash of the edit plan."""
+    source_id: VideoId
+    """Phase 2 video ID of the source."""
+    source_sha256: Sha256
+    """SHA-256 that the plan expects of the original file."""
+    ffmpeg_version: str | None
+    """Version of FFmpeg. Null if it could not be read."""
+    settings: RenderConfig
+    """The configuration of the render."""
+    error: RenderFailure
+    """What went wrong."""
+
+
+def failure_from(exc: Exception) -> RenderFailure:
+    """Describe an exception as data.
+
+    Args:
+        exc: Any error that ended a render.
+    Returns:
+        Its code, message and evidence. An error without a code gets ``INTERNAL_ERROR``.
+    """
+    known = isinstance(exc, RenderError | IngestError)
+    lines = str(exc).splitlines()
+    called = isinstance(exc, RenderToolFailed | RenderTimeout) and bool(exc.argv)
+    return RenderFailure(
+        code=exc.code if known else "INTERNAL_ERROR",
+        category=exc.category if known else "internal",
+        message=lines[0] if known and lines else f"{type(exc).__name__}: {exc}",
+        problems=list(_problems(exc)),
+        argv=list(exc.argv) if called else None,
+        returncode=exc.returncode if isinstance(exc, RenderToolFailed) else None,
+        stderr_tail=exc.stderr_tail if called else None,
+    )
+
+
+def _problems(exc: Exception) -> Iterator[str]:
+    if isinstance(exc, RenderOutputInvalid | TimeMapMismatch):
+        yield from exc.problems
+    elif isinstance(exc, EditPlanInvalid):
+        yield from (f"{issue.code}: {issue.message}" for issue in exc.issues)

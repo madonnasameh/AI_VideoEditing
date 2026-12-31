@@ -70,7 +70,7 @@ class RenderConfig(BaseModel):
     # The cap is the timeout of the render stage in lecture-edit.yaml.
     timeout_floor_s: Annotated[float, Field(gt=0)] = 120.0
     timeout_per_media_s: Annotated[float, Field(gt=0)] = 2.0
-    timeout_cap_s: Annotated[float, Field(gt=0)] = 3_600.0
+    timeout_cap_s: Annotated[float, Field(gt=0)] = 21_600.0
     probe_timeout_s: Annotated[float, Field(gt=0)] = 600.0
     stderr_tail_lines: Annotated[int, Field(gt=0)] = 50
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 from bisect import bisect_right
 from collections.abc import Callable, Sequence
 from fractions import Fraction
@@ -18,7 +19,6 @@ import numpy as np
 import pytest
 
 from backend.services.media.config import IngestConfig
-from backend.services.media.errors import SourceModified
 from backend.services.media.models import ContainerClass, ProbeReport
 from backend.services.media.probe import probe_file, read_packet_pts
 from backend.services.media.proc import run_tool
@@ -31,11 +31,14 @@ from backend.services.render.errors import (
     RenderOutputInvalid,
     RenderTimeout,
     RenderToolFailed,
+    SourceChangedError,
     TimeMapMismatch,
+    UnsafeOutputPath,
 )
+from backend.services.render.ffmpeg import Deadline
 from backend.services.render.models import EditPlan
 from backend.services.render.render import render
-from backend.services.render.report import RenderReport
+from backend.services.render.report import FailedRenderReport, RenderReport
 from backend.services.render.time_map import TimeMap
 from tests.fixtures.media import detect_beeps
 
@@ -125,7 +128,7 @@ def plan_for(report: ProbeReport, *clips: tuple[int, int], fade_ms: int = 0) -> 
 def cut(source: Source, output: Path, *clips: tuple[int, int], **options: Any) -> RenderReport:
     path, report = source
     plan = plan_for(report, *clips, **options)
-    return render(plan, path, output, FAST, probe_report=report)
+    return render(plan, path, output, FAST, probe_report=report, output_root=output.parent)
 
 
 def load_map(output: Path) -> TimeMap:
@@ -172,6 +175,15 @@ def assert_beeps_follow_map(output: Path, source_beeps: list[int]) -> None:
 
 def leftovers(folder: Path) -> list[str]:
     return sorted(path.name for path in folder.iterdir())
+
+
+def assert_only_failure(output: Path, code: str | None = None) -> FailedRenderReport:
+    """The reason is the only file left."""
+    name = f"{output.stem}.render_report.json"
+    assert leftovers(output.parent) == [name]
+    failed = FailedRenderReport.model_validate_json(output.with_name(name).read_bytes())
+    assert code in (None, failed.error.code)
+    return failed
 
 
 @pytest.fixture(scope="module")
@@ -439,7 +451,7 @@ def test_existing_output_is_never_replaced(numbered: Source, out: Path):
 
 def test_source_cannot_be_the_output(numbered: Source):
     before = sha256_file(numbered[0])
-    with pytest.raises(OutputExists):
+    with pytest.raises(UnsafeOutputPath):
         cut(numbered, numbered[0], (0, 1_000))
     assert sha256_file(numbered[0]) == before
 
@@ -454,7 +466,7 @@ def test_bad_output_paths(numbered: Source, tmp_path: Path):
 def test_plan_past_the_end_is_refused(numbered: Source, out: Path):
     with pytest.raises(EditPlanInvalid, match="CLIP_PAST_SOURCE_END"):
         cut(numbered, out, (0, 60_000))
-    assert leftovers(out.parent) == []
+    assert_only_failure(out)
 
 
 def test_changed_source_is_refused(numbered: Source, tmp_path: Path, out: Path):
@@ -462,11 +474,11 @@ def test_changed_source_is_refused(numbered: Source, tmp_path: Path, out: Path):
     data = bytearray(numbered[0].read_bytes())
     data[len(data) // 2] ^= 0xFF  # same size, other content
     copy.write_bytes(data)
-    with pytest.raises(SourceModified):
+    with pytest.raises(SourceChangedError):
         cut((copy, numbered[1]), out, (0, 1_000))
-    with pytest.raises(SourceModified):
+    with pytest.raises(SourceChangedError):
         cut((tmp_path / "gone.mp4", numbered[1]), out, (0, 1_000))
-    assert leftovers(out.parent) == []
+    assert_only_failure(out)
 
 
 def test_source_that_changes_during_the_render_is_refused(
@@ -481,9 +493,9 @@ def test_source_that_changes_during_the_render_is_refused(
         return real(*args, **kwargs)
 
     monkeypatch.setattr(render_module, "verify_output", touch_then_verify)
-    with pytest.raises(SourceModified, match="during"):
+    with pytest.raises(SourceChangedError, match="during"):
         cut((copy, numbered[1]), out, (0, 1_000))
-    assert leftovers(out.parent) == []
+    assert_only_failure(out)
 
 
 Breaker = Callable[[Path], None]
@@ -514,7 +526,7 @@ def test_wrong_file_is_rejected_although_ffmpeg_succeeded(
     monkeypatch.setattr(render_module, "run_ffmpeg", run_then_damage)
     with pytest.raises(error):
         cut(numbered, out, (0, 1_000))
-    assert leftovers(out.parent) == []
+    assert_only_failure(out)
 
 
 def overwrite_middle(path: Path) -> None:
@@ -538,7 +550,7 @@ def test_damage_inside_the_source_is_not_hidden(numbered: Source, tmp_path: Path
     probe = numbered[1].model_copy(update={"sha256": sha256_file(copy)})
     with pytest.raises(RenderToolFailed):
         cut((copy, probe), out, (0, 12_000))
-    assert leftovers(out.parent) == []
+    assert_only_failure(out)
 
 
 def test_ffmpeg_failure_and_timeout_leave_nothing(numbered: Source, tmp_path: Path, out: Path):
@@ -553,8 +565,8 @@ def test_ffmpeg_failure_and_timeout_leave_nothing(numbered: Source, tmp_path: Pa
     hurried = FAST.model_copy(update={"timeout_cap_s": 0.01})
     plan = plan_for(numbered[1], (0, 10_000))
     with pytest.raises(RenderTimeout):
-        render(plan, numbered[0], out, hurried, probe_report=numbered[1])
-    assert leftovers(out.parent) == []
+        render(plan, numbered[0], out, hurried, probe_report=numbered[1], output_root=out.parent)
+    assert_only_failure(out)
 
 
 def test_failed_publish_leaves_nothing(
@@ -571,3 +583,155 @@ def test_failed_publish_leaves_nothing(
     with pytest.raises(PermissionError):
         cut(numbered, out, (0, 1_000))
     assert leftovers(out.parent) == []
+
+
+# ---- failure reports and interruptions ---------------------------------------------------------
+def test_failure_is_saved_and_the_next_attempt_replaces_it(
+    numbered: Source, out: Path, monkeypatch: pytest.MonkeyPatch
+):
+    with monkeypatch.context() as patch:
+        patch.setattr(render_module, "run_ffmpeg", fail_like_ffmpeg)
+        with pytest.raises(RenderToolFailed):
+            cut(numbered, out, (0, 1_000))
+    failed = assert_only_failure(out, "RENDER_TOOL_FAILED")
+    assert failed.error.message == "FFmpeg failed (exit 187)"
+    assert (failed.error.returncode, failed.error.stderr_tail) == (187, "no space left")
+    assert failed.error.argv is not None
+    assert failed.plan_id == "render_test"
+
+    report = cut(numbered, out, (0, 1_000))
+    assert report.output_file == "cut.mp4"
+    saved = json.loads(out.with_name("cut.render_report.json").read_text("utf-8"))
+    assert saved["status"] == "succeeded"
+
+
+def fail_like_ffmpeg(argv: list[str], **_: Any) -> None:
+    Path(argv[-1].removeprefix("file:")).write_bytes(b"half")
+    raise RenderToolFailed(argv, 187, "no space left")
+
+
+def test_every_problem_of_a_wrong_plan_is_in_the_report(numbered: Source, out: Path):
+    with pytest.raises(EditPlanInvalid):
+        cut(numbered, out, (0, 100), (5_000, 60_000))
+    failed = assert_only_failure(out, "EDIT_PLAN_INVALID")
+    codes = [problem.split(":")[0] for problem in failed.error.problems]
+    assert codes == ["CLIP_TOO_SHORT", "CLIP_PAST_SOURCE_END"]
+
+
+def test_unexpected_error_is_reported_too(
+    numbered: Source, out: Path, monkeypatch: pytest.MonkeyPatch
+):
+    def full_disk(*_: Any, **__: Any) -> None:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(render_module, "run_ffmpeg", full_disk)
+    with pytest.raises(OSError, match="disk full"):
+        cut(numbered, out, (0, 1_000))
+    assert assert_only_failure(out, "INTERNAL_ERROR").error.message == "OSError: disk full"
+
+
+def test_plan_for_another_file_is_a_changed_source(numbered: Source, out: Path):
+    plan = plan_for(numbered[1], (0, 1_000)).model_copy(update={"source_sha256": "b" * 64})
+    with pytest.raises(SourceChangedError):
+        render(plan, numbered[0], out, FAST, probe_report=numbered[1], output_root=out.parent)
+    assert_only_failure(out, "SOURCE_CHANGED")
+
+
+def test_output_outside_the_root_writes_nothing(numbered: Source, out: Path, tmp_path: Path):
+    plan = plan_for(numbered[1], (0, 1_000))
+    outside = tmp_path / "elsewhere.mp4"
+    with pytest.raises(UnsafeOutputPath):
+        render(plan, numbered[0], outside, FAST, probe_report=numbered[1], output_root=out.parent)
+    assert leftovers(tmp_path) == ["out"]
+    assert leftovers(out.parent) == []
+
+
+def test_ctrl_c_during_ffmpeg_leaves_nothing(
+    numbered: Source, out: Path, monkeypatch: pytest.MonkeyPatch
+):
+    real = subprocess.Popen.wait
+    interrupted: list[int] = []
+
+    def wait(self: subprocess.Popen[bytes], timeout: float | None = None) -> int:
+        if "-/filter_complex" in self.args and not interrupted:
+            interrupted.append(self.pid)
+            raise KeyboardInterrupt
+        return real(self, timeout)
+
+    monkeypatch.setattr(subprocess.Popen, "wait", wait)
+    with pytest.raises(KeyboardInterrupt):
+        cut(numbered, out, (0, 10_000))
+    assert interrupted
+    assert leftovers(out.parent) == []
+
+
+@pytest.mark.parametrize("step", ["verify_output", "atomic_write_json"])
+def test_ctrl_c_after_ffmpeg_leaves_nothing(
+    numbered: Source, out: Path, monkeypatch: pytest.MonkeyPatch, step: str
+):
+    def interrupt(*_: Any, **__: Any) -> None:
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(render_module, step, interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        cut(numbered, out, (0, 1_000))
+    assert leftovers(out.parent) == []
+
+
+@pytest.mark.parametrize("last", ["cut.mp4", "cut.time_map.json", "cut.render_report.json"])
+def test_ctrl_c_right_after_a_file_was_moved_leaves_nothing(
+    numbered: Source, out: Path, monkeypatch: pytest.MonkeyPatch, last: str
+):
+    real = os.replace
+
+    def move_then_interrupt(source: Any, target: Any) -> None:
+        real(source, target)
+        if Path(target) == out.with_name(last):
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(render_module.os, "replace", move_then_interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        cut(numbered, out, (0, 1_000))
+    assert leftovers(out.parent) == []
+
+
+def test_file_that_appears_during_the_render_is_kept(
+    numbered: Source, out: Path, monkeypatch: pytest.MonkeyPatch
+):
+    real = render_module.verify_output
+
+    def someone_else_writes(*args: Any, **kwargs: Any) -> Any:
+        out.with_name("cut.render_report.json").write_text('{"status": "succeeded"}')
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(render_module, "verify_output", someone_else_writes)
+    with pytest.raises(OutputExists):
+        cut(numbered, out, (0, 1_000))
+    assert leftovers(out.parent) == ["cut.render_report.json"]
+    assert "succeeded" in out.with_name("cut.render_report.json").read_text()
+
+
+def test_late_result_is_not_published(numbered: Source, out: Path, monkeypatch: pytest.MonkeyPatch):
+    real = render_module.verify_output
+    deadline = Deadline(600)
+
+    def slow(*args: Any, **kwargs: Any) -> Any:
+        output = real(*args, **kwargs)
+        monkeypatch.setattr(deadline, "_ends", 0.0)
+        return output
+
+    monkeypatch.setattr(render_module, "verify_output", slow)
+    plan = plan_for(numbered[1], (0, 1_000))
+    with pytest.raises(RenderTimeout, match="did not finish"):
+        render(
+            plan, numbered[0], out, FAST, probe_report=numbered[1], output_root=out.parent, deadline=deadline
+        )  # fmt: skip
+    assert_only_failure(out, "RENDER_TIMEOUT")
+
+
+def test_length_is_the_plan_rounded_to_half_a_frame(media_dir: Path, out: Path):
+    # 30 fps: 2 clips of 1015 ms are 60.9 frames, so 61 frames, 2033 ms.
+    path = make_numbered(media_dir / "length.mp4")
+    report = cut((path, report_for(path)), out, (0, 1_015), (3_000, 4_015))
+    assert report.video_duration_ms == 2_033
+    assert abs(report.duration_error_ms) <= 17 + FAST.time_map.av_tolerance_ms

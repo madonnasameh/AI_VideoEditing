@@ -11,8 +11,9 @@ import pytest
 
 from backend.core.artifact_store import ArtifactStore
 from backend.services.media.consumer import MediaWorkspace
-from backend.services.media.errors import SourceModified, VideoNotFound
+from backend.services.media.errors import VideoNotFound
 from backend.services.render.config import RenderConfig
+from backend.services.render.errors import SourceChangedError
 from backend.services.render.models import EditPlan
 from backend.services.render.plan_io import from_manual_clips
 from backend.services.render.render import render_from_workspace
@@ -35,7 +36,9 @@ def stored(tmp_path: Path, nonzero_start_time: Any) -> Stored:
 
 def test_renders_the_original_that_the_plan_names(stored: Stored, tmp_path: Path):
     ws, video_id, plan = stored
-    report = render_from_workspace(ws, PROJECT, plan, tmp_path / "cut.mp4", FAST)
+    report = render_from_workspace(
+        ws, PROJECT, plan, tmp_path / "cut.mp4", FAST, output_root=tmp_path
+    )
     assert report.source_id == video_id
     used = Path(report.argv[report.argv.index("-i") + 1].removeprefix("file:"))
     assert used.parent.name == "original"  # not the proxy
@@ -44,7 +47,9 @@ def test_renders_the_original_that_the_plan_names(stored: Stored, tmp_path: Path
 
 def test_report_is_a_registered_artifact(stored: Stored, tmp_path: Path):
     ws, _, plan = stored
-    report = render_from_workspace(ws, PROJECT, plan, tmp_path / "cut.mp4", FAST)
+    report = render_from_workspace(
+        ws, PROJECT, plan, tmp_path / "cut.mp4", FAST, output_root=tmp_path
+    )
     store = ArtifactStore(tmp_path / "data")
     store.write(PROJECT, "render", "render_report", report)
     assert store.read(PROJECT, "render", "render_report").data == report
@@ -54,14 +59,14 @@ def test_unknown_source_is_refused(stored: Stored, tmp_path: Path):
     ws, _, plan = stored
     other = plan.model_copy(update={"source_id": "vid_" + "f" * 32})
     with pytest.raises(VideoNotFound):
-        render_from_workspace(ws, PROJECT, other, tmp_path / "cut.mp4", FAST)
+        render_from_workspace(ws, PROJECT, other, tmp_path / "cut.mp4", FAST, output_root=tmp_path)
 
 
 def test_plan_for_other_content_is_refused(stored: Stored, tmp_path: Path):
     ws, _, plan = stored
     other = plan.model_copy(update={"source_sha256": "b" * 64})
-    with pytest.raises(SourceModified):
-        render_from_workspace(ws, PROJECT, other, tmp_path / "cut.mp4", FAST)
+    with pytest.raises(SourceChangedError):
+        render_from_workspace(ws, PROJECT, other, tmp_path / "cut.mp4", FAST, output_root=tmp_path)
 
 
 def test_original_that_was_changed_is_refused(stored: Stored, tmp_path: Path):
@@ -71,6 +76,6 @@ def test_original_that_was_changed_is_refused(stored: Stored, tmp_path: Path):
     data = bytearray(original.read_bytes())
     data[-1] ^= 0xFF
     original.write_bytes(data)
-    with pytest.raises(SourceModified):
-        render_from_workspace(ws, PROJECT, plan, tmp_path / "cut.mp4", FAST)
+    with pytest.raises(SourceChangedError):
+        render_from_workspace(ws, PROJECT, plan, tmp_path / "cut.mp4", FAST, output_root=tmp_path)
     assert not (tmp_path / "cut.mp4").exists()

@@ -22,6 +22,7 @@ from backend.services.media.verify import (
 from backend.services.render.command import RenderSpec
 from backend.services.render.config import RenderConfig
 from backend.services.render.errors import RenderOutputInvalid, RenderTimeout
+from backend.services.render.ffmpeg import Deadline
 from backend.services.render.time_map import MeasuredOutput, RenderCheck, check_render
 
 _DEMUXER = "mov"
@@ -41,7 +42,7 @@ class VerifiedOutput:
 
 
 def verify_output(
-    path: Path, spec: RenderSpec, cfg: RenderConfig, *, timeout_s: float
+    path: Path, spec: RenderSpec, cfg: RenderConfig, *, timeout_s: float, deadline: Deadline
 ) -> VerifiedOutput:
     """Probe, measure and fully decode a rendered file.
 
@@ -50,6 +51,7 @@ def verify_output(
         spec: What the file should contain.
         cfg: Render settings.
         timeout_s: Limit for decoding the file.
+        deadline: Time left for the whole render.
     Returns:
         Measured facts for the render report and the time map.
     Raises:
@@ -57,22 +59,16 @@ def verify_output(
         TimeMapMismatch: If the timing differs from the time map.
         RenderTimeout: If a check took too long.
     """
-    tools = IngestConfig(
-        ffmpeg_path=cfg.ffmpeg_path,
-        ffprobe_path=cfg.ffprobe_path,
-        probe_timeout_s=cfg.probe_timeout_s,
-        packet_scan_timeout_s=cfg.probe_timeout_s,
-    )
     try:
         size = check_file(path, min_bytes=cfg.min_output_bytes, label="rendered video")
-        _, facts = probe_output(path, _DEMUXER, tools)
+        _, facts = probe_output(path, _DEMUXER, _tools(cfg, deadline))
         problems = list(_layout_problems(path, facts, spec, cfg))
         if problems:
             raise RenderOutputInvalid(problems)
-        measured = _measure(path, facts, tools)
+        measured = _measure(path, facts, _tools(cfg, deadline))
         check = check_render(spec.mapping, measured, cfg.time_map)
         duration_ms = _container_duration_ms(facts, spec, cfg)
-        decode_fully(path, _DEMUXER, tools, timeout_s)
+        decode_fully(path, _DEMUXER, _tools(cfg, deadline), deadline.limit(timeout_s))
     except OutputInvalid as exc:
         raise RenderOutputInvalid([exc.detail or exc.public_message]) from exc
     except ToolTimeout as exc:
@@ -85,6 +81,17 @@ def verify_output(
         audio_duration_ms=facts.audios[0].duration_ms if facts.audios else None,
         check=check,
         ffprobe_version=facts.ffprobe_version,
+    )
+
+
+def _tools(cfg: RenderConfig, deadline: Deadline) -> IngestConfig:
+    """Tool settings for the next check, which gets no more than the time left now."""
+    timeout_s = deadline.limit(cfg.probe_timeout_s)
+    return IngestConfig(
+        ffmpeg_path=cfg.ffmpeg_path,
+        ffprobe_path=cfg.ffprobe_path,
+        probe_timeout_s=timeout_s,
+        packet_scan_timeout_s=timeout_s,
     )
 
 

@@ -13,6 +13,7 @@ ARTIFACT_TYPE_NAMES: tuple[str, ...] = (
     "knowledge_graph",
     "edit_plan",
     "render_report",
+    "time_map",
     "qa_report",
 )
 

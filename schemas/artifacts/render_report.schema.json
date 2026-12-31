@@ -147,7 +147,7 @@
           "$ref": "#/$defs/TimeMapConfig"
         },
         "timeout_cap_s": {
-          "default": 3600.0,
+          "default": 21600.0,
           "exclusiveMinimum": 0,
           "title": "Timeout Cap S",
           "type": "number"
@@ -289,6 +289,12 @@
       "title": "Height",
       "type": "integer"
     },
+    "output_file": {
+      "description": "Path of the rendered video inside the output folder, with ``/`` between its parts.",
+      "minLength": 1,
+      "title": "Output File",
+      "type": "string"
+    },
     "output_sha256": {
       "description": "SHA-256 of the rendered video. The time map names the same value.",
       "pattern": "^[0-9a-f]{64}$",
@@ -320,9 +326,9 @@
       "type": "string"
     },
     "schema_version": {
-      "const": 2,
-      "default": 2,
-      "description": "Version of this format. Version 1 was the Phase 0 draft, which had no number.",
+      "const": 3,
+      "default": 3,
+      "description": "Version of this format. Version 3 added ``status`` and ``output_file``.",
       "title": "Schema Version",
       "type": "integer"
     },
@@ -347,6 +353,13 @@
       "minimum": 0,
       "title": "Source Size Bytes",
       "type": "integer"
+    },
+    "status": {
+      "const": "succeeded",
+      "default": "succeeded",
+      "description": "Tells this file apart from a :class:`FailedRenderReport`.",
+      "title": "Status",
+      "type": "string"
     },
     "video_duration_ms": {
       "description": "Measured length of the video stream, in ms.",
@@ -376,6 +389,7 @@
     }
   },
   "required": [
+    "output_file",
     "plan_id",
     "plan_version",
     "edit_plan_sha256",

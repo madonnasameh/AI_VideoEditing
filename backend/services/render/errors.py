@@ -88,6 +88,46 @@ class OutputExists(RenderError):
     http_status = 409
 
 
+class UnsafeOutputPath(RenderError):
+    """Raised when the output would be the source video, or lies outside the output folder."""
+
+    code = "UNSAFE_OUTPUT_PATH"
+    category = "input"
+    http_status = 400
+
+
+class SourceChangedError(RenderError):
+    """Raised when the source is not the file that the plan was made for, or changed during the render."""
+
+    code = "SOURCE_CHANGED"
+    category = "validation"
+    http_status = 409
+
+
+class RenderInProgress(RenderError):
+    """Raised when the project already has a render running. Try again when it has ended."""
+
+    code = "RENDER_IN_PROGRESS"
+    category = "resource"
+    http_status = 409
+
+
+class RenderFilesInUse(RenderError):
+    """Raised when an old render cannot be replaced, usually because a player has the video open."""
+
+    code = "RENDER_FILES_IN_USE"
+    category = "storage"
+    http_status = 409
+
+
+class RenderSettingsInvalid(RenderError):
+    """Raised when the ``render`` part of the project config is not valid."""
+
+    code = "RENDER_SETTINGS_INVALID"
+    category = "validation"
+    http_status = 422
+
+
 class RenderToolFailed(RenderError):
     """Raised when FFmpeg reports a failure. ``str()`` holds local paths: log it, never send it to a client.
 
@@ -108,11 +148,21 @@ class RenderToolFailed(RenderError):
 
 
 class RenderTimeout(RenderError):
-    """Raised when FFmpeg or ffprobe was stopped because it took too long."""
+    """Raised when FFmpeg or ffprobe was stopped because it took too long.
+
+    Attributes:
+        argv: The call that was stopped. Empty if no FFmpeg call was running.
+        stderr_tail: The last lines it wrote to stderr.
+    """
 
     code = "RENDER_TIMEOUT"
     category = "tool"
     http_status = 504
+
+    def __init__(self, message: str, argv: Sequence[str] = (), stderr_tail: str = "") -> None:
+        self.argv = tuple(argv)
+        self.stderr_tail = stderr_tail
+        super().__init__(f"{message}\n{list(argv)}\n{stderr_tail}" if argv else message)
 
 
 class RenderOutputInvalid(RenderError):

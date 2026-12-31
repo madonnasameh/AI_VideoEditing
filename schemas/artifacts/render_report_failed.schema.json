@@ -1,0 +1,363 @@
+{
+  "$defs": {
+    "EditPlanConfig": {
+      "additionalProperties": false,
+      "description": "Limits used when a plan is written or checked. Never read while rendering a plan.",
+      "properties": {
+        "default_fade_ms": {
+          "default": 10,
+          "minimum": 0,
+          "title": "Default Fade Ms",
+          "type": "integer"
+        },
+        "min_clip_ms": {
+          "default": 500,
+          "exclusiveMinimum": 0,
+          "title": "Min Clip Ms",
+          "type": "integer"
+        },
+        "pts_tolerance_ms": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Pts Tolerance Ms",
+          "type": "integer"
+        }
+      },
+      "title": "EditPlanConfig",
+      "type": "object"
+    },
+    "RenderConfig": {
+      "additionalProperties": false,
+      "description": "Encoder settings, tools, timeouts and checks for one render. Recorded in ``render_report``.",
+      "properties": {
+        "audio_bitrate_bps": {
+          "default": 160000,
+          "maximum": 512000,
+          "minimum": 32000,
+          "title": "Audio Bitrate Bps",
+          "type": "integer"
+        },
+        "audio_codec": {
+          "const": "aac",
+          "default": "aac",
+          "title": "Audio Codec",
+          "type": "string"
+        },
+        "audio_sample_rate": {
+          "default": 48000,
+          "enum": [
+            44100,
+            48000
+          ],
+          "title": "Audio Sample Rate",
+          "type": "integer"
+        },
+        "audio_tail_ms": {
+          "default": 1000,
+          "minimum": 100,
+          "title": "Audio Tail Ms",
+          "type": "integer"
+        },
+        "crf": {
+          "default": 20,
+          "maximum": 51,
+          "minimum": 0,
+          "title": "Crf",
+          "type": "integer"
+        },
+        "edit_plan": {
+          "$ref": "#/$defs/EditPlanConfig"
+        },
+        "faststart": {
+          "default": true,
+          "title": "Faststart",
+          "type": "boolean"
+        },
+        "ffmpeg_path": {
+          "default": "ffmpeg",
+          "title": "Ffmpeg Path",
+          "type": "string"
+        },
+        "ffprobe_path": {
+          "default": "ffprobe",
+          "title": "Ffprobe Path",
+          "type": "string"
+        },
+        "frame_rounding_ms": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Frame Rounding Ms",
+          "type": "integer"
+        },
+        "max_audio_channels": {
+          "default": 2,
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Max Audio Channels",
+          "type": "integer"
+        },
+        "max_frame_rate": {
+          "default": "60/1",
+          "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+          "title": "Max Frame Rate",
+          "type": "string"
+        },
+        "min_output_bytes": {
+          "default": 1000,
+          "exclusiveMinimum": 0,
+          "title": "Min Output Bytes",
+          "type": "integer"
+        },
+        "pixel_format": {
+          "const": "yuv420p",
+          "default": "yuv420p",
+          "title": "Pixel Format",
+          "type": "string"
+        },
+        "preset": {
+          "default": "veryfast",
+          "enum": [
+            "ultrafast",
+            "superfast",
+            "veryfast",
+            "faster",
+            "fast",
+            "medium",
+            "slow",
+            "slower",
+            "veryslow"
+          ],
+          "title": "Preset",
+          "type": "string"
+        },
+        "probe_timeout_s": {
+          "default": 600.0,
+          "exclusiveMinimum": 0,
+          "title": "Probe Timeout S",
+          "type": "number"
+        },
+        "stderr_tail_lines": {
+          "default": 50,
+          "exclusiveMinimum": 0,
+          "title": "Stderr Tail Lines",
+          "type": "integer"
+        },
+        "time_map": {
+          "$ref": "#/$defs/TimeMapConfig"
+        },
+        "timeout_cap_s": {
+          "default": 21600.0,
+          "exclusiveMinimum": 0,
+          "title": "Timeout Cap S",
+          "type": "number"
+        },
+        "timeout_floor_s": {
+          "default": 120.0,
+          "exclusiveMinimum": 0,
+          "title": "Timeout Floor S",
+          "type": "number"
+        },
+        "timeout_per_media_s": {
+          "default": 2.0,
+          "exclusiveMinimum": 0,
+          "title": "Timeout Per Media S",
+          "type": "number"
+        },
+        "vfr_frame_rate": {
+          "default": "30/1",
+          "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+          "title": "Vfr Frame Rate",
+          "type": "string"
+        },
+        "video_codec": {
+          "const": "libx264",
+          "default": "libx264",
+          "title": "Video Codec",
+          "type": "string"
+        }
+      },
+      "title": "RenderConfig",
+      "type": "object"
+    },
+    "RenderFailure": {
+      "additionalProperties": false,
+      "description": "Why a render failed. ``message``, ``problems``, ``argv`` and ``stderr_tail`` can hold local paths.",
+      "properties": {
+        "argv": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The FFmpeg call that failed. Null if no call failed.",
+          "title": "Argv"
+        },
+        "category": {
+          "description": "Kind of error, such as ``tool`` or ``verification``.",
+          "title": "Category",
+          "type": "string"
+        },
+        "code": {
+          "description": "Stable name of the error, such as ``RENDER_TIMEOUT``.",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "description": "What went wrong, in one line.",
+          "title": "Message",
+          "type": "string"
+        },
+        "problems": {
+          "description": "Every problem found, if a check can find several. Otherwise empty.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Problems",
+          "type": "array"
+        },
+        "returncode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exit code of that call. Null if it was stopped or no call failed.",
+          "title": "Returncode"
+        },
+        "stderr_tail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Last lines that the call wrote to stderr. Null if no call failed.",
+          "title": "Stderr Tail"
+        }
+      },
+      "required": [
+        "code",
+        "category",
+        "message",
+        "problems",
+        "argv",
+        "returncode",
+        "stderr_tail"
+      ],
+      "title": "RenderFailure",
+      "type": "object"
+    },
+    "TimeMapConfig": {
+      "additionalProperties": false,
+      "description": "Tolerances for comparing a rendered file with its planned time map.",
+      "properties": {
+        "av_tolerance_ms": {
+          "default": 40,
+          "minimum": 0,
+          "title": "Av Tolerance Ms",
+          "type": "integer"
+        },
+        "frame_time_tolerance_ms": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Frame Time Tolerance Ms",
+          "type": "integer"
+        }
+      },
+      "title": "TimeMapConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Saved instead of a :class:`RenderReport` when a render fails. There is no video beside it.",
+  "properties": {
+    "edit_plan_sha256": {
+      "description": "Content hash of the edit plan.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Edit Plan Sha256",
+      "type": "string"
+    },
+    "error": {
+      "$ref": "#/$defs/RenderFailure",
+      "description": "What went wrong."
+    },
+    "ffmpeg_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Version of FFmpeg. Null if it could not be read.",
+      "title": "Ffmpeg Version"
+    },
+    "plan_id": {
+      "description": "``plan_id`` of the edit plan.",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "plan_version": {
+      "description": "``version`` of the edit plan.",
+      "minimum": 1,
+      "title": "Plan Version",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": 3,
+      "default": 3,
+      "description": "Version of this format, shared with :class:`RenderReport`.",
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "settings": {
+      "$ref": "#/$defs/RenderConfig",
+      "description": "The configuration of the render."
+    },
+    "source_id": {
+      "description": "Phase 2 video ID of the source.",
+      "pattern": "^vid_[0-9a-f]{32}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_sha256": {
+      "description": "SHA-256 that the plan expects of the original file.",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "status": {
+      "const": "failed",
+      "default": "failed",
+      "description": "Tells this file apart from a :class:`RenderReport`.",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "plan_id",
+    "plan_version",
+    "edit_plan_sha256",
+    "source_id",
+    "source_sha256",
+    "ffmpeg_version",
+    "settings",
+    "error"
+  ],
+  "title": "FailedRenderReport",
+  "type": "object"
+}

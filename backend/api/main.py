@@ -18,6 +18,7 @@ from backend.core.errors import (
 from backend.core.manifest import load_manifest
 from backend.database import db
 from backend.services.projects import create_project, get_project, load_project_config
+from backend.services.render.stage import register_render_stage
 from backend.workers.dummy_stages import register_dummy_stages
 from backend.workers.runner import StageRunner
 
@@ -40,6 +41,7 @@ class ApproveRequest(BaseModel):
 
 def create_app(data_dir: str | Path | None = None) -> FastAPI:
     register_dummy_stages()
+    register_render_stage()
     app = FastAPI(title="AI Lecture Editor")
 
     def base_dir() -> Path:

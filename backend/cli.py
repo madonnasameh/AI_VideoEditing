@@ -6,6 +6,7 @@ from backend.core.errors import ApprovalRequired, EditorError
 from backend.core.manifest import load_manifest
 from backend.database import db
 from backend.services.projects import create_project, get_project
+from backend.services.render.stage import register_render_stage
 from backend.workers.dummy_stages import register_dummy_stages
 from backend.workers.runner import StageRunner
 
@@ -50,6 +51,7 @@ def _cmd_new(args) -> int:
 
 def _cmd_run(args) -> int:
     register_dummy_stages()
+    register_render_stage()
     data_dir, conn = _open()
     try:
         row = get_project(conn, args.project_id)
