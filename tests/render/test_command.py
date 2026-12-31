@@ -147,7 +147,12 @@ def test_ms_to_sample_rounds_half_up():
     [
         ({}, "30/1"),
         ({"real_frame_rate": "30000/1001", "avg_frame_rate": "30000/1001"}, "30000/1001"),
-        ({"real_frame_rate": "10/1", "avg_frame_rate": "10/1"}, "10/1"),
+        ({"real_frame_rate": "24000/1001"}, "24000/1001"),
+        ({"real_frame_rate": "20/1"}, "20/1"),
+        ({"real_frame_rate": "15/1"}, "30/1"),  # low rates are multiplied (decision 0027)
+        ({"real_frame_rate": "10/1", "avg_frame_rate": "10/1"}, "20/1"),
+        ({"real_frame_rate": "15000/1001"}, "30000/1001"),
+        ({"real_frame_rate": "1/1"}, "20/1"),
         ({"real_frame_rate": "120/1", "avg_frame_rate": "120/1"}, "60/1"),
         ({"real_frame_rate": "100/1", "avg_frame_rate": "100/1"}, "50/1"),
         ({"real_frame_rate": "120000/1001", "avg_frame_rate": None}, "60000/1001"),
@@ -161,6 +166,12 @@ def test_ms_to_sample_rounds_half_up():
 )
 def test_frame_rate(stream: dict[str, Any], expected: str):
     assert choose_frame_rate(make_video(**stream), CFG) == expected
+
+
+def test_frame_rate_limits_must_leave_room():
+    assert RenderConfig(min_frame_rate="30/1", max_frame_rate="60/1")
+    with pytest.raises(ValueError, match="at most half"):
+        RenderConfig(min_frame_rate="31/1", max_frame_rate="60/1")
 
 
 # ---- output size -------------------------------------------------------------------------------

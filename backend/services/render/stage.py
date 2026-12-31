@@ -44,7 +44,7 @@ from backend.workers.runner import StageContext, register_stage
 logger = logging.getLogger(__name__)
 
 STAGE_ID = "render"
-STAGE_VERSION = "1"
+STAGE_VERSION = "2"
 """Part of the cache key. Change it when the render code can give a different video or time map."""
 
 RENDERS_DIR = "renders"

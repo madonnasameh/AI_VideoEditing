@@ -32,3 +32,5 @@ target-version = "py311"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: takes more than some seconds; run with: python -m pytest -m slow"]
+addopts = "-m 'not slow'"

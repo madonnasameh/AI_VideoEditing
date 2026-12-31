@@ -90,6 +90,12 @@
           "title": "Frame Rounding Ms",
           "type": "integer"
         },
+        "length_tolerance_ms": {
+          "default": 50,
+          "minimum": 0,
+          "title": "Length Tolerance Ms",
+          "type": "integer"
+        },
         "max_audio_channels": {
           "default": 2,
           "maximum": 2,
@@ -101,6 +107,12 @@
           "default": "60/1",
           "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
           "title": "Max Frame Rate",
+          "type": "string"
+        },
+        "min_frame_rate": {
+          "default": "20/1",
+          "pattern": "^[0-9]{1,12}/[1-9][0-9]{0,11}$",
+          "title": "Min Frame Rate",
           "type": "string"
         },
         "min_output_bytes": {

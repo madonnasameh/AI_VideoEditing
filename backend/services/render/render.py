@@ -36,7 +36,12 @@ from backend.services.render.command import (
     build_render_spec,
 )
 from backend.services.render.config import RenderConfig
-from backend.services.render.errors import OutputExists, SourceChangedError
+from backend.services.render.errors import (
+    EditPlanInvalid,
+    OutputExists,
+    PlanIssue,
+    SourceChangedError,
+)
 from backend.services.render.ffmpeg import Deadline, FfmpegRun, run_ffmpeg
 from backend.services.render.models import EditPlan
 from backend.services.render.output_check import VerifiedOutput, verify_output
@@ -192,6 +197,7 @@ def _render_verified(
 ) -> RenderReport:
     """Render a source whose content was just checked. ``before`` is its state at that moment."""
     spec = build_render_spec(edl, probe_report, config)
+    _check_length(edl, spec, config)
     # In the folder of the output, because a file can only be moved atomically within one disk.
     work = paths.video.parent / f"{WORK_PREFIX}{uuid.uuid4().hex}"
     try:
@@ -213,6 +219,20 @@ def _render_verified(
         _remove_work(work)
     logger.info("rendered plan %s in %d ms: %s", edl.plan_id, run.wall_time_ms, paths.video.name)
     return report
+
+
+def _check_length(edl: EditPlan, spec: RenderSpec, config: RenderConfig) -> None:
+    """Refuse if rounding to frames moves the length too far from what was approved (NFR-2).
+
+    The checks after the render compare the file with the rounded length, so they cannot notice this.
+    """
+    rounded_ms = spec.mapping.output_duration_ms
+    if abs(rounded_ms - edl.planned_duration_ms) > config.length_tolerance_ms:
+        message = (
+            f"the plan is {edl.planned_duration_ms} ms long, but whole frames at "
+            f"{spec.mapping.frame_rate} fps would make it {rounded_ms} ms"
+        )
+        raise EditPlanInvalid([PlanIssue("LENGTH_NOT_KEPT", message)])
 
 
 def _write_command(

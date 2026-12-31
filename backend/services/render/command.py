@@ -57,11 +57,11 @@ class RenderSpec:
 
 
 def choose_frame_rate(video: VideoStreamInfo, cfg: RenderConfig) -> str:
-    """Pick the constant output frame rate (decision 0020).
+    """Pick the constant output frame rate (decisions 0020 and 0027).
 
     Args:
         video: The selected video stream.
-        cfg: Holds the highest rate allowed and the rate for variable sources.
+        cfg: Holds the highest and lowest rate allowed, and the rate for variable sources.
     Returns:
         A fraction such as ``"30000/1001"``.
     """
@@ -72,6 +72,9 @@ def choose_frame_rate(video: VideoStreamInfo, cfg: RenderConfig) -> str:
     # Whole divisors only: dropping every second frame looks even, dropping 2 of 5 does not.
     divisor = -(-rate // limit)
     rate /= max(divisor, 1)
+    # Whole multiples for the same reason: every source frame is repeated equally often.
+    multiple = -(-Fraction(cfg.min_frame_rate) // rate)
+    rate *= max(multiple, 1)
     return f"{rate.numerator}/{rate.denominator}"
 
 

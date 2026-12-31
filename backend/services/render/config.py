@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from fractions import Fraction
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from backend.services.media.config import X264Preset
 from backend.services.media.models import Rational
@@ -42,8 +43,11 @@ class RenderConfig(BaseModel):
     ffmpeg_path: str = "ffmpeg"
     ffprobe_path: str = "ffprobe"
 
-    # Frame rate (decision 0020). The output is always constant, as the time map requires.
+    # Frame rate (decisions 0020 and 0027). The output is always constant, as the time map requires.
     max_frame_rate: Rational = "60/1"
+    # Cuts are rounded to whole frames, so a rate of 1 fps could move one by half a second. At 20 fps the
+    # rounding changes the length by 25 ms at most, and 23.976 fps is not touched.
+    min_frame_rate: Rational = "20/1"
     vfr_frame_rate: Rational = "30/1"
 
     # A frame that starts this soon after an output time already counts as shown (decision 0022). Cut times
@@ -74,6 +78,16 @@ class RenderConfig(BaseModel):
     probe_timeout_s: Annotated[float, Field(gt=0)] = 600.0
     stderr_tail_lines: Annotated[int, Field(gt=0)] = 50
 
+    # NFR-2. Largest difference between the approved length and the length after rounding to frames.
+    length_tolerance_ms: Annotated[int, Field(ge=0)] = 50
+
     min_output_bytes: Annotated[int, Field(gt=0)] = 1_000
     edit_plan: EditPlanConfig = Field(default_factory=EditPlanConfig)
     time_map: TimeMapConfig = Field(default_factory=TimeMapConfig)
+
+    @model_validator(mode="after")
+    def _frame_rate_limits_leave_room(self) -> RenderConfig:
+        # Otherwise some rates have no whole multiple or divisor between the limits.
+        if Fraction(self.min_frame_rate) * 2 > Fraction(self.max_frame_rate):
+            raise ValueError("min_frame_rate must be at most half of max_frame_rate")
+        return self

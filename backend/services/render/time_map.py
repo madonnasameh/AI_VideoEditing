@@ -24,9 +24,15 @@ from backend.core.cache import content_sha256
 from backend.services.media.derive_models import Sha256
 from backend.services.media.models import Rational
 from backend.services.render.config import TimeMapConfig
-from backend.services.render.errors import SegmentDrift, TimeMapInvalid, TimeMapMismatch
+from backend.services.render.errors import (
+    EditPlanInvalid,
+    PlanIssue,
+    SegmentDrift,
+    TimeMapInvalid,
+    TimeMapMismatch,
+)
 from backend.services.render.models import EditPlan, Ms, SafeId, VideoId, _fail, _Strict
-from backend.services.render.timing import frame_to_ms, merge_touching_clips, ms_to_frame
+from backend.services.render.timing import Run, frame_to_ms, merge_touching_clips, ms_to_frame
 
 OutputMs = Annotated[int, Field(strict=True, ge=0)]
 FrameNumber = Annotated[int, Field(strict=True, ge=0)]
@@ -290,14 +296,20 @@ def plan_time_mapping(plan: EditPlan, frame_rate: str) -> TimeMapping:
         frame_rate: Constant output frame rate as a fraction, such as ``"30000/1001"``.
     Returns:
         The planned mapping. The renderer must use its frame numbers.
+    Raises:
+        EditPlanInvalid: If a clip is so short that it gets no frame, with every such clip.
     """
     rate = Fraction(frame_rate)
     segments: list[Segment] = []
+    issues: list[PlanIssue] = []
     planned_ms = 0
     first_frame = 0
     for run in merge_touching_clips(plan):
         planned_ms += run.end_ms - run.start_ms
         end_frame = ms_to_frame(planned_ms, rate)
+        if end_frame == first_frame:
+            issues.append(_no_frame_issue(plan, run, frame_rate))
+            continue
         start_ms, end_ms = frame_to_ms(first_frame, rate), frame_to_ms(end_frame, rate)
         segments.append(
             Segment(
@@ -312,9 +324,21 @@ def plan_time_mapping(plan: EditPlan, frame_rate: str) -> TimeMapping:
             )
         )
         first_frame = end_frame
+    if issues:
+        raise EditPlanInvalid(issues)
     return TimeMapping(
         frame_rate=frame_rate, output_duration_ms=segments[-1].output_end_ms, segments=segments
     )
+
+
+def _no_frame_issue(plan: EditPlan, run: Run, frame_rate: str) -> PlanIssue:
+    clip_id = run.clip_ids[0]
+    index = next(n for n, clip in enumerate(plan.clips) if clip.id == clip_id)
+    message = (
+        f"clip '{clip_id}' is {run.end_ms - run.start_ms} ms long, "
+        f"too short to get a frame at {frame_rate} fps"
+    )
+    return PlanIssue("CLIP_WITHOUT_FRAME", message, clip_id, index)
 
 
 def measure_drift(mapping: TimeMapping, measured: MeasuredOutput) -> list[SegmentDrift]:
