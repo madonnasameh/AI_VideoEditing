@@ -2,7 +2,7 @@ import sqlite3
 import sys
 import time
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -11,6 +11,7 @@ from pydantic import BaseModel
 
 from backend.core.artifact_store import ArtifactStore, utc_now_iso
 from backend.core.cache import cache_key
+from backend.core.config import data_dir as default_data_dir
 from backend.core.errors import (
     ApprovalRequired,
     ArtifactValidationError,
@@ -30,12 +31,43 @@ except ImportError:
     resource = None  # type: ignore[assignment]
 
 StageImpl = Callable[["StageContext"], dict[str, BaseModel]]
+CacheFacts = Callable[["StageContext"], dict[str, Any]]
+OutputsIntact = Callable[["StageContext", Mapping[str, BaseModel]], bool]
+
+
+@dataclass(frozen=True)
+class StageHooks:
+    """Optional parts of a registered stage (decision 0025)."""
+
+    cache_facts: CacheFacts | None = None
+    outputs_intact: OutputsIntact | None = None
+
 
 _REGISTRY: dict[str, tuple[str, StageImpl]] = {}
+_HOOKS: dict[str, StageHooks] = {}
 
 
-def register_stage(stage_id: str, impl: StageImpl, impl_version: str = "1") -> None:
+def register_stage(
+    stage_id: str,
+    impl: StageImpl,
+    impl_version: str = "1",
+    *,
+    cache_facts: CacheFacts | None = None,
+    outputs_intact: OutputsIntact | None = None,
+) -> None:
+    """Register the code of a stage.
+
+    Args:
+        stage_id: ID of the stage in the manifest.
+        impl: Runs the stage and returns one model for each declared output.
+        impl_version: Part of the cache key. Change it when the code gives different results.
+        cache_facts: Returns values for ``cache_key_fields`` that are not in the project config, such as
+            tool versions. They replace config values with the same name, in the cache key only.
+        outputs_intact: Checks files that the stage wrote outside the artifact store. If it returns
+            ``False``, the cached result is not used and the stage runs again.
+    """
     _REGISTRY[stage_id] = (str(impl_version), impl)
+    _HOOKS[stage_id] = StageHooks(cache_facts, outputs_intact)
 
 
 @dataclass
@@ -45,6 +77,7 @@ class StageContext:
     inputs: dict[str, BaseModel]
     config: dict[str, Any]
     started_monotonic: float = field(default_factory=time.monotonic)
+    data_dir: Path = field(default_factory=default_data_dir)
 
     @property
     def stage_id(self) -> str:
@@ -123,6 +156,11 @@ class StageRunner:
             return "1", value
         return _REGISTRY.get(stage_id)
 
+    def _hooks_for(self, stage_id: str) -> StageHooks:
+        if stage_id in self.implementations:  # hooks belong to the registered implementation
+            return StageHooks()
+        return _HOOKS.get(stage_id, StageHooks())
+
     def _merged_config(self, project_id: str) -> dict[str, Any]:
         merged = load_project_config(self.data_dir, project_id)
         merged.update(self.config)
@@ -187,9 +225,14 @@ class StageRunner:
 
         config = self._merged_config(project_id)
         upstream_hashes = {t: rec.content_sha256 for t, rec in input_records.items()}
-        key = cache_key(stage.id, impl_version, upstream_hashes, config, stage.cache_key_fields)
+        hooks = self._hooks_for(stage_id)
+        lookup = StageContext(project_id, stage, inputs, config, data_dir=self.data_dir)
+        facts = hooks.cache_facts(lookup) if hooks.cache_facts else {}
+        key = cache_key(
+            stage.id, impl_version, upstream_hashes, {**config, **facts}, stage.cache_key_fields
+        )
 
-        cached = self._cached_result(project_id, stage, key)
+        cached = self._cached_result(project_id, stage, key, lookup, hooks)
         if cached is not None:
             return cached
 
@@ -217,6 +260,7 @@ class StageRunner:
             stage=stage,
             inputs=inputs,
             config=config,
+            data_dir=self.data_dir,
         )
         try:
             outputs = impl(ctx)
@@ -296,7 +340,9 @@ class StageRunner:
             cache_key=key,
         )
 
-    def _cached_result(self, project_id: str, stage: StageDef, key: str) -> StageRunResult | None:
+    def _cached_result(
+        self, project_id: str, stage: StageDef, key: str, ctx: StageContext, hooks: StageHooks
+    ) -> StageRunResult | None:
         row = self.conn.execute(
             "SELECT * FROM stage_runs WHERE project_id = ? AND stage_id = ? "
             "AND status IN ('completed', 'cached') AND cache_key = ? "
@@ -314,6 +360,12 @@ class StageRunner:
             if record is None:
                 return None
             records[artifact_type] = record
+        # Later stages read the latest artifacts, so an older result with this key must not count as a hit.
+        if records[stage.outputs[0]].artifact_id != row["artifact_id"]:
+            return None
+        outputs = {t: rec.data for t, rec in records.items()}
+        if hooks.outputs_intact and not hooks.outputs_intact(ctx, outputs):
+            return None
         run_id = "r_" + uuid.uuid4().hex[:12]
         self.conn.execute(
             "INSERT INTO stage_runs (id, project_id, stage_id, status, cache_key, artifact_id, "
