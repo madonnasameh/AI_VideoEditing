@@ -1,9 +1,12 @@
-"""The FFmpeg command, checked as text. No test here runs FFmpeg."""
+"""The FFmpeg command, checked as text, and how it is started. No test here runs FFmpeg."""
 
 from __future__ import annotations
 
+import hashlib
+import subprocess
 from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -15,6 +18,7 @@ from backend.services.media.models import (
     ProbeReport,
     VideoStreamInfo,
 )
+from backend.services.render import render as render_module
 from backend.services.render.command import (
     RenderSpec,
     build_filter_graph,
@@ -23,9 +27,20 @@ from backend.services.render.command import (
     choose_frame_rate,
 )
 from backend.services.render.config import RenderConfig
+from backend.services.render.errors import RenderError, RenderToolFailed
+from backend.services.render.ffmpeg import run_ffmpeg
 from backend.services.render.models import EditPlan
 from backend.services.render.timing import frame_to_sample, ms_to_ffmpeg_s, ms_to_sample
 
+# Characters that a shell would act on. All are allowed in Windows file names too.
+SHELL_NAMES = [
+    "a; touch pwned &.mp4",
+    "$(touch pwned) `id`.mp4",
+    "%PATH% ^& $HOME !x!.mp4",
+    "it's a 'lecture' {1,2} [v].mp4",
+    "-y.mp4",
+    "محاضرة 1 && echo.mp4",
+]
 SOURCE_ID, SHA = "vid_" + "0" * 32, "a" * 64
 CFG = RenderConfig()
 
@@ -236,6 +251,105 @@ def test_graph_of_two_clips():
     ]
 
 
+@pytest.mark.parametrize("has_audio", [True, False])
+def test_whole_argv(has_audio: bool):
+    report = make_report(audios=(make_audio(),) if has_audio else ())
+    argv = argv_for(spec_for(make_plan((0, 1_000)), report))
+    audio = [
+        "-map", "[a]", "-c:a", "aac", "-b:a", "160000", "-ac", "2", "-ar", "48000",
+    ]  # fmt: skip
+    assert argv == [
+        "ffmpeg", "-nostdin", "-nostats", "-hide_banner", "-v", "error", "-xerror", "-n",
+        "-copyts", "-protocol_whitelist", "file", "-f", "mov",
+        "-i", f"file:{Path('in.mp4').resolve()}",
+        "-/filter_complex", "graph.txt",
+        "-map", "[v]", "-map_metadata", "-1", "-map_chapters", "-1",
+        "-fps_mode", "passthrough",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        *(audio if has_audio else []),
+        "-movflags", "+faststart",
+        "-f", "mp4", f"file:{Path('out.mp4').resolve()}",
+    ]  # fmt: skip
+
+
+@pytest.mark.parametrize("name", SHELL_NAMES)
+def test_odd_file_name_stays_one_argument(name: str):
+    spec = spec_for(make_plan((0, 1_000)))
+    source, output = Path("in") / name, Path("out") / name
+    argv = build_render_argv("ffmpeg", source, Path("graph.txt"), output, spec, CFG)
+    assert type(argv) is list
+    assert all(type(argument) is str for argument in argv)
+    plain = argv_for(spec)
+    # Unchanged text: nothing is quoted or escaped, because no shell will read it.
+    plain[plain.index("-i") + 1] = f"file:{source.resolve()}"
+    plain[-1] = f"file:{output.resolve()}"
+    assert argv == plain
+
+
+def test_notes_in_the_plan_never_reach_the_command():
+    plain = make_plan((0, 1_000), (2_000, 3_000))
+    note = "'; $(touch pwned) [v];"
+    clips = [c.model_copy(update={"reason": note, "teaching_unit_id": note}) for c in plain.clips]
+    noted = plain.model_copy(update={"clips": clips})
+    assert build_filter_graph(spec_for(noted), CFG) == build_filter_graph(spec_for(plain), CFG)
+    assert argv_for(spec_for(noted)) == argv_for(spec_for(plain))
+
+
+def test_ffmpeg_is_started_without_a_shell(monkeypatch: pytest.MonkeyPatch):
+    calls: list[tuple[Any, dict[str, Any]]] = []
+
+    def fake_run(argv: Any, **options: Any) -> SimpleNamespace:
+        calls.append((argv, options))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    argv = ["ffmpeg", *SHELL_NAMES]
+    run_ffmpeg(argv, timeout_s=1, stderr_tail_lines=1)
+    ((started, options),) = calls
+    assert type(started) is list
+    assert started == argv
+    assert not options.get("shell")
+
+
+@pytest.mark.parametrize("name", ["cut.mp4", "CUT.MP4", *SHELL_NAMES])
+def test_ffmpeg_only_ever_writes_to_a_temporary_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str
+):
+    source = tmp_path / "in.mp4"
+    source.write_bytes(b"original")
+    digest = hashlib.sha256(b"original").hexdigest()
+    video = make_video(duration_ms=600_000)
+    report = make_report(video).model_copy(update={"sha256": digest, "size_bytes": 8})
+    plan = make_plan((0, 1_000)).model_copy(update={"source_sha256": digest})
+    final = tmp_path / "out" / name
+    final.parent.mkdir()
+    written: list[Path] = []
+
+    def write_then_fail(argv: list[str], **_: Any) -> None:
+        target = Path(argv[-1].removeprefix("file:"))
+        assert not target.exists()
+        target.write_bytes(b"half a video")
+        assert not final.exists()
+        assert after(argv, "-i") == f"file:{source.resolve()}"
+        written.append(target)
+        raise RenderToolFailed(argv, 1, "")
+
+    monkeypatch.setattr(render_module, "resolve_tool", lambda tool: tool)
+    monkeypatch.setattr(render_module, "run_ffmpeg", write_then_fail)
+    for _ in range(2):
+        with pytest.raises(RenderToolFailed):
+            render_module.render(plan, source, final, CFG, probe_report=report)
+        assert list(final.parent.iterdir()) == []  # the half-written file is gone too
+
+    first, second = written
+    assert first.parent != second.parent  # two renders never share a file
+    for target in written:
+        assert target.name == "output.mp4"
+        assert target.parent.name.startswith(".render-")
+        assert target.parent.parent == final.parent.resolve()  # same disk, for an atomic move
+    assert source.read_bytes() == b"original"
+
+
 def test_argv_uses_the_configuration():
     cfg = RenderConfig(crf=18, preset="medium", audio_bitrate_bps=96_000)
     argv = argv_for(spec_for(make_plan((0, 1_000))), cfg)
@@ -255,6 +369,24 @@ def test_argv_uses_the_configuration():
     assert "-n" in argv
     assert "-y" not in argv
     assert argv.index("-f") < argv.index("-i")  # the forced demuxer is an input option
+
+
+def test_index_is_moved_to_the_front_only_if_asked():
+    argv = argv_for(spec_for(make_plan((0, 1_000))), RenderConfig(faststart=False))
+    assert "-movflags" not in argv
+
+
+def test_odd_size_is_scaled_after_the_join():
+    spec = spec_for(make_plan((0, 1_000)), make_report(make_video(width=1365, height=767)))
+    assert "concat=n=1:v=1:a=0,scale=1364:766:flags=bicubic,setsar=1" in build_filter_graph(
+        spec, CFG
+    )
+
+
+def test_report_without_its_selected_video_is_refused():
+    report = make_report().model_copy(update={"selected_video_index": 7})
+    with pytest.raises(RenderError, match="no selected video stream"):
+        spec_for(make_plan((0, 1_000)), report)
 
 
 def test_selected_audio_stream_is_used_not_the_first():

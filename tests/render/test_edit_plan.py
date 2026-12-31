@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import ast
 import copy
 import json
+import random
+from collections import Counter
 from collections.abc import Callable
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +24,7 @@ from backend.services.media.models import (
     VideoPacketScan,
     VideoStreamInfo,
 )
+from backend.services.render import models, plan_rules, validate
 from backend.services.render.config import EditPlanConfig
 from backend.services.render.errors import EditPlanInvalid
 from backend.services.render.models import Clip, EditPlan, TimeRange
@@ -86,6 +91,13 @@ def test_three_clip_example_is_valid():
     plan = parse_edit_plan(data)
     check_against_source(plan, make_report(data), EditPlanConfig())
     assert plan.planned_duration_ms == 105_000
+
+
+def test_one_clip_is_enough():
+    data = changed(lambda p: p.update(clips=p["clips"][1:2]))
+    plan = parse_edit_plan(data)
+    assert validate_edl(plan, make_report(data)) == []
+    assert plan.planned_duration_ms == 45_000
 
 
 def test_overlap_example_names_both_clips():
@@ -337,6 +349,103 @@ def test_version_1_plan_is_rejected():
     for name in ("schema_version", "plan_id", "created_by"):
         del data[name]
     assert parse_codes(data) == ["SCHEMA_INVALID", "SCHEMA_INVALID"]
+
+
+# ---- every code, and random plans --------------------------------------------------------------
+
+# The smallest change to the valid example that gives each code, and changes to the video stream.
+ONE_CASE_PER_CODE: dict[str, tuple[Change, dict[str, Any]]] = {
+    "SCHEMA_INVALID": (lambda p: p.update(clips=[]), {}),
+    "RESERVED_FIELD_USED": (lambda p: p.update(captions=[]), {}),
+    "PARENT_MISMATCH": (lambda p: p.update(version=2), {}),
+    "DUPLICATE_CLIP_ID": (lambda p: p["clips"][2].update(id="c1"), {}),
+    "UNKNOWN_LOCKED_CLIP": (lambda p: p.update(locked_clip_ids=["c9"]), {}),
+    "CLIP_RANGE_EMPTY": (lambda p: p["clips"][0]["source"].update(end_ms=0), {}),
+    "SPEED_NOT_SUPPORTED": (lambda p: p["clips"][0].update(speed=1.5), {}),
+    "FADES_TOO_LONG": (lambda p: p["clips"][0].update(fade_in_ms=30_001), {}),
+    "PTS_WITHOUT_TIME_BASE": (lambda p: p["clips"][0]["source"].update(start_pts=0), {}),
+    "CLIPS_NOT_CHRONOLOGICAL": (lambda p: p["clips"].insert(0, p["clips"].pop(1)), {}),
+    "CLIPS_OVERLAP": (lambda p: p["clips"][0]["source"].update(end_ms=45_001), {}),
+    "FADE_WITHOUT_CUT": (
+        lambda p: (
+            p["clips"][0]["source"].update(end_ms=45_000),
+            p["clips"][1].update(fade_in_ms=1),
+        ),
+        {},
+    ),
+    "SOURCE_ID_MISMATCH": (lambda p: p.update(source_id="vid_" + "f" * 32), {}),
+    "SOURCE_FINGERPRINT_MISMATCH": (lambda p: p.update(source_sha256="0" * 64), {}),
+    "SOURCE_LENGTH_UNKNOWN": (lambda p: None, {"packet_scan": None, "duration_ms": None}),
+    "CLIP_BEFORE_SOURCE_START": (lambda p: None, {"start_time_ms": 1}),
+    "CLIP_PAST_SOURCE_END": (
+        lambda p: p["clips"][2]["source"].update(end_ms=VIDEO_END_MS + 1),
+        {},
+    ),
+    "CLIP_TOO_SHORT": (lambda p: p["clips"][0]["source"].update(end_ms=499), {}),
+    "TIME_BASE_MISMATCH": (lambda p: p["clips"][0]["source"].update(time_base="1/30000"), {}),
+    "PTS_MISMATCH": (
+        lambda p: p["clips"][0]["source"].update(start_pts=900, time_base="1/90000"),
+        {},
+    ),
+}
+
+
+def codes_in_the_validator() -> set[str]:
+    """Every code written as text in ``PlanIssue(...)`` or ``_fail(...)`` in the validator's modules."""
+    calls = [
+        node
+        for module in (models, plan_rules, validate)
+        for node in ast.walk(ast.parse(Path(module.__file__).read_text("utf-8")))
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.args
+    ]
+    return {
+        call.args[0].value
+        for call in calls
+        if call.func.id in ("PlanIssue", "_fail") and isinstance(call.args[0], ast.Constant)
+    }
+
+
+@pytest.mark.parametrize("code", ONE_CASE_PER_CODE)
+def test_each_code_is_reported_alone(code: str):
+    change, stream = ONE_CASE_PER_CODE[code]
+    issues = validate_edl(changed(change), make_report(load("three_clips"), **stream))
+    assert [issue.code for issue in issues] == [code]
+
+
+def test_no_code_is_missing_from_the_cases():
+    """Fails when a rule gets a new code without a case above."""
+    assert codes_in_the_validator() == ONE_CASE_PER_CODE.keys()
+
+
+def test_random_ranges_are_judged_like_a_list_of_every_ms():
+    """Short ranges, so that valid, touching, empty, overlapping and misplaced clips are all common."""
+    example = load("three_clips") | {"locked_clip_ids": None}
+    report = make_report(example)
+    rng = random.Random(0)
+    seen: Counter[str] = Counter()
+    for _ in range(3_000):
+        starts = [rng.randint(0, 20) for _ in range(rng.randint(1, 4))]
+        if rng.random() < 0.5:
+            starts.sort()  # otherwise few plans would be valid
+        ranges = [(start, start + rng.randint(0, 6)) for start in starts]
+        clips = [
+            {"id": f"c{n}", "operation": "keep", "source": {"start_ms": a, "end_ms": b}}
+            for n, (a, b) in enumerate(ranges)
+        ]
+        kept = [(a, b) for a, b in ranges if a < b]
+        uses = Counter(ms for a, b in kept for ms in range(a, b))
+        expected = set()
+        if len(kept) < len(ranges):
+            expected.add("CLIP_RANGE_EMPTY")
+        if any(count > 1 for count in uses.values()):
+            expected.add("CLIPS_OVERLAP")
+        if any(b[0] < a[0] for a, b in pairwise(kept)):
+            expected.add("CLIPS_NOT_CHRONOLOGICAL")
+        issues = validate_edl(example | {"clips": clips}, report, EditPlanConfig(min_clip_ms=1))
+        assert {issue.code for issue in issues} == expected, ranges
+        seen.update(expected or {"valid"})
+    assert len(seen) == 4
+    assert min(seen.values()) > 100  # the test would prove little if one outcome were rare
 
 
 # ---- the artifact ------------------------------------------------------------------------------

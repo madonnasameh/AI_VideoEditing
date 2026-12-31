@@ -63,6 +63,14 @@ def random_plan(seed: int) -> EditPlan:
 # ---- the example and exact cut points ----------------------------------------------------------
 
 
+def test_one_clip_from_the_middle():
+    mapping = plan_time_mapping(make_plan([(45_000, 90_000)]), "30/1")
+    assert (len(mapping.segments), mapping.output_duration_ms) == (1, 45_000)
+    times = (44_999, 45_000, 89_999, 90_000)
+    assert [mapping.source_to_output(ms) for ms in times] == [None, 0, 44_999, None]
+    assert mapping.map_interval(0, 150_000) == [OutputInterval(0, 45_000, 0)]
+
+
 def test_removing_30_to_45_seconds():
     mapping = plan_time_mapping(make_plan([(0, 30_000), (45_000, 90_000)]), "30/1")
     ranges = [
@@ -216,6 +224,32 @@ def test_remap_names_the_bad_range(bad: Any, error: type[Exception]):
 
 
 # ---- invariants on random valid plans ----------------------------------------------------------
+
+
+@pytest.mark.parametrize("seed", range(200))
+def test_map_equals_a_list_of_every_kept_ms(seed: int):
+    """At 1000 fps a frame is 1 ms, so nothing is rounded and the right answer needs no formula."""
+    rng = random.Random(seed)
+    position = rng.randint(-20, 20)
+    ranges = []
+    for _ in range(rng.randint(1, 12)):
+        end = position + rng.randint(1, 60)
+        ranges.append((position, end))
+        position = end + rng.choice([0, 1, rng.randint(2, 40)])
+    mapping = plan_time_mapping(make_plan(ranges), "1000/1")
+
+    kept = [ms for start, end in ranges for ms in range(start, end)]
+    output_of = {source: output for output, source in enumerate(kept)}
+    assert mapping.output_duration_ms == len(kept)
+    assert [mapping.output_to_source(ms) for ms in range(len(kept))] == kept
+    for source in range(kept[0] - 5, kept[-1] + 6):
+        assert mapping.source_to_output(source) == output_of.get(source)
+    for _ in range(30):
+        start = rng.randint(kept[0] - 5, kept[-1] + 5)
+        end = start + rng.randint(1, 100)
+        pieces = mapping.map_interval(start, end)
+        found = [ms for piece in pieces for ms in range(piece.start_ms, piece.end_ms)]
+        assert found == [output_of[ms] for ms in range(start, end) if ms in output_of]
 
 
 @pytest.mark.parametrize(("seed", "rate"), CASES)
@@ -431,7 +465,9 @@ def test_broken_file_gives_a_typed_error(tmp_path: Path, content: bytes):
     [
         (1, {"output_start_ms": 29_998, "source_start_ms": 45_001}, "FRAME_MS_MISMATCH"),
         (1, {"output_start_frame": 900}, "OUTPUT_NOT_CONTIGUOUS"),
+        (0, {"output_start_frame": 1}, "OUTPUT_NOT_CONTIGUOUS"),
         (1, {"source_start_ms": 45_001}, "SEGMENT_LENGTH_MISMATCH"),
+        (1, {"planned_source_end_ms": 45_000}, "SEGMENT_LENGTH_MISMATCH"),
         (1, {"planned_source_end_ms": 91_000}, "CUT_NOT_ACCURATE"),
         (1, {"source_start_ms": 20_000, "source_end_ms": 65_011}, "SOURCE_NOT_MONOTONIC"),
     ],
@@ -442,6 +478,12 @@ def test_broken_maps_cannot_be_loaded(segment: int, changes: dict[str, int], cod
     with pytest.raises(ValidationError) as caught:
         TimeMap.model_validate(data)
     assert caught.value.errors()[0]["type"] == code
+
+
+def test_zero_frame_rate_cannot_be_loaded():
+    data = make_artifact()[1].model_dump(mode="json") | {"frame_rate": "0/1"}
+    with pytest.raises(ValidationError, match="frame_rate must be above 0"):
+        TimeMap.model_validate(data)
 
 
 def test_wrong_duration_cannot_be_loaded():
